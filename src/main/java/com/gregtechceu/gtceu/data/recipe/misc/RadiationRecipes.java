@@ -68,6 +68,7 @@ public class RadiationRecipes {
         ASSEMBLER_RECIPES.recipeBuilder("empty_rtg_capsule")
                 .inputItems(plate, StainlessSteel, 2)
                 .inputItems(plate, Lead, 2)
+                .circuitMeta(3) // otherwise longer recipes with the same items cannot be found
                 .outputItems(RadiationContent.EMPTY_CAPSULE)
                 .duration(200).EUt(VA[HV]).save(provider);
 
@@ -162,6 +163,7 @@ public class RadiationRecipes {
         ASSEMBLER_RECIPES.recipeBuilder("empty_assembly")
                 .inputItems(rodLong, StainlessSteel, 4)
                 .inputItems(plate, StainlessSteel, 2)
+                .circuitMeta(3) // otherwise longer recipes with the same items cannot be found
                 .outputItems(RadiationContent.EMPTY_ASSEMBLY)
                 .duration(200).EUt(VA[HV]).save(provider);
         ASSEMBLER_RECIPES.recipeBuilder("sodium_channel")
