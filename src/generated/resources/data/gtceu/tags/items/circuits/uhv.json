@@ -1,5 +1,8 @@
 {
   "values": [
-    "gtceu:wetware_processor_mainframe"
+    "gtceu:wetware_processor_mainframe",
+    "gtceu:bioware_processor_computer",
+    "gtceu:optical_processor_assembly",
+    "gtceu:nucleonic_processor"
   ]
 }

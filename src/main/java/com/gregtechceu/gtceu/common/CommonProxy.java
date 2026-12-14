@@ -152,6 +152,7 @@ public class CommonProxy {
         GTFoods.init();
         GTItemModules.init();
         GTItems.init();
+        GTHighCircuits.init();
         GTDimensionMarkers.init();
         ChanceLogic.init();
         WaypointManager.init();

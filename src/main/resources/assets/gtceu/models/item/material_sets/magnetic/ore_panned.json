@@ -1,0 +1,6 @@
+{
+  "parent": "gtceu:item/material_sets/dull/ore_panned",
+  "textures": {
+    "layer2": "gtceu:item/material_sets/magnetic/ore_panned_overlay"
+  }
+}

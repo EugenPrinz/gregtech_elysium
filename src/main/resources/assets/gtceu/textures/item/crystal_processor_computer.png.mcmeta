@@ -1,0 +1,15 @@
+{
+  "animation": {
+    "frametime": 3,
+    "frames": [
+      {
+        "index": 3,
+        "time": 24
+      },
+      0,
+      1,
+      2,
+      3
+    ]
+  }
+}

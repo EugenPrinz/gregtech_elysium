@@ -1,0 +1,6 @@
+{
+  "parent": "gtceu:item/material_sets/dull/ore_anode",
+  "textures": {
+    "layer1": "gtceu:item/material_sets/radioactive/ore_anode_secondary"
+  }
+}
