@@ -1,0 +1,10 @@
+{
+  "values": {
+    "gtceu:thorium": 0.1,
+    "gtceu:uranium": 0.1,
+    "gtceu:uranium_235": 1,
+    "gtceu:plutonium": 3,
+    "gtceu:plutonium_241": 10,
+    "gtceu:americium": 2
+  }
+}

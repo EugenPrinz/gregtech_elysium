@@ -591,6 +591,11 @@ public class GTRecipeTypes {
             .setMaxTooltips(1)
             .setSound(GTSoundEntries.FURNACE);
 
+    public final static GTRecipeType HEAT_EXCHANGER_RECIPES = register("heat_exchanger", MULTIBLOCK)
+            .setMaxIOSize(0, 1, 2, 2)
+            .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
+            .setMaxTooltips(1);
+
     public final static GTRecipeType COKE_OVEN_RECIPES = register("coke_oven", MULTIBLOCK).setMaxIOSize(1, 1, 0, 1)
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .setMaxTooltips(1)

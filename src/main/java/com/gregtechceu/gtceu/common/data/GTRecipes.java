@@ -88,6 +88,7 @@ public class GTRecipes {
         AssemblerRecipeLoader.init(consumer);
         AssemblyLineLoader.init(consumer);
         BatteryRecipes.init(consumer);
+        RadiationRecipes.init(consumer);
         DecorationRecipes.init(consumer);
 
         CircuitRecipes.init(consumer);

@@ -1,0 +1,16 @@
+{
+  "values": {
+    "gtceu:uranium_235_assembly": { "kind": "fuel", "heat": 512, "flux": 7000, "life": 144, "result": "gtceu:spent_assembly", "radiation": 8, "reactors": ["fast"] },
+    "gtceu:plutonium_assembly": { "kind": "fuel", "heat": 512, "flux": 10000, "life": 144, "result": "gtceu:spent_assembly", "radiation": 24, "reactors": ["fast"] },
+    "gtceu:uranium_238_assembly": { "kind": "blanket", "life": 1500000, "result": "gtceu:bred_assembly", "radiation": 1, "reactors": ["fast"] },
+    "gtceu:sodium_channel": { "kind": "coolant", "reactors": ["fast"] },
+    "gtceu:reflector_assembly": { "kind": "reflector", "reactors": ["fast"] },
+    "gtceu:absorber_assembly": { "kind": "absorber", "reactors": ["fast", "water"] },
+    "gtceu:spent_assembly": { "kind": "waste", "radiation": 2000, "reactors": ["fast"] },
+    "gtceu:bred_assembly": { "kind": "waste", "radiation": 50, "reactors": ["fast"] },
+    "gtceu:enriched_uranium_assembly": { "kind": "fuel", "heat": 160, "life": 144, "result": "gtceu:spent_uranium_assembly", "radiation": 2, "reactors": ["water"] },
+    "gtceu:water_channel": { "kind": "coolant", "reactors": ["water"] },
+    "gtceu:graphite_assembly": { "kind": "moderator", "reactors": ["water"] },
+    "gtceu:spent_uranium_assembly": { "kind": "waste", "radiation": 1000, "reactors": ["water"] }
+  }
+}

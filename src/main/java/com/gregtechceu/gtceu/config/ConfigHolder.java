@@ -52,6 +52,9 @@ public class ConfigHolder {
     @Configurable.Comment("Config options for Game Mechanics")
     public GameplayConfigs gameplay = new GameplayConfigs();
     @Configurable
+    @Configurable.Comment("Config options for Radiation")
+    public RadiationConfigs radiation = new RadiationConfigs();
+    @Configurable
     @Configurable.Comment("Config options for Mod Compatibility")
     public CompatibilityConfigs compat = new CompatibilityConfigs();
     @Configurable
@@ -850,8 +853,28 @@ public class ConfigHolder {
                 "raw.githubusercontent.com" };
     }
 
+    public static class RadiationConfigs {
+
+        @Configurable
+        @Configurable.Comment({ "Enable radiation. Radioactive materials then no longer cause the carcinogen hazard.",
+                "Default: true" })
+        @Configurable.Synchronized
+        public boolean enabled = true;
+        @Configurable
+        @Configurable.Comment({ "How much radiation the body tolerates without any harm, in mSv per in-game hour.",
+                "A dose goes away at the same speed.", "Default: 10" })
+        @Configurable.DecimalRange(min = 0, max = 100_000)
+        public double recovery = 10;
+    }
+
     public static class ClientConfigs {
 
+        @Configurable
+        @Configurable.Comment({
+                "How strong radiation disturbs the picture, from 0 to 1. Use a low value or 0 if flickering is a problem.",
+                "Default: 1" })
+        @Configurable.DecimalRange(min = 0, max = 1)
+        public float radiationEffect = 1;
         @Configurable
         @Configurable.Comment({ "Whether or not to display all temperatures in Celsius instead of Kelvin" })
         public boolean temperaturesInCelsius = false;

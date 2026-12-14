@@ -1324,6 +1324,15 @@ public class FirstDegreeMaterials {
                 .components(Uranium238, 1, Fluorine, 6)
                 .buildAndRegister();
 
+        // comes out of fast reactors
+        RadioactiveSodium = new Material.Builder(GTCEu.id("radioactive_sodium"))
+                .liquid(new FluidBuilder().temperature(823))
+                .color(0xB8D9FF)
+                .flags(DISABLE_DECOMPOSITION)
+                .components(Sodium, 1)
+                .buildAndRegister()
+                .setFormula("Na*", false);
+
         NitrousOxide = new Material.Builder(GTCEu.id("nitrous_oxide"))
                 .gas()
                 .color(0x7DC8FF)

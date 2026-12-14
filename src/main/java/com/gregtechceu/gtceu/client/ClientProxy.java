@@ -46,6 +46,7 @@ import com.gregtechceu.gtceu.integration.map.ftbchunks.FTBChunksPlugin;
 import com.gregtechceu.gtceu.integration.map.layer.Layers;
 import com.gregtechceu.gtceu.integration.map.layer.builtin.FluidRenderLayer;
 import com.gregtechceu.gtceu.integration.map.layer.builtin.OreRenderLayer;
+import com.gregtechceu.gtceu.integration.map.layer.builtin.RadiationRenderLayer;
 import com.gregtechceu.gtceu.utils.data.RuntimeBlockstateProvider;
 import com.gregtechceu.gtceu.utils.input.SyncedKeyMapping;
 
@@ -89,6 +90,10 @@ public class ClientProxy extends CommonProxy {
             ClientCacheManager.registerClientCache(GTClientCache.instance, "gtceu");
             Layers.registerLayer(OreRenderLayer::new, "ore_veins");
             Layers.registerLayer(FluidRenderLayer::new, "bedrock_fluids");
+            // the other maps can't show it yet
+            if (GTCEu.isModLoaded(GTValues.MODID_JOURNEYMAP)) {
+                Layers.registerLayer(RadiationRenderLayer::new, RadiationRenderLayer.KEY);
+            }
             CommonEventListener.registerCapes(new RegisterGTCapesEvent());
 
             if (GTCEu.Mods.isSodiumEmbeddiumLoaded()) {

@@ -19,9 +19,12 @@ import com.gregtechceu.gtceu.common.data.GTBlockEntities;
 import com.gregtechceu.gtceu.common.data.GTDamageTypes;
 import com.gregtechceu.gtceu.common.pipelike.cable.Insulation;
 import com.gregtechceu.gtceu.common.pipelike.cable.LevelEnergyNet;
+import com.gregtechceu.gtceu.radiation.IrradiatedCables;
+import com.gregtechceu.gtceu.radiation.RadiationModule;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -113,6 +116,10 @@ public class CableBlock extends MaterialPipeBlock<Insulation, WireProperties, Le
                 FormattingUtil.formatNumbers(wireProperties.getAmperage())));
         tooltip.add(Component.translatable("tooltip.gtceu.cable.loss_per_block",
                 FormattingUtil.formatNumbers(wireProperties.getLossPerBlock())));
+        if (pipeType.isCable() && !wireProperties.isSuperconductor() && RadiationModule.isEnabled()) {
+            tooltip.add(Component.translatable("gtceu.cable.radiation",
+                    RadiationModule.formatRadiation(IrradiatedCables.THRESHOLD)).withStyle(ChatFormatting.GRAY));
+        }
     }
 
     @Override

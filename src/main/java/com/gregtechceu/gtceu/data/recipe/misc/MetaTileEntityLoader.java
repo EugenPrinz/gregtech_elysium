@@ -1072,6 +1072,9 @@ public class MetaTileEntityLoader {
         VanillaRecipeHelper.addShapedRecipe(provider, true, "bronze_crate", GTMachines.BRONZE_CRATE.asStack(), "RPR",
                 "PhP", "RPR", 'P', new MaterialEntry(TagPrefix.plate, GTMaterials.Bronze), 'R',
                 new MaterialEntry(TagPrefix.rodLong, GTMaterials.Bronze));
+        VanillaRecipeHelper.addShapedRecipe(provider, true, "lead_crate", GTMachines.LEAD_CRATE.asStack(), "RPR",
+                "PhP", "RPR", 'P', new MaterialEntry(TagPrefix.plate, GTMaterials.Lead), 'R',
+                new MaterialEntry(TagPrefix.rodLong, GTMaterials.Steel));
         VanillaRecipeHelper.addShapedRecipe(provider, true, "steel_crate", GTMachines.STEEL_CRATE.asStack(), "RPR",
                 "PhP", "RPR", 'P', new MaterialEntry(TagPrefix.plate, GTMaterials.Steel), 'R',
                 new MaterialEntry(TagPrefix.rodLong, GTMaterials.Steel));

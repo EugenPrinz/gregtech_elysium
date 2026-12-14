@@ -1,0 +1,8 @@
+{
+  "values": {
+    "gtceu:plutonium_241_capsule": { "power": 64, "radiation": 500, "half_life": 144 },
+    "gtceu:americium_capsule": { "power": 16, "radiation": 100, "half_life": 1152 },
+    "gtceu:strontium_capsule": { "power": 32, "radiation": 300, "half_life": 576 },
+    "gtceu:plutonium_capsule": { "power": 4, "radiation": 20 }
+  }
+}

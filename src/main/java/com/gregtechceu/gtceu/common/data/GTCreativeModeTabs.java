@@ -11,6 +11,7 @@ import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 import com.gregtechceu.gtceu.common.item.LampBlockItem;
 import com.gregtechceu.gtceu.common.pipelike.cable.Insulation;
+import com.gregtechceu.gtceu.radiation.RadiationContent;
 
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.Registries;
@@ -71,6 +72,13 @@ public class GTCreativeModeTabs {
             builder -> builder.displayItems(new RegistrateDisplayItemsGenerator("item", REGISTRATE))
                     .icon(() -> GTItems.BASIC_TAPE.asStack())
                     .title(REGISTRATE.addLang("itemGroup", GTCEu.id("item"), GTCEu.NAME + " Items"))
+                    .build())
+            .register();
+
+    public static RegistryEntry<CreativeModeTab> RADIATION = REGISTRATE.defaultCreativeTab("radiation",
+            builder -> builder.displayItems((parameters, output) -> RadiationContent.fillCreativeTab(output))
+                    .icon(() -> RadiationContent.PLUTONIUM_241_CAPSULE.asStack())
+                    .title(REGISTRATE.addLang("itemGroup", GTCEu.id("radiation"), GTCEu.NAME + " Radiation"))
                     .build())
             .register();
 

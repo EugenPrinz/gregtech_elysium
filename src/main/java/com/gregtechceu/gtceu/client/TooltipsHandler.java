@@ -13,6 +13,9 @@ import com.gregtechceu.gtceu.api.fluids.store.FluidStorageKeys;
 import com.gregtechceu.gtceu.common.data.GTFluids;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.fluid.potion.PotionFluidHelper;
+import com.gregtechceu.gtceu.radiation.RadiationModule;
+import com.gregtechceu.gtceu.radiation.RadioactiveMaterials;
+import com.gregtechceu.gtceu.radiation.client.RadiationTooltips;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
@@ -75,7 +78,9 @@ public class TooltipsHandler {
         }
 
         Either<Material, MaterialEntry> material = HazardProperty.getValidHazardMaterial(stack);
-        if (material != null) {
+        if (RadiationModule.isEnabled()) RadiationTooltips.append(stack, tooltips);
+        if (material != null &&
+                !RadioactiveMaterials.replacesHazard(material.map(UnaryOperator.identity(), MaterialEntry::material))) {
             GTUtil.appendHazardTooltips(material.map(UnaryOperator.identity(), MaterialEntry::material), tooltips);
         }
 

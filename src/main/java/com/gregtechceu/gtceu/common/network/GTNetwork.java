@@ -9,6 +9,9 @@ import com.gregtechceu.gtceu.common.network.packets.hazard.SPacketSyncLevelHazar
 import com.gregtechceu.gtceu.common.network.packets.prospecting.SPacketProspectBedrockFluid;
 import com.gregtechceu.gtceu.common.network.packets.prospecting.SPacketProspectBedrockOre;
 import com.gregtechceu.gtceu.common.network.packets.prospecting.SPacketProspectOre;
+import com.gregtechceu.gtceu.radiation.SPacketContainerRadiation;
+import com.gregtechceu.gtceu.radiation.SPacketPlayerRadiation;
+import com.gregtechceu.gtceu.radiation.SPacketSyncRadiationTables;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceKey;
@@ -124,5 +127,8 @@ public class GTNetwork {
         register(SCPacketShareProspection.class, SCPacketShareProspection::new, null);
         register(SPacketStartProspectionShare.class, SPacketStartProspectionShare::new,
                 NetworkDirection.PLAY_TO_CLIENT);
+        register(SPacketSyncRadiationTables.class, SPacketSyncRadiationTables::new, NetworkDirection.PLAY_TO_CLIENT);
+        register(SPacketContainerRadiation.class, SPacketContainerRadiation::new, NetworkDirection.PLAY_TO_CLIENT);
+        register(SPacketPlayerRadiation.class, SPacketPlayerRadiation::new, NetworkDirection.PLAY_TO_CLIENT);
     }
 }

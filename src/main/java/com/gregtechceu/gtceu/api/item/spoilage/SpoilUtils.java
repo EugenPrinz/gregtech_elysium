@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.capability.GTCapability;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.core.config.GTEarlyConfig;
 import com.gregtechceu.gtceu.core.mixins.GTMixinPlugin;
+import com.gregtechceu.gtceu.radiation.ItemRadiation;
 import com.gregtechceu.gtceu.utils.GTUtil;
 
 import net.minecraft.core.BlockPos;
@@ -34,6 +35,8 @@ public class SpoilUtils {
         if (stack.isEmpty() || other.isEmpty() || !stack.hasTag() || !other.hasTag() ||
                 stack.getOrCreateTag().equals(other.getOrCreateTag()))
             return;
+        var level = SpoilContext.getDefaultLevel();
+        if (level != null) ItemRadiation.merge(stack, other, level.getGameTime());
         var cap1 = GTCapabilityHelper.getSpoilable(stack);
         var cap2 = GTCapabilityHelper.getSpoilable(other);
         if (cap1 != null && cap2 != null) {

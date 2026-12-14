@@ -249,6 +249,18 @@ public class GTBlocks {
             GTCEu.id("block/casings/solid/machine_casing_sturdy_hsse"), "Sturdy HSS-E Machine Casing");
     public static final BlockEntry<Block> CASING_PALLADIUM_SUBSTATION = createCasingBlock("palladium_substation",
             GTCEu.id("block/casings/solid/machine_casing_palladium_substation"), "Palladium Substation Casing");
+    public static final BlockEntry<Block> CASING_REACTOR = createCasingBlock("reactor_casing",
+            GTCEu.id("block/casings/solid/machine_casing_reactor"));
+    public static final BlockEntry<Block> CASING_WATER_REACTOR = createCasingBlock("water_reactor_casing",
+            GTCEu.id("block/casings/solid/machine_casing_water_reactor"));
+    /** Rods in water that glows. */
+    public static final BlockEntry<Block> WATER_REACTOR_CORE = createCasingBlock("water_reactor_core",
+            properties -> new Block(properties.lightLevel(state -> 12)),
+            GTCEu.id("block/casings/reactor/water_reactor_core"), () -> Blocks.IRON_BLOCK, () -> RenderType::solid);
+    public static final BlockEntry<Block> CONTROL_ROD_DRIVE = createSidedCasingBlock("control_rod_drive",
+            GTCEu.id("block/casings/reactor/control_rod_drive"));
+    public static final BlockEntry<Block> REACTOR_PLUG = createSidedCasingBlock("reactor_plug",
+            GTCEu.id("block/casings/reactor/plug"));
     public static final BlockEntry<GlassBlock> CASING_TEMPERED_GLASS = createGlassCasingBlock("tempered_glass",
             GTCEu.id("block/casings/transparent/tempered_glass"), () -> RenderType::translucent);
     public static final ImmutableMap<Material, BlockEntry<Block>> MATERIALS_TO_CASINGS;

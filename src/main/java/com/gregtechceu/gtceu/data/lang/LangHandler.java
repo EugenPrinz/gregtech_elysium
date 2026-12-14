@@ -35,6 +35,7 @@ public class LangHandler {
         IntegrationLang.init(provider);
         ItemLang.init(provider);
         MultiblockLang.init(provider);
+        RadiationLang.init(provider);
         MachineLang.init(provider);
         MaterialLang.init(provider);
         RecipeLang.init(provider);

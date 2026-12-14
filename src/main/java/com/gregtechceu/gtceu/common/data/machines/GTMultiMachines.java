@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.PropertyFluidFilter;
 import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
+import com.gregtechceu.gtceu.api.machine.MachineInstanceFactory;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.CoilWorkableElectricMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
@@ -17,6 +18,7 @@ import com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
+import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
 import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderHelper;
@@ -31,10 +33,14 @@ import com.gregtechceu.gtceu.common.machine.multiblock.primitive.CokeOvenMachine
 import com.gregtechceu.gtceu.common.machine.multiblock.primitive.PrimitiveBlastFurnaceMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.primitive.PrimitivePumpMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.steam.SteamHammerMachine;
+import com.gregtechceu.gtceu.common.machine.multiblock.steam.HeatExchangerMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.steam.SteamParallelMultiblockMachine;
 import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
 import com.gregtechceu.gtceu.common.mui.factory.CentralMonitorUIFactory;
 import com.gregtechceu.gtceu.config.ConfigHolder;
+import com.gregtechceu.gtceu.radiation.reactor.FastReactorMachine;
+import com.gregtechceu.gtceu.radiation.reactor.ReactorMachine;
+import com.gregtechceu.gtceu.radiation.reactor.WaterReactorMachine;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
@@ -54,10 +60,14 @@ import appeng.core.AEConfig;
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.value.sync.BooleanSyncValue;
 import brachy.modularui.value.sync.IntSyncValue;
+import com.tterrag.registrate.util.entry.BlockEntry;
 
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Function;
+import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
 import static com.gregtechceu.gtceu.api.GTValues.*;
 import static com.gregtechceu.gtceu.api.multiblock.Predicates.*;
@@ -931,6 +941,91 @@ public class GTMultiMachines {
                     .build())
             .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_palladium_substation"),
                     GTCEu.id("block/multiblock/power_substation"))
+            .register();
+
+    /** A tower with windows. See {@code data/gtceu/radiation/reactor} for what can be in its core. */
+    public static final MultiblockMachineDefinition WATER_REACTOR = registerReactor("water_reactor",
+            "Water Cooled Reactor", WaterReactorMachine::new, CASING_WATER_REACTOR,
+            definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
+                    .slice("#XXX#", "#XGX#", "#XGX#", "#XGX#", "#XXX#", "#####")
+                    .slice("XXXXX", "XCCCX", "XCCCX", "XCCCX", "XXXXX", "#RRR#")
+                    .slice("XXXXX", "GCCCG", "GCCCG", "GCCCG", "XXXXX", "#RRR#")
+                    .slice("XXXXX", "XCCCX", "XCCCX", "XCCCX", "XXXXX", "#RRR#")
+                    .slice("#XXX#", "#XSX#", "#XGX#", "#XGX#", "#XXX#", "#####")
+                    .where('#', any())
+                    .where('S', controller(blocks(definition.getBlock())))
+                    .where('C', blocks(WATER_REACTOR_CORE.get()))
+                    .where('G', blocks(CASING_LAMINATED_GLASS.get()))
+                    .where('R', blocks(CONTROL_ROD_DRIVE.get()))
+                    .where('X', reactorCasing(CASING_WATER_REACTOR, 54))
+                    .build());
+    /** A low tank with a pump on both sides. See {@code data/gtceu/radiation/reactor} for what can be in its core. */
+    public static final MultiblockMachineDefinition FAST_REACTOR = registerReactor("fast_reactor",
+            "Fast Neutron Reactor", FastReactorMachine::new, CASING_REACTOR,
+            definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
+                    .slice("##XXX##", "##XXX##", "##XXX##", "##XXX##", "#######")
+                    .slice("#XXXXX#", "#XCCCX#", "#XCCCX#", "#XXXXX#", "##LLL##")
+                    .slice("PXXXXXP", "PXCCCXP", "PXCCCXP", "TXXXXXT", "##LLL##")
+                    .slice("#XXXXX#", "#XCCCX#", "#XCCCX#", "#XXXXX#", "##LLL##")
+                    .slice("##XXX##", "##XSX##", "##XXX##", "##XXX##", "#######")
+                    .where('#', any())
+                    .where('S', controller(blocks(definition.getBlock())))
+                    .where('C', blocks(CASING_TUNGSTENSTEEL_PIPE.get()))
+                    .where('P', blocks(CASING_TUNGSTENSTEEL_PIPE.get()))
+                    .where('T', blocks(CASING_TUNGSTENSTEEL_GEARBOX.get()))
+                    .where('L', blocks(REACTOR_PLUG.get()))
+                    .where('X', reactorCasing(CASING_REACTOR, 54))
+                    .build());
+
+    private static MultiPredicate reactorCasing(Supplier<? extends Block> casing, int min) {
+        return blocks(casing.get()).setMinGlobalLimited(min)
+                .and(abilities(PartAbility.IMPORT_FLUIDS).setMinGlobalLimited(1, 1))
+                .and(abilities(PartAbility.EXPORT_FLUIDS).setMinGlobalLimited(1, 1))
+                .and(abilities(PartAbility.IMPORT_ITEMS).setMaxGlobalLimited(2, 1))
+                .and(abilities(PartAbility.EXPORT_ITEMS).setMaxGlobalLimited(2, 1));
+    }
+
+    private static MultiblockMachineDefinition registerReactor(String name, String lang,
+                                                               MachineInstanceFactory<ReactorMachine> factory,
+                                                               BlockEntry<Block> casing,
+                                                               Function<MultiblockMachineDefinition, IBlockPattern> pattern) {
+        return REGISTRATE.multiblock(name, factory)
+                .langValue(lang)
+                .rotationState(RotationState.NON_Y_AXIS)
+                .allowExtendedFacing(false)
+                .recipeType(DUMMY_RECIPES)
+                .appearanceBlock(casing)
+                .tooltips(IntStream.range(0, 4).mapToObj(line -> Component
+                        .translatable("gtceu.machine." + name + ".tooltip." + line)).toArray(Component[]::new))
+                .pattern(pattern)
+                .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_" +
+                        (casing == CASING_REACTOR ? "reactor" : name)), GTCEu.id("block/multiblock/" + name))
+                .register();
+    }
+
+    public static final MultiblockMachineDefinition HEAT_EXCHANGER = REGISTRATE
+            .multiblock("heat_exchanger", HeatExchangerMachine::new)
+            .langValue("Heat Exchanger")
+            .rotationState(RotationState.NON_Y_AXIS)
+            .allowExtendedFacing(false)
+            .recipeType(GTRecipeTypes.HEAT_EXCHANGER_RECIPES)
+            .appearanceBlock(CASING_STAINLESS_CLEAN)
+            .tooltips(Component.translatable("gtceu.machine.heat_exchanger.tooltip.0"),
+                    Component.translatable("gtceu.machine.heat_exchanger.tooltip.1"))
+            .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
+                    .slice("XXX", "XXX", "XXX")
+                    .slice("XXX", "XPX", "XXX")
+                    .slice("XXX", "XPX", "XXX")
+                    .slice("XXX", "XSX", "XXX")
+                    .where('S', controller(blocks(definition.getBlock())))
+                    .where('P', blocks(CASING_STEEL_PIPE.get()))
+                    .where('X', blocks(CASING_STAINLESS_CLEAN.get()).setMinGlobalLimited(22)
+                            .and(abilities(PartAbility.IMPORT_FLUIDS).setMinGlobalLimited(1, 2))
+                            .and(abilities(PartAbility.EXPORT_FLUIDS).setMinGlobalLimited(1, 2))
+                            .and(abilities(PartAbility.EXPORT_ITEMS).setMaxGlobalLimited(1, 1)))
+                    .build())
+            .workableCasingModel(GTCEu.id("block/casings/solid/machine_casing_clean_stainless_steel"),
+                    GTCEu.id("block/multiblock/heat_exchanger"))
             .register();
 
     public static final MultiblockMachineDefinition CHARCOAL_PILE_IGNITER = REGISTRATE

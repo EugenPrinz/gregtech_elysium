@@ -61,6 +61,7 @@ import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.integration.map.ClientCacheManager;
 import com.gregtechceu.gtceu.integration.map.WaypointManager;
 import com.gregtechceu.gtceu.integration.map.cache.server.ServerCache;
+import com.gregtechceu.gtceu.radiation.RadioactiveMaterials;
 import com.gregtechceu.gtceu.utils.TaskHandler;
 
 import net.minecraft.core.registries.Registries;
@@ -188,7 +189,7 @@ public class CommonEventListener {
             var material = hazardMaterial.map(UnaryOperator.identity(), MaterialEntry::material);
 
             HazardProperty property = material.getProperty(PropertyKey.HAZARD);
-            if (property == null) continue;
+            if (property == null || RadioactiveMaterials.replacesHazard(material)) continue;
             if (property.hazardTrigger.protectionType().isProtected(player)) {
                 // entity has proper safety equipment, so damage it per material every 5 seconds.
                 property.hazardTrigger.protectionType().damageEquipment(player, 1);

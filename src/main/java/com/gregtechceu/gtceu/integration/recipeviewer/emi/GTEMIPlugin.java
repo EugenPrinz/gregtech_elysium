@@ -13,6 +13,7 @@ import com.gregtechceu.gtceu.integration.recipeviewer.emi.orevein.GTBedrockOreEm
 import com.gregtechceu.gtceu.integration.recipeviewer.emi.orevein.GTOreVeinEmiCategory;
 import com.gregtechceu.gtceu.integration.recipeviewer.emi.recipe.GTModuleEMIRecipe;
 import com.gregtechceu.gtceu.integration.recipeviewer.emi.recipe.GTRecipeEMICategory;
+import com.gregtechceu.gtceu.radiation.RadiationModule;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.alchemy.Potion;
@@ -47,6 +48,10 @@ public class GTEMIPlugin implements EmiPlugin {
             }
         }
         registry.addCategory(ProgrammedCircuitEmiCategory.CATEGORY);
+        if (RadiationModule.isEnabled()) {
+            ItemConversionEmiCategory.IRRADIATION.register(registry);
+            ItemConversionEmiCategory.DECAY.register(registry);
+        }
 
         // Recipes
         MultiblockInfoEmiCategory.registerDisplays(registry);

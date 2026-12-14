@@ -8,6 +8,7 @@ import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.integration.map.ftbchunks.FTBChunksRenderer;
 import com.gregtechceu.gtceu.integration.map.journeymap.JourneymapRenderer;
 import com.gregtechceu.gtceu.integration.map.xaeros.XaerosRenderer;
+import com.gregtechceu.gtceu.radiation.RadiationLevel;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.Level;
 
 import lombok.Getter;
 
+import java.awt.geom.Area;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -79,6 +81,13 @@ public class GroupingMapRenderer extends GenericMapRenderer {
             value |= renderer.removeMarker(dim, id);
         }
         return value;
+    }
+
+    @Override
+    public void setRadiationZone(ResourceKey<Level> dim, RadiationLevel level, Area area) {
+        for (GenericMapRenderer renderer : rendererList) {
+            renderer.setRadiationZone(dim, level, area);
+        }
     }
 
     @Override

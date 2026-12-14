@@ -1,0 +1,10 @@
+{
+  "values": {
+    "gtceu:lead_crate": 0,
+    "gtceu:lv_shielded_container": 0.5,
+    "gtceu:mv_shielded_container": 0.4,
+    "gtceu:hv_shielded_container": 0.3,
+    "gtceu:ev_shielded_container": 0.2,
+    "gtceu:iv_shielded_container": 0.1
+  }
+}

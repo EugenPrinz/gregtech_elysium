@@ -621,6 +621,7 @@ public class GTMaterials {
     public static Material UraniumHexafluoride;
     public static Material EnrichedUraniumHexafluoride;
     public static Material DepletedUraniumHexafluoride;
+    public static Material RadioactiveSodium;
     public static Material NitrousOxide;
     public static Material EnderPearl;
     public static Material PotassiumFeldspar;

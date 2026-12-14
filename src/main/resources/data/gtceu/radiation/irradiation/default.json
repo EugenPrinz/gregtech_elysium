@@ -1,0 +1,9 @@
+{
+  "materials": {
+    "gtceu:uranium": { "result": "gtceu:plutonium", "amount": 500000 },
+    "gtceu:topaz": { "result": "gtceu:blue_topaz", "amount": 50000 }
+  },
+  "items": {
+    "gtceu:silicon_boule": { "result": "gtceu:phosphorus_boule", "amount": 200000 }
+  }
+}

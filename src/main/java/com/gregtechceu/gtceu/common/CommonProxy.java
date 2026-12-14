@@ -52,6 +52,7 @@ import com.gregtechceu.gtceu.integration.create.GTCreateIntegration;
 import com.gregtechceu.gtceu.integration.kjs.GTRegistryInfo;
 import com.gregtechceu.gtceu.integration.kjs.helpers.GTKubeJSEventHooks;
 import com.gregtechceu.gtceu.integration.map.WaypointManager;
+import com.gregtechceu.gtceu.radiation.RadiationContent;
 import com.gregtechceu.gtceu.utils.input.SyncedKeyMappings;
 
 import net.minecraft.server.packs.PackType;
@@ -154,6 +155,7 @@ public class CommonProxy {
         GTItemModules.init();
         GTItems.init();
         GTHighCircuits.init();
+        RadiationContent.init();
         GTDimensionMarkers.init();
         ChanceLogic.init();
         WaypointManager.init();

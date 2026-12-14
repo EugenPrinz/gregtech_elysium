@@ -95,7 +95,7 @@ public class EnergyNetHandler implements IEnergyContainer {
             amperesUsed += amps;
             long voltageTraveled = voltage;
             for (CableBlockEntity cable : path.getPath()) {
-                voltageTraveled -= cable.getNodeData().getLossPerBlock();
+                voltageTraveled -= cable.getLossPerBlock();
                 if (voltageTraveled <= 0) break;
 
                 if (!cable.isRemoved()) {

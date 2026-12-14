@@ -48,6 +48,9 @@ public class CableBlockProvider implements IBlockComponentProvider, IServerDataP
                 iTooltip.append(FormattingUtil.prepend("common.gtceu.amperage",
                         DECIMAL_FORMAT_1F.format(tag.getDouble("maxAmperage"))));
 
+                if (tag.getBoolean("irradiated")) {
+                    iTooltip.add(Component.translatable("gtceu.top.cable_irradiated"));
+                }
                 if (temperature != CableBlockEntity.getDefaultTemp()) {
                     iTooltip.add(Component.translatable("integration.gtceu.jade.cable.overloaded", progressToFailure(
                             CableBlockEntity.getDefaultTemp(), CableBlockEntity.getMeltTemp(), temperature))
@@ -70,6 +73,7 @@ public class CableBlockProvider implements IBlockComponentProvider, IServerDataP
                 cableData.putDouble("maxAmperage", cable.getMaxAmperage());
                 cableData.putDouble("currentAmperage", cable.getAverageAmperage());
                 cableData.putInt("temperature", cable.getTemperature());
+                cableData.putBoolean("irradiated", cable.isIrradiated());
                 data.put("cableData", cableData);
             }
         }

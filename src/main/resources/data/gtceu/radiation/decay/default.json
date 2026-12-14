@@ -1,0 +1,5 @@
+{
+  "materials": {
+    "gtceu:plutonium_241": { "result": "gtceu:americium", "amount": 144 }
+  }
+}

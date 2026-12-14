@@ -15,6 +15,8 @@ import com.gregtechceu.gtceu.integration.recipeviewer.jei.orevein.GTBedrockOreIn
 import com.gregtechceu.gtceu.integration.recipeviewer.jei.orevein.GTOreVeinInfoCategory;
 import com.gregtechceu.gtceu.integration.recipeviewer.jei.recipe.GTRecipeJEICategory;
 import com.gregtechceu.gtceu.integration.recipeviewer.jei.subtype.PotionFluidSubtypeInterpreter;
+import com.gregtechceu.gtceu.radiation.ItemConversions;
+import com.gregtechceu.gtceu.radiation.RadiationModule;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -67,6 +69,10 @@ public class GTJEIPlugin implements IModPlugin {
         registry.addRecipeCategories(new GTOreVeinInfoCategory(jeiHelpers));
         registry.addRecipeCategories(new GTBedrockFluidInfoCategory(jeiHelpers));
         registry.addRecipeCategories(new ProgrammedCircuitJeiCategory(jeiHelpers));
+        if (RadiationModule.isEnabled()) {
+            registry.addRecipeCategories(new ItemConversionJeiCategory(jeiHelpers, ItemConversions.IRRADIATION));
+            registry.addRecipeCategories(new ItemConversionJeiCategory(jeiHelpers, ItemConversions.DECAY));
+        }
 
         if (ConfigHolder.INSTANCE.machines.doBedrockOres)
             registry.addRecipeCategories(new GTBedrockOreInfoCategory(jeiHelpers));
@@ -107,6 +113,7 @@ public class GTJEIPlugin implements IModPlugin {
             GTBedrockOreInfoCategory.registerRecipes(registration);
         registration.addRecipes(ProgrammedCircuitJeiCategory.RECIPE_TYPE,
                 List.of(new ProgrammedCircuitJeiCategory.GTProgrammedCircuitWrapper()));
+        if (RadiationModule.isEnabled()) ItemConversionJeiCategory.registerRecipes(registration);
     }
 
     @Override

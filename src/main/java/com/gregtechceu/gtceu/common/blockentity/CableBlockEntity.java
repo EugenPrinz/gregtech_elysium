@@ -5,6 +5,7 @@ import com.gregtechceu.gtceu.api.blockentity.PipeBlockEntity;
 import com.gregtechceu.gtceu.api.capability.GTCapability;
 import com.gregtechceu.gtceu.api.capability.GTCapabilityHelper;
 import com.gregtechceu.gtceu.api.capability.IEnergyContainer;
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.WireProperties;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.item.tool.GTToolType;
@@ -20,6 +21,7 @@ import com.gregtechceu.gtceu.common.data.GTMaterialBlocks;
 import com.gregtechceu.gtceu.common.item.behavior.PortableScannerBehavior;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.pipelike.cable.*;
+import com.gregtechceu.gtceu.radiation.IrradiatedCables;
 import com.gregtechceu.gtceu.utils.GTMath;
 import com.gregtechceu.gtceu.utils.GTUtil;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
@@ -73,6 +75,10 @@ public class CableBlockEntity extends PipeBlockEntity<Insulation, WireProperties
     @SyncToClient
     private int temperature = getDefaultTemp();
     private TickableSubscription heatSubs;
+
+    /** The radiation is so strong that the insulation doesn't work, see {@link IrradiatedCables}. */
+    @Getter
+    private boolean irradiated;
 
     public CableBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
         super(type, pos, blockState);
@@ -166,7 +172,29 @@ public class CableBlockEntity extends PipeBlockEntity<Insulation, WireProperties
             if (temperature > getDefaultTemp()) {
                 subscribeHeat();
             }
+            if (getPipeType().isCable()) IrradiatedCables.add(this);
         }
+    }
+
+    @Override
+    public void setRemoved() {
+        super.setRemoved();
+        if (level != null && !level.isClientSide) IrradiatedCables.remove(this);
+    }
+
+    public void setIrradiated(boolean irradiated) {
+        if (this.irradiated == irradiated) return;
+        this.irradiated = irradiated;
+        // the loss is part of the cached routes
+        EnergyNet net = getEnergyNet();
+        if (net != null) net.onPipeConnectionsUpdate();
+    }
+
+    /** Unlike the node data, this considers that insulation doesn't work in strong radiation. */
+    public int getLossPerBlock() {
+        if (!irradiated) return getNodeData().getLossPerBlock();
+        WireProperties wire = getPipeBlock().material.getProperty(PropertyKey.WIRE);
+        return getPipeType().getUninsulated().modifyProperties(wire).getLossPerBlock();
     }
 
     private void subscribeHeat() {
@@ -380,6 +408,7 @@ public class CableBlockEntity extends PipeBlockEntity<Insulation, WireProperties
             list.add(Component.translatable("item.gtceu.behavior.portable_scanner.amp_per_sec",
                     Component.translatable(FormattingUtil.formatNumbers(getAverageAmperage()))
                             .withStyle(ChatFormatting.RED)));
+            if (irradiated) list.add(Component.translatable("gtceu.top.cable_irradiated"));
         }
 
         return list;

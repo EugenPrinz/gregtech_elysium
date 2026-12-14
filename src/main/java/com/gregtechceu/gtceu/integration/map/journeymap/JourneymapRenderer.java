@@ -12,6 +12,9 @@ import com.gregtechceu.gtceu.integration.map.GenericMapRenderer;
 import com.gregtechceu.gtceu.integration.map.WaypointManager;
 import com.gregtechceu.gtceu.integration.map.layer.builtin.FluidRenderLayer;
 import com.gregtechceu.gtceu.integration.map.layer.builtin.OreRenderLayer;
+import com.gregtechceu.gtceu.integration.map.layer.builtin.RadiationRenderLayer;
+import com.gregtechceu.gtceu.radiation.RadiationLevel;
+import com.gregtechceu.gtceu.radiation.client.RadiationColors;
 import com.gregtechceu.gtceu.utils.GradientUtil;
 
 import net.minecraft.client.Minecraft;
@@ -31,11 +34,13 @@ import journeymap.client.api.IClientAPI;
 import journeymap.client.api.display.*;
 import journeymap.client.api.model.MapImage;
 import journeymap.client.api.model.MapPolygon;
+import journeymap.client.api.model.MapPolygonWithHoles;
 import journeymap.client.api.model.ShapeProperties;
 import journeymap.client.api.util.PolygonHelper;
 import journeymap.client.api.util.UIState;
 import lombok.Getter;
 
+import java.awt.geom.Area;
 import java.awt.geom.Point2D;
 import java.util.HashMap;
 import java.util.List;
@@ -113,8 +118,46 @@ public class JourneymapRenderer extends GenericMapRenderer {
     }
 
     @Override
+    public void setRadiationZone(ResourceKey<Level> dim, RadiationLevel level, Area area) {
+        String prefix = RadiationRenderLayer.getIdPrefix(dim, level);
+        IClientAPI api = JourneyMapPlugin.getJmApi();
+        markers.entrySet().removeIf(entry -> {
+            if (!entry.getKey().startsWith(prefix)) return false;
+            api.remove(entry.getValue());
+            return true;
+        });
+        if (area.isEmpty() || !api.playerAccepts(GTCEu.MOD_ID, DisplayType.Polygon)) return;
+
+        int color = RadiationColors.getColor(level) & 0xFFFFFF;
+        ShapeProperties shapeProps = new ShapeProperties()
+                .setStrokeWidth(1)
+                .setStrokeColor(color)
+                .setStrokeOpacity(.8f)
+                .setFillColor(color)
+                .setFillOpacity(.3f);
+        int part = 0;
+        for (MapPolygonWithHoles polygon : PolygonHelper.createPolygonFromArea(area, 70)) {
+            String id = prefix + part++;
+            PolygonOverlay overlay = new PolygonOverlay(GTCEu.MOD_ID, id, dim, shapeProps, polygon);
+            overlay.setTitle(RadiationRenderLayer.getTooltip(level).getString())
+                    // the more dangerous zones are inside the others
+                    .setDisplayOrder(level.ordinal())
+                    .setOverlayListener(new RadiationZoneListener(dim, level, overlay));
+            markers.put(id, overlay);
+            if (!this.doShowLayer(RadiationRenderLayer.KEY)) continue;
+            try {
+                api.show(overlay);
+            } catch (Exception e) {
+                // It never actually throws anything...
+                GTCEu.LOGGER.error("Failed to enable radiation zone {}", id, e);
+            }
+        }
+    }
+
+    @Override
     public boolean doShowLayer(String name) {
-        return JourneyMapPlugin.getOptions().showLayer(name);
+        // the options don't exist before JourneyMap is initialized
+        return JourneyMapPlugin.getOptions() != null && JourneyMapPlugin.getOptions().showLayer(name);
     }
 
     @Override

@@ -854,6 +854,7 @@ public class ElementMaterials {
 
         Sodium = new Material.Builder(GTCEu.id("sodium"))
                 .dust()
+                .liquid(new FluidBuilder().temperature(371))
                 .color(0x7c80ff).secondaryColor(0x2b30a3).iconSet(METALLIC)
                 .element(GTElements.Na)
                 .buildAndRegister();

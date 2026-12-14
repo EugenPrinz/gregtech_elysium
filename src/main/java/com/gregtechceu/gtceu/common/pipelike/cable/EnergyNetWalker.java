@@ -56,7 +56,7 @@ public class EnergyNetWalker extends PipeNetWalker<CableBlockEntity, WirePropert
     @Override
     protected void checkPipe(CableBlockEntity pipeTile, BlockPos pos) {
         pipes = ArrayUtils.add(pipes, pipeTile);
-        loss += pipeTile.getNodeData().getLossPerBlock();
+        loss += pipeTile.getLossPerBlock();
     }
 
     @Override

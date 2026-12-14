@@ -47,6 +47,7 @@ import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.integration.kjs.GTRegistryInfo;
 import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 import com.gregtechceu.gtceu.utils.lang.LangUtil;
+import com.gregtechceu.gtceu.radiation.RtgMachine;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -819,6 +820,19 @@ public class GTMachines {
 
     public static MachineDefinition WOODEN_CRATE = registerCrate(REGISTRATE, GTMaterials.Wood, 27, 9, "Wooden Crate");
     public static MachineDefinition BRONZE_CRATE = registerCrate(REGISTRATE, GTMaterials.Bronze, 54, 9, "Bronze Crate");
+    /** Keeps the radiation of the items inside, see {@code data/gtceu/radiation/containers}. */
+    public static MachineDefinition LEAD_CRATE = registerCrate(REGISTRATE, GTMaterials.Lead, 27, 9, "Lead Crate");
+    /** See {@code data/gtceu/radiation/rtg_fuel} for the capsules. */
+    public static final MachineDefinition RTG = REGISTRATE.machine("rtg", info -> new RtgMachine(info, HV))
+            .langValue("Radioisotope Thermoelectric Generator")
+            .tier(HV)
+            .rotationState(RotationState.ALL)
+            .overlayTieredHullModel(GTCEu.id("block/machine/template/rtg_overlay"))
+            .tooltips(Component.translatable("gtceu.machine.rtg.tooltip.0"),
+                    Component.translatable("gtceu.machine.rtg.tooltip.1"),
+                    GTCommonComponents.Tooltips.voltage(IO.OUT, HV),
+                    GTCommonComponents.Tooltips.energyCapacity(GTValues.V[HV] * 64))
+            .register();
     public static MachineDefinition STEEL_CRATE = registerCrate(REGISTRATE, GTMaterials.Steel, 72, 9, "Steel Crate");
     public static MachineDefinition ALUMINIUM_CRATE = registerCrate(REGISTRATE, GTMaterials.Aluminium, 90, 10,
             "Aluminium Crate");
