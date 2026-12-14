@@ -1,53 +1,53 @@
-<p align="center"><img src="https://raw.githubusercontent.com/GregTechCEu/Branding/refs/heads/master/gregtech_ceu_modern_logo_large_modern.png" alt="Logo"></p>
-<h1 align="center">GregTech CEu: Modern</h1>
-<p align="center">GregTech:CEu for modern Minecraft versions MinecraftForge (1.20.1) & NeoForge (1.21.1+).</p>
-<h1 align="center">
-    <a href="https://www.curseforge.com/minecraft/mc-mods/gregtechceu-modern"><img src="https://img.shields.io/badge/Available%20for-MC%201.20.1+%20-informational?style=for-the-badge" alt="Supported Versions"></a>
-    <a href="https://github.com/GregTechCEu/GregTech-Modern/blob/1.20.1/LICENSE"><img src="https://img.shields.io/github/license/GregTechCEu/GregTech?style=for-the-badge" alt="License"></a>
-    <a href="https://discord.gg/bWSWuYvURP"><img src="https://img.shields.io/discord/701354865217110096?color=5464ec&label=Discord&style=for-the-badge" alt="Discord"></a>
-    <br>
-    <a href="https://www.curseforge.com/minecraft/mc-mods/gregtechceu-modern"><img src="https://cf.way2muchnoise.eu/890405.svg?badge_style=for_the_badge" alt="CurseForge"></a>
-    <a href="https://modrinth.com/mod/gregtechceu-modern"><img src="https://img.shields.io/modrinth/dt/gregtechceu-modern?logo=modrinth&label=&suffix=%20&style=for-the-badge&color=2d2d2d&labelColor=5ca424&logoColor=1c1c1c" alt="Modrinth"></a>
-    <a href="https://github.com/GregTechCEu/GregTech-Modern/releases"><img src="https://img.shields.io/github/downloads/GregTechCEu/GregTech-Modern/total?sort=semver&logo=github&label=&style=for-the-badge&color=2d2d2d&labelColor=545454&logoColor=FFFFFF" alt="GitHub"></a>
-</h1>
+# GregTech Elysium
 
-### [Wiki](https://gregtechceu.github.io/GregTech-Modern/)
+Форк [GregTech CEu: Modern](https://github.com/GregTechCEu/GregTech-Modern) для Minecraft 1.20.1 (Forge). Цель: сделать каждый тир интересным, а не просто дороже прошлого, и опереть механики на реальность.
 
-## Developers
+*An unofficial fork of GregTech CEu: Modern for Minecraft 1.20.1 (Forge) with mechanics based on reality. Work in progress, there are no releases yet.*
 
-To add GTCEu: Modern (GTM) to your project as a dependency, add the following to your `build.gradle`:
-```groovy
-repositories {
-    maven {
-        name = 'GTCEu Maven'
-        url = 'https://maven.gtceu.com'
-        content {
-            includeGroup 'com.gregtechceu.gtceu'
-        }
-    }
-}
+> **Форк в разработке.** Готовых сборок нет, баланс и рецепты будут меняться. Делайте копии миров.
+>
+> Об ошибках этого форка пишите [сюда](https://github.com/EugenPrinz/gregtech_elysium/issues), а не авторам GregTech CEu: Modern.
+
+## Что добавлено
+
+- **Давление пара.** Три сорта пара: низкого давления, высокого и перегретый. Трубы держат не всякий сорт, а в большом котле растёт давление, если пар некуда деть.
+- **Радиация.** Радиоактивные предметы облучают всё рядом, защищают расстояние, стены и костюмы. Есть счётчик Гейгера, РИТЭГ, водяной реактор и реактор на быстрых нейтронах.
+- **Глубокий мир.** Отдельный тип мира: море на высоте 0, дно на −1280. Пять геологических провинций, новые породы и свои рудные жилы. Обычный мир не меняется.
+- **Голограмма структур.** Показывает мультиблок в мире и помогает его достроить, можно выбрать варианты блоков.
+- **Отключение рецептов.** В настройках можно убрать все рецепты GregTech или рецепты выбранных модов. По умолчанию выключено.
+- **Материалы и текстуры.** Заглушки для элементов, у которых не было предметов, линейки схем до MAX, новые текстуры. У части новых предметов ещё нет рецептов.
+- **Русский перевод** дополнен и исправлен.
+
+## Сборка из исходников
+
+Нужна Java 17. Готовый файл появится в `build/libs`.
+
 ```
-Then, you can add it as a dependency, with `${mc_version}` being your Minecraft version target and `${gtm_version}` being the version of GTM you want to use.
-```groovy
-dependencies {
-	// Forge (see below block as well if you use Forge Gradle)
-	implementation fg.deobf("com.gregtechceu.gtceu:gtceu-${mc_version}:${gtm_version}")
-
-	// NeoForge
-	implementation "com.gregtechceu.gtceu:gtceu-${mc_version}:${gtm_version}"
-
-	// Architectury
-	modImplementation "com.gregtechceu.gtceu:gtceu-${mc_version}:${gtm_version}"
-}
+./gradlew build
 ```
 
-### IDE Requirements (when using IntelliJ IDEA)
+Запустить игру для проверки:
 
-For contributing to this mod, the [Lombok plugin](https://plugins.jetbrains.com/plugin/6317-lombok) for IntelliJ IDEA is strictly required.  
-Additionally, the [Minecraft Development plugin](https://plugins.jetbrains.com/plugin/8327-minecraft-development) is recommended.
+```
+./gradlew runClient
+```
 
+Запустить игровые тесты:
 
-## Credited Works
+```
+./gradlew runGameTestServer
+```
+
+Для работы в IntelliJ IDEA нужен плагин [Lombok](https://plugins.jetbrains.com/plugin/6317-lombok).
+
+## Происхождение и лицензия
+
+Форк сделан на основе GregTech CEu: Modern 8.0.0, коммит [`69c0456f6a`](https://github.com/GregTechCEu/GregTech-Modern/commit/69c0456f6a). Изменения вносятся с декабря 2026 года. Исходный код мода написали [его авторы](https://github.com/GregTechCEu/GregTech-Modern/graphs/contributors), полная история до этого коммита лежит в их репозитории. Этот форк с ними не связан и ими не поддерживается.
+
+Лицензия: [LGPL-3.0](LICENSE), как и у исходного мода.
+
+### Текстуры и другие работы, вошедшие в исходный мод
+
 - Most textures are originally from [Gregtech: Refreshed](https://modrinth.com/resourcepack/gregtech-refreshed) by @ULSTICK. With some consistency edits and additions by @Ghostipedia.
 - Some textures are originally from the **[ZedTech GTCEu Resourcepack](https://github.com/brachy84/zedtech-ceu)**, with some changes made by the community.
 - New material item textures by @TTFTCUTS and @Rosethorns.
@@ -56,5 +56,3 @@ Additionally, the [Minecraft Development plugin](https://plugins.jetbrains.com/p
 - Ender Fluid Link Cover, Auto-Maintenance Hatch, Optical Fiber, and Data Bank Textures are from **[TecTech](https://github.com/Technus/TecTech)**.
 - Steam Grinder is from **[GregTech++](https://www.curseforge.com/minecraft/mc-mods/gregtech-gt-gtplusplus)**.
 - Certificate of Not Being a Noob Anymore is from **[Crops++](https://www.curseforge.com/minecraft/mc-mods/berries)**.
-
-See something we forgot to credit? Reach out to us on Discord, or open an issue and ask for appropriate credit, we will happily mark it here
