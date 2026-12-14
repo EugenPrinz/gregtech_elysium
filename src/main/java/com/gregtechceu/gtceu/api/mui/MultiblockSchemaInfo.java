@@ -2,6 +2,7 @@ package com.gregtechceu.gtceu.api.mui;
 
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
+import com.gregtechceu.gtceu.api.multiblock.blueprint.ChannelSettings;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.ExpandablePattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
@@ -87,6 +88,10 @@ public class MultiblockSchemaInfo {
 
     @Getter
     private Int2IntMap userSliceRepeats;
+    /// Choices for all multiblocks. They belong to the terminal, so they are not saved here
+    @Getter
+    @Setter
+    private ChannelSettings channels = ChannelSettings.EMPTY;
     @Getter
     private final IntList userDimensions;
     @Getter
@@ -151,6 +156,8 @@ public class MultiblockSchemaInfo {
         this.structureHelper.populate(this, resultStructure, pattern, this.userGlobalBlockPreferences,
                 frontFacing, upFacing, isFlipped);
 
+        applyChannels(resultStructure, pattern, frontFacing, upFacing, isFlipped);
+
         Long2ReferenceMap<BlockState> schemaMap = new Long2ReferenceOpenHashMap<>();
         this.blockCounts.clear();
         for (var entry : resultStructure.entrySet()) {
@@ -169,6 +176,22 @@ public class MultiblockSchemaInfo {
 
         if (onSchemaRefresh != null) {
             onSchemaRefresh.run();
+        }
+    }
+
+    private void applyChannels(Map<BlockPos, BlockInfo> blocks, IBlockPattern pattern, Direction frontFacing,
+                               Direction upFacing, boolean isFlipped) {
+        if (this.channels.isEmpty() || this.structureHelper == null) return;
+        for (var entry : blocks.entrySet()) {
+            BlockInfo expected = entry.getValue();
+            // choices for this multiblock are more important
+            if (this.userGlobalBlockPreferences.containsKey(entry.getKey())) continue;
+            Block block = expected.getBlockState().getBlock();
+            if (this.blockPreferences.values().stream().anyMatch(info -> info.getBlockState().is(block))) continue;
+            BlockInfo chosen = this.channels.choose(expected.getBlockState(),
+                    this.structureHelper.getPopulatedPredicate(pattern, entry.getKey(), frontFacing, upFacing,
+                            isFlipped));
+            if (chosen != null) entry.setValue(chosen);
         }
     }
 }

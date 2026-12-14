@@ -52,12 +52,8 @@ public class PatternPreviewRenderer {
 
     public static final PatternPreviewRenderer INSTANCE = new PatternPreviewRenderer();
 
-    private static final Map<RenderLevelStageEvent.Stage, RenderType> STAGE_RENDER_TYPES = Util
-            .make(new IdentityHashMap<>(), map -> {
-                for (RenderType renderType : RenderType.chunkBufferLayers()) {
-                    map.put(RenderLevelStageEvent.Stage.fromRenderType(renderType), renderType);
-                }
-            });
+    /// how opaque the preview is
+    private static final float ALPHA = 0.65f;
 
     private @Nullable MutableSchema schema;
     private @Nullable RenderLevel renderLevel;
@@ -79,32 +75,12 @@ public class PatternPreviewRenderer {
         notifyRecompile();
     }
 
-    // Layer to show in the render preview, MAX_INT is show all
-    private int layers = Integer.MAX_VALUE;
+    public boolean isShowing(MutableSchema schema) {
+        return this.schema == schema && timeout.get() > 0;
+    }
 
-    public void showPreviewCycleLevel(BlockPos controllerPos, MutableSchema schema, int duration) {
-        if (controllerPos.equals(this.controllerPos)) {
-            var bounds = schema.getBounds();
-            int min = bounds.getFirst().getY();
-            int max = bounds.getSecond().getY();
-            if (layers == Integer.MAX_VALUE) {
-                layers = min;
-            } else {
-                layers += 1;
-                if (layers > max) {
-                    layers = Integer.MAX_VALUE;
-                }
-            }
-        } else {
-            layers = Integer.MAX_VALUE;
-        }
-        RenderFilter renderFilter;
-        if (layers == Integer.MAX_VALUE) {
-            renderFilter = RenderFilter.ALL;
-        } else {
-            renderFilter = (pos, state) -> pos.getY() == layers;
-        }
-        showPreview(controllerPos, schema, renderFilter, duration);
+    public int getRemainingTicks() {
+        return Math.max(timeout.get(), 0);
     }
 
     public void clientTick() {
@@ -119,22 +95,25 @@ public class PatternPreviewRenderer {
         if (this.schema == null || this.controllerPos == null) return;
         if (!camera.isInitialized()) return;
 
-        RenderType renderType = STAGE_RENDER_TYPES.get(stage);
-        if (renderType == null && stage != RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) return;
-
-        poseStack.pushPose();
-        poseStack.translate(controllerPos.getX(), controllerPos.getY(), controllerPos.getZ());
+        // everything behind the preview has to be drawn already, otherwise it would not shine through
+        if (stage != RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) return;
 
         Vec3 cameraPos = camera.getPosition();
-        if (renderType != null) {
-            // render the appropriate chunk layer if renderType is a chunk render layer
-            renderBlocks(renderType, poseStack, cameraPos);
-        } else {
-            // render block entities if renderType==null
-            renderBlockEntities(poseStack, bufferSource, partialTick, cameraPos);
+        // Keep this out of the pose: the fog is calculated from the offset and the pose separately,
+        // so large coordinates in the pose would hide the preview in the fog
+        Vec3 offset = Vec3.atLowerCornerOf(controllerPos).subtract(cameraPos);
+        RenderCompileResults compileResults = checkRecompile(cameraPos);
+        if (compileResults != null) {
+            // Fill the depth buffer first. This way only the closest faces are blended with the world,
+            // and the order in which the blocks are drawn does not matter
+            for (RenderType renderType : RenderType.chunkBufferLayers()) {
+                renderBlocks(compileResults, renderType, poseStack, offset, true);
+            }
+            for (RenderType renderType : RenderType.chunkBufferLayers()) {
+                renderBlocks(compileResults, renderType, poseStack, offset, false);
+            }
+            renderBlockEntities(compileResults, poseStack, bufferSource, partialTick, offset);
         }
-
-        poseStack.popPose();
     }
 
     public void notifyRecompile() {
@@ -165,12 +144,15 @@ public class PatternPreviewRenderer {
                         () -> this.lastRenderCompileTask.compileBlockBuffers(compileResults, cameraPos)),
                 Util.backgroundExecutor())
                 .thenCompose(Function.identity())
-                .whenComplete((result, error) -> {
+                // has to be on the main thread, because this deletes the old buffers
+                .whenCompleteAsync((result, error) -> {
                     if (error != null) {
                         Minecraft.getInstance().delayCrash(CrashReport.forThrowable(error, "Batching chunks"));
                     } else {
-                        CompileStatus status = result.status;
+                        // the preview may have been closed in the meantime
+                        CompileStatus status = this.schema == null ? CompileStatus.CANCELED : result.status;
                         if (shouldDiscard(status)) {
+                            result.clearBuffers();
                             this.chunkBufferBuilders.discardAll();
                         } else {
                             this.chunkBufferBuilders.clearAll();
@@ -183,7 +165,7 @@ public class PatternPreviewRenderer {
                         }
                         this.compileStatus.set(status);
                     }
-                });
+                }, Minecraft.getInstance());
     }
 
     public void dispose() {
@@ -192,8 +174,11 @@ public class PatternPreviewRenderer {
             this.compiledRenderResult.get().clearBuffers();
             this.compiledRenderResult.set(null);
         }
-        this.chunkBufferBuilders.discardAll();
-        this.compileStatus.set(CompileStatus.CANCELED);
+        // while compiling, the buffers belong to another thread. They are discarded once it has finished
+        if (this.compileStatus.get() != CompileStatus.COMPILING) {
+            this.chunkBufferBuilders.discardAll();
+            this.compileStatus.set(CompileStatus.CANCELED);
+        }
 
         this.schema = null;
         this.controllerPos = null;
@@ -218,11 +203,15 @@ public class PatternPreviewRenderer {
         return results;
     }
 
-    protected void renderBlocks(RenderType renderType, PoseStack poseStack, Vec3 cameraPos) {
-        RenderCompileResults compileResults = checkRecompile(cameraPos);
-        if (compileResults == null) return;
+    protected void renderBlocks(RenderCompileResults compileResults, RenderType renderType, PoseStack poseStack,
+                                Vec3 offset, boolean depthOnly) {
+        if (compileResults.isEmpty(renderType)) return;
 
         renderType.setupRenderState();
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.depthMask(depthOnly);
+        RenderSystem.colorMask(!depthOnly, !depthOnly, !depthOnly, !depthOnly);
         ModelBlockRenderer.enableCaching();
 
         // set up shader uniforms
@@ -244,7 +233,8 @@ public class PatternPreviewRenderer {
             shader.INVERSE_VIEW_ROTATION_MATRIX.set(RenderSystem.getInverseViewRotationMatrix());
         }
         if (shader.COLOR_MODULATOR != null) {
-            shader.COLOR_MODULATOR.set(RenderSystem.getShaderColor());
+            float[] color = RenderSystem.getShaderColor();
+            shader.COLOR_MODULATOR.set(color[0], color[1], color[2], color[3] * ALPHA);
         }
         if (shader.GLINT_ALPHA != null) {
             shader.GLINT_ALPHA.set(RenderSystem.getShaderGlintAlpha());
@@ -269,44 +259,47 @@ public class PatternPreviewRenderer {
         }
 
         if (shader.CHUNK_OFFSET != null) {
-            shader.CHUNK_OFFSET.set((float) -cameraPos.x, (float) -cameraPos.y, (float) -cameraPos.z);
+            shader.CHUNK_OFFSET.set((float) offset.x, (float) offset.y, (float) offset.z);
         }
 
         RenderSystem.setupShaderLights(shader);
         shader.apply();
 
         // actually draw the chunk
-        if (!compileResults.isEmpty(renderType)) {
-            if (ModularUI.Mods.isSodiumLikeLoaded()) {
-                SodiumCompat.markSpritesAsActive(compileResults.activeFluidSprites);
-            }
+        if (ModularUI.Mods.isSodiumLikeLoaded()) {
+            SodiumCompat.markSpritesAsActive(compileResults.activeFluidSprites);
+        }
 
-            VertexBuffer vertexBuffer = compileResults.getOrCreateChunkBuffers().get(renderType);
-            // check if the buffer is invalid in case someone breaks it
-            // noinspection ConstantValue
-            if (vertexBuffer.isInvalid() || vertexBuffer.getFormat() == null) return;
-
+        VertexBuffer vertexBuffer = compileResults.getOrCreateChunkBuffers().get(renderType);
+        // check if the buffer is invalid in case someone breaks it
+        // noinspection ConstantValue
+        if (!vertexBuffer.isInvalid() && vertexBuffer.getFormat() != null) {
             vertexBuffer.bind();
             vertexBuffer.draw();
         }
 
+        // other users of this shader expect no offset
+        if (shader.CHUNK_OFFSET != null) {
+            shader.CHUNK_OFFSET.set(0.0f, 0.0f, 0.0f);
+        }
         shader.clear();
         VertexBuffer.unbind();
+        RenderSystem.colorMask(true, true, true, true);
+        RenderSystem.depthMask(true);
+        RenderSystem.disableBlend();
         renderType.clearRenderState();
     }
 
-    protected void renderBlockEntities(PoseStack poseStack, MultiBufferSource.BufferSource bufferSource,
-                                       float partialTick, Vec3 cameraPos) {
-        RenderCompileResults compileResults = checkRecompile(cameraPos);
-        if (compileResults == null) return;
-
+    protected void renderBlockEntities(RenderCompileResults compileResults, PoseStack poseStack,
+                                       MultiBufferSource.BufferSource bufferSource, float partialTick,
+                                       Vec3 offset) {
         for (BlockEntity blockEntity : compileResults.blockEntities) {
             if (blockEntity == null) {
                 continue;
             }
             BlockPos pos = blockEntity.getBlockPos();
             poseStack.pushPose();
-            poseStack.translate(pos.getX() - cameraPos.x, pos.getY() - cameraPos.y, pos.getZ() - cameraPos.z);
+            poseStack.translate(pos.getX() + offset.x, pos.getY() + offset.y, pos.getZ() + offset.z);
 
             Minecraft.getInstance().getBlockEntityRenderDispatcher()
                     .render(blockEntity, partialTick, poseStack, bufferSource);

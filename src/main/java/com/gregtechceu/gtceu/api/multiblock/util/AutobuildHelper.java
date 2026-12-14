@@ -196,7 +196,8 @@ public class AutobuildHelper {
             GTNetwork.sendToPlayer(player, new SPacketAutobuildHighlight(canNotPlaceBlocks.keySet().toLongArray()));
     }
 
-    private static boolean placeAsPlayer(ServerPlayer player, BlockPos pos, BlockState state, ItemStack stack) {
+    /// Places a block on behalf of the player: respects protection and fires the same events as placing by hand.
+    public static boolean placeAsPlayer(ServerPlayer player, BlockPos pos, BlockState state, ItemStack stack) {
         ServerLevel level = player.serverLevel();
         if (!level.mayInteract(player, pos) || !player.mayUseItemAt(pos, Direction.UP, stack)) return false;
 
@@ -230,6 +231,11 @@ public class AutobuildHelper {
     }
 
     public static class AEWrapper {
+
+        /// Unlike {@link #getLinkedGrid}, does not complain to the player.
+        public static boolean isLinked(ItemStack stack) {
+            return TerminalBehavior.getLinkedPos(stack) != null;
+        }
 
         @Nullable
         public static IGrid getLinkedGrid(ItemStack stack, Level level, Player player) {

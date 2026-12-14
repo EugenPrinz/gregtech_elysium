@@ -12,6 +12,7 @@ import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
+import com.gregtechceu.gtceu.api.multiblock.blueprint.BlockStructureChannel;
 import com.gregtechceu.gtceu.api.multiblock.error.BlockMatchingError;
 import com.gregtechceu.gtceu.api.multiblock.error.PartAbilityError;
 import com.gregtechceu.gtceu.api.multiblock.error.PlaceholderError;
@@ -346,6 +347,17 @@ public class Predicates {
                 .stream().sorted(Comparator.comparingInt(e -> e.getKey().getTier()))
                 .map(e -> (Block) e.getValue().get())
                 .toList());
+    }
+
+    /**
+     * Accepts every block of the channel, but only one kind of them in the whole multiblock.
+     * The player chooses the kind in the terminal, and the machine can ask for it with
+     * {@link BlockStructureChannel#findTier}.
+     */
+    public static MultiPredicate tiered(BlockStructureChannel channel) {
+        Validate.isTrue(channel.isUniform(), "Channel %s allows different blocks in one multiblock", channel.getId());
+        return MultiPredicate.xor(blocks(channel.getId(), channel.getBlocks()).predicates())
+                .addTooltips(Component.translatable("gtceu.multiblock.pattern.error.tiered"));
     }
 
     public static @Nullable MultiPredicate dataHatchPredicate() {

@@ -58,6 +58,13 @@ public class BlockPatternHelper extends AbstractStructureHelper {
         return blockPattern.getPredicates().get(c);
     }
 
+    @Override
+    public MultiPredicate getPopulatedPredicate(IBlockPattern pattern, BlockPos pos,
+                                                Direction frontFacing, Direction upFacing, boolean isFlipped) {
+        char c = this.flattenedBlockPattern[pos.getX()][pos.getY()][pos.getZ()];
+        return ((BlockPattern) pattern).getPredicates().get(c);
+    }
+
     protected void setup(IBlockPattern pattern, Direction frontFacing, Direction upFacing, boolean isFlipped,
                          boolean ignorePreviewCount) {
         BlockPattern blockPattern = (BlockPattern) pattern;

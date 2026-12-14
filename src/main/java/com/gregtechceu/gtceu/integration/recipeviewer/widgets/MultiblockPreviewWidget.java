@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
 import com.gregtechceu.gtceu.api.multiblock.PredicateContext;
+import com.gregtechceu.gtceu.api.multiblock.blueprint.ChannelSettings;
 import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.ExpandablePattern;
 import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
@@ -13,6 +14,7 @@ import com.gregtechceu.gtceu.api.multiblock.predicates.BasePredicate;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
 import com.gregtechceu.gtceu.api.multiblock.util.RelativeDirection;
 import com.gregtechceu.gtceu.client.renderer.PatternPreviewRenderer;
+import com.gregtechceu.gtceu.client.renderer.StructureHologram;
 import com.gregtechceu.gtceu.common.data.GTBlocks;
 import com.gregtechceu.gtceu.common.data.GTDimensionMarkers;
 import com.gregtechceu.gtceu.common.data.GTMachines;
@@ -31,10 +33,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
+import brachy.modularui.ModularUI;
 import brachy.modularui.api.drawable.IDrawable;
 import brachy.modularui.api.drawable.IIcon;
 import brachy.modularui.api.drawable.Text;
 import brachy.modularui.api.widget.IGuiAction;
+import brachy.modularui.api.widget.IWidget;
 import brachy.modularui.drawable.*;
 import brachy.modularui.drawable.schema.BlockHighlight;
 import brachy.modularui.integration.recipeviewer.RecipeSlotRole;
@@ -65,6 +69,7 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
+import java.util.function.UnaryOperator;
 
 @Accessors(chain = true)
 public class MultiblockPreviewWidget extends ParentWidget<MultiblockPreviewWidget> {
@@ -131,24 +136,9 @@ public class MultiblockPreviewWidget extends ParentWidget<MultiblockPreviewWidge
             return false;
         };
 
-        this.partsHandler.widgetProvider(() -> Flow.col()
-                .name("wrapping_parts_col")
-                // NOTE wrapped flows require a fixed size in their axis, relative/coverChildren does not work
-                .wrap()
-                .coverChildrenWidth(26)
-                .childPadding(1)
-                .height(height)
-                .children(this.multiblockSchemaInfo.getBlockCounts().reference2IntEntrySet(), e -> {
-                    ItemStack stack = new ItemStack(e.getKey(), e.getIntValue());
-                    return RecipeViewerSlotWidget.create(ItemStack.class)
-                            .recipeSlotRole(RecipeSlotRole.OUTPUT)
-                            .value(stack)
-                            .background(IDrawable.EMPTY)
-                            .size(16)
-                            // .margin(1)
-                            .tooltip(r -> r.addFromItem(stack));
-                })
-                .horizontalCenter());
+        // EMI slots work everywhere, JEI only knows the ones that are there when it opens the page
+        boolean hasSlots = !terminal && ModularUI.Mods.EMI.isLoaded();
+        this.partsHandler.widgetProvider(() -> createPartsList(height, hasSlots));
 
         this.selectedBlockHandler.widgetProvider(() -> {
             ItemStack selected = this.selectionInfo.stack();
@@ -241,16 +231,23 @@ public class MultiblockPreviewWidget extends ParentWidget<MultiblockPreviewWidge
                 .padding(7)
                 .childIf(terminal, () -> new ButtonWidget<>()
                         .overlay(new ItemDrawable(GTDimensionMarkers.OVERWORLD.getIcon()).asIcon().size(16))
-                        .tooltip(r -> r.addLine(Component.literal("Press to display preview in world!")))
+                        .tooltip(r -> r.addLine(Component.translatable("gtceu.terminal.show_in_world")))
                         .rightRel(1.0f)
                         .onMousePressed((c, b) -> {
                             if (controllerPos != null &&
                                     !this.getMultiblockSchemaInfo().getStructureBlocks().isEmpty()) {
+                                var filter = this.multiblockSchemaInfo.getMultiSchema().getSchemaRenderer()
+                                        .renderFilter();
+                                if (StructureHologram.INSTANCE.show(controllerPos, this.multiblockSchemaInfo,
+                                        isFlipped, filter)) {
+                                    return true;
+                                }
+                                // the controller is gone or too far away, so there is nothing to compare with
                                 BlockPos origin = controllerPos.offset(
                                         this.getMultiblockSchemaInfo().getMapSchema().getControllerPos().multiply(-1));
                                 PatternPreviewRenderer.INSTANCE.showPreview(origin,
                                         this.getMultiblockSchemaInfo().getMapSchema(),
-                                        this.multiblockSchemaInfo.getMultiSchema().getSchemaRenderer().renderFilter(),
+                                        filter,
                                         ConfigHolder.INSTANCE.client.inWorldPreviewDuration * 20);
                             }
                             return true;
@@ -258,7 +255,7 @@ public class MultiblockPreviewWidget extends ParentWidget<MultiblockPreviewWidge
                 // todo serialize these values as part of the schema nbt
                 .child(new ToggleButton()
                         .overlay(GTGuiTextures.PROGRESS_MIXER[1].asIcon().size(16))
-                        .tooltip(r -> r.addLine(Component.literal("Press to flip structure")))
+                        .tooltip(r -> r.addLine(Component.translatable("gtceu.terminal.flip")))
                         .left(26)
                         .value(new BoolValue.Dynamic(() -> isFlipped, v -> {
                             setFlipped(!isFlipped);
@@ -269,7 +266,8 @@ public class MultiblockPreviewWidget extends ParentWidget<MultiblockPreviewWidge
                         .overlay(new DynamicDrawable(() -> Text.dynamic(
                                 () -> Component.literal(yLevel == Integer.MAX_VALUE ? "A" : String.valueOf(yLevel)))
                                 .asIcon()))
-                        .tooltip(r -> r.addLine(Component.literal("Layer Selection")))
+                        .tooltip(r -> r.addLine(Component.translatable("gtceu.terminal.layer"))
+                                .addLine(Component.translatable("gtceu.terminal.layer.hint")))
                         .left(45)
                         .onMousePressed((c, b) -> {
                             var bounds = multiblockSchemaInfo.getMapSchema().getBounds();
@@ -341,11 +339,12 @@ public class MultiblockPreviewWidget extends ParentWidget<MultiblockPreviewWidge
                                         .background(GTGuiTextures.BACKGROUND_INVERSE)
                                         .padding(3)
                                         .child(this.multiblockSchemaInfo.getMultiSchema()))
-                                .child(new DynamicWidget<>()
+                                .child(new PartsWidget()
                                         .background(GTGuiTextures.BACKGROUND)
                                         .coverChildrenWidth()
                                         .heightRel(1f)
                                         .name("parts_view")
+                                        .initialChild(createPartsList(height, !terminal))
                                         .clientOnlyHandler(partsHandler))))
                 .childIf(terminal, () -> new ButtonWidget<>()
                         .right(5)
@@ -376,7 +375,7 @@ public class MultiblockPreviewWidget extends ParentWidget<MultiblockPreviewWidge
                             refreshSchema();
                             notifyWidgetHandlers();
                         }))
-                        .tooltip(r -> r.addLine(Component.translatable("gui.gtceu.multi_preview.clear_preferences"))))
+                        .tooltip(r -> r.addLine(Component.translatable("gtceu.terminal.required_only"))))
                 .child(new DynamicWidget<>()
                         .right(-20)
                         .clientOnlyHandler(structureErrorHandler));
@@ -537,6 +536,49 @@ public class MultiblockPreviewWidget extends ParentWidget<MultiblockPreviewWidge
                 onSchemaRefresh);
     }
 
+    /// @param recipeSlots whether to use slots of the recipe viewer, which stay empty outside of its pages
+    private Flow createPartsList(int height, boolean recipeSlots) {
+        return Flow.col()
+                .name("wrapping_parts_col")
+                // NOTE wrapped flows require a fixed size in their axis, relative/coverChildren does not work
+                .wrap()
+                .coverChildrenWidth(26)
+                .childPadding(1)
+                .height(height)
+                .children(getSortedBlockCounts(), e -> {
+                    ItemStack stack = new ItemStack(e.getKey(), e.getIntValue());
+                    if (recipeSlots) {
+                        return RecipeViewerSlotWidget.create(ItemStack.class)
+                                .recipeSlotRole(RecipeSlotRole.OUTPUT)
+                                .value(stack)
+                                .background(IDrawable.EMPTY)
+                                .size(18)
+                                .tooltip(r -> r.addFromItem(stack));
+                    }
+                    return new ItemDisplayWidget()
+                            .item(stack)
+                            .displayAmount(true)
+                            .background(IDrawable.EMPTY)
+                            .tooltip(r -> r.addFromItem(stack));
+                })
+                .horizontalCenter();
+    }
+
+    /// @return the blocks of the structure, the most numerous ones first
+    private List<Reference2IntMap.Entry<Block>> getSortedBlockCounts() {
+        return this.multiblockSchemaInfo.getBlockCounts().reference2IntEntrySet().stream()
+                .sorted(Comparator.<Reference2IntMap.Entry<Block>>comparingInt(Reference2IntMap.Entry::getIntValue)
+                        .reversed()
+                        .thenComparing(entry -> entry.getKey().getDescriptionId()))
+                .toList();
+    }
+
+    public void setChannels(ChannelSettings channels) {
+        this.multiblockSchemaInfo.setChannels(channels);
+        refreshSchema();
+        notifyWidgetHandlers();
+    }
+
     private void notifyWidgetHandlers() {
         if (partsViewWidget != null) {
             partsViewWidget.notifyUpdate((packet) -> {});
@@ -681,6 +723,19 @@ public class MultiblockPreviewWidget extends ParentWidget<MultiblockPreviewWidge
                  */
             }
             repeatSliceIndex++;
+        }
+    }
+
+    /// Recipe viewers look for their slots with {@link #visitTransformAllChildren}, which does not go into
+    /// a {@link DynamicWidget} by itself. Without this the slots would stay empty.
+    private static class PartsWidget extends DynamicWidget<PartsWidget> {
+
+        @Override
+        public void visitTransformChildren(UnaryOperator<IWidget> op) {
+            for (IWidget child : List.copyOf(getChildren())) {
+                IWidget transformed = op.apply(child);
+                if (transformed != child) initialChild(transformed);
+            }
         }
     }
 

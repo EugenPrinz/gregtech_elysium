@@ -734,6 +734,16 @@ public class ConfigHolder {
         @Configurable.Range(min = 1, max = 400)
         public int treeFellingDelay = 2;
         @Configurable
+        @Configurable.Comment({ "The most blocks the terminal places per use when building a multiblock.",
+                "Does not affect creative mode.", "Default: 32" })
+        @Configurable.Range(min = 1, max = 1024)
+        public int terminalBlocksPerUse = 32;
+        @Configurable
+        @Configurable.Comment({ "Delay in ticks before the terminal can build again.",
+                "Does not affect creative mode.", "Default: 6" })
+        @Configurable.Range(min = 0, max = 200)
+        public int terminalCooldown = 6;
+        @Configurable
         @Configurable.Comment("NanoSaber Options")
         public NanoSaber nanoSaber = new NanoSaber();
         @Configurable

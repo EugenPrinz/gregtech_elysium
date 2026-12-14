@@ -6,14 +6,19 @@ import com.gregtechceu.gtceu.api.block.GTAttributeModifierIds;
 import com.gregtechceu.gtceu.api.cosmetics.CapeRegistry;
 import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
+import com.gregtechceu.gtceu.api.multiblock.blueprint.StructureChannel;
 import com.gregtechceu.gtceu.client.renderer.AABBHighlightRenderer;
 import com.gregtechceu.gtceu.client.renderer.BlockHighlightRenderer;
 import com.gregtechceu.gtceu.client.renderer.PatternPreviewRenderer;
+import com.gregtechceu.gtceu.client.renderer.StructureHologram;
 import com.gregtechceu.gtceu.client.renderer.cover.FacadeCoverRenderer;
 import com.gregtechceu.gtceu.client.util.TooltipHelper;
 import com.gregtechceu.gtceu.common.commands.GTClientCommands;
+import com.gregtechceu.gtceu.common.data.GTItems;
 import com.gregtechceu.gtceu.common.module.MovementSpeedItemModule;
 import com.gregtechceu.gtceu.common.module.SpeedItemModule;
+import com.gregtechceu.gtceu.common.network.GTNetwork;
+import com.gregtechceu.gtceu.common.network.packets.CPacketTerminalChannel;
 import com.gregtechceu.gtceu.core.mixins.client.AbstractClientPlayerAccessor;
 import com.gregtechceu.gtceu.core.mixins.client.PlayerInfoAccessor;
 import com.gregtechceu.gtceu.integration.map.ClientCacheManager;
@@ -23,12 +28,15 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -68,6 +76,7 @@ public class ClientEventListener {
         PatternPreviewRenderer.INSTANCE.draw(poseStack, bufferSource, camera, event.getStage(), partialTick);
 
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_BLOCK_ENTITIES) {
+            StructureHologram.INSTANCE.renderMarks(poseStack, bufferSource, camera);
             // render the highlight after block entities but before translucent blocks so it can be seen through
             // transparent blocks.
             AABBHighlightRenderer.INSTANCE.tick(poseStack, bufferSource, camera);
@@ -77,6 +86,10 @@ public class ClientEventListener {
     @SubscribeEvent
     public static void onLevelUnload(LevelEvent.Unload event) {
         FacadeCoverRenderer.clearItemModelCache();
+        if (event.getLevel().isClientSide()) {
+            PatternPreviewRenderer.INSTANCE.dispose();
+            StructureHologram.INSTANCE.clear();
+        }
     }
 
     private static final Map<UUID, ResourceLocation> DEFAULT_CAPES = new Object2ObjectOpenHashMap<>();
@@ -152,6 +165,27 @@ public class ClientEventListener {
                 event.getMultiBufferSource(), event.getPartialTick());
     }
 
+    /// Picking a block with a terminal chooses it for the channel it belongs to.
+    @SubscribeEvent
+    public static void onPickBlock(InputEvent.InteractionKeyMappingTriggered event) {
+        if (!event.isPickBlock()) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.level == null || !GTItems.TERMINAL.isIn(mc.player.getMainHandItem())) return;
+        if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK) return;
+
+        Block block = mc.level.getBlockState(hit.getBlockPos()).getBlock();
+        for (StructureChannel channel : StructureChannel.getAll()) {
+            var option = channel.getOption(channel.getOptionOf(block));
+            if (option == null) continue;
+            GTNetwork.sendToServer(new CPacketTerminalChannel(InteractionHand.MAIN_HAND, channel, option.key()));
+            mc.player.displayClientMessage(
+                    Component.translatable("gtceu.channel.chosen", channel.getName(), option.name()), true);
+            event.setCanceled(true);
+            event.setSwingHand(false);
+            return;
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onTooltipEvent(ItemTooltipEvent event) {
         TooltipsHandler.appendTooltips(event.getItemStack(), event.getFlags(), event.getToolTip());
@@ -163,6 +197,7 @@ public class ClientEventListener {
             TooltipHelper.onClientTick();
             EnvironmentalHazardClientHandler.INSTANCE.onClientTick();
             PatternPreviewRenderer.INSTANCE.clientTick();
+            StructureHologram.INSTANCE.clientTick();
 
             GTValues.CLIENT_TIME++;
         }

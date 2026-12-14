@@ -79,5 +79,34 @@ public class MultiblockLang {
         provider.add("gui.gtceu.autobuild.missing_blocks", "The following blocks are missing:");
         provider.add("gui.gtceu.autobuild.unplaced_blocks",
                 "Could not place some blocks. Obstructions are highlighted in-world.");
+        provider.add("gtceu.autobuild.placed", "Blocks placed: %s");
+        provider.add("gtceu.channel.title", "For all multiblocks");
+        provider.add("gtceu.channel.auto", "Automatic");
+        provider.add("gtceu.channel.reset", "Reset all");
+        provider.add("gtceu.channel.chosen", "%s: %s");
+        provider.add("gtceu.channel.coils", "Heating coils");
+        provider.add("gtceu.channel.hatch_tier", "Hatch tier");
+        provider.add("gtceu.channel.batteries", "Substation cells");
+        provider.add("gtceu.channel.filters", "Filters");
+        provider.add("gtceu.multiblock.pattern.error.tiered", "All of these blocks must be the same");
+        provider.add("gtceu.channel.hint",
+                "Click to choose. You can also pick a block in the world with the middle mouse button");
+        provider.add("gtceu.terminal.show_in_world", "Show the hologram in the world");
+        provider.add("gtceu.terminal.flip", "Mirror the structure");
+        provider.add("gtceu.terminal.layer", "Layers shown: from the bottom up to this one");
+        provider.add("gtceu.terminal.layer.hint",
+                "§7Left click: next, right click: previous, middle click: all");
+        provider.add("gtceu.terminal.clear_multi", "Forget this multiblock");
+        provider.add("gtceu.terminal.clear_preference", "Reset the settings of this multiblock");
+        provider.add("gtceu.terminal.required_only",
+                "Only suggest hatches the multiblock cannot work without");
+        provider.add("gtceu.terminal.controller_loaded", "Multiblock saved to the terminal");
+        provider.add("gtceu.terminal.controller_bound", "Multiblock at %s, %s, %s");
+        provider.add("gtceu.terminal.network_bound", "AE2 network in %s at %s, %s, %s");
+        provider.add("gtceu.terminal.not_linked", "The terminal is not linked to an AE2 network");
+        provider.add("gtceu.terminal.network_missing", "The linked AE2 network cannot be reached");
+        provider.add("gtceu.hologram.complete", "All blocks are in place");
+        provider.add("gtceu.hologram.progress", "Blocks left: %s");
+        provider.add("gtceu.hologram.progress.wrong", "Blocks left: %s, in the way: %s");
     }
 }

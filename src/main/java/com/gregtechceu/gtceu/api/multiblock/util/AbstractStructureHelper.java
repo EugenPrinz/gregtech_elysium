@@ -74,6 +74,13 @@ public abstract class AbstractStructureHelper {
     public abstract MultiPredicate getPredicateFromPos(IBlockPattern pattern, BlockPos pos,
                                                        Direction frontFacing, Direction upFacing, boolean isFlipped);
 
+    /// Same as {@link #getPredicateFromPos}, but may reuse what the last {@link #populate} call has prepared.
+    /// Must be called with the same arguments as that call.
+    public MultiPredicate getPopulatedPredicate(IBlockPattern pattern, BlockPos pos,
+                                                Direction frontFacing, Direction upFacing, boolean isFlipped) {
+        return getPredicateFromPos(pattern, pos, frontFacing, upFacing, isFlipped);
+    }
+
     private Pair<Boolean, MultiPredicate> sortPredicateRecursive(MultiPredicate predicate, BlockInfo preference) {
         // Matching preds go first, both groups keep their relative ordering
         List<BasePredicate> matchingPreds = new ArrayList<>();
