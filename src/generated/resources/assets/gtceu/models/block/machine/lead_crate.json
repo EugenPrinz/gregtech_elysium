@@ -4,10 +4,10 @@
   "machine": "gtceu:lead_crate",
   "variants": {
     "taped=false": {
-      "model": "gtceu:block/machine/template/crate/metal_crate"
+      "model": "gtceu:block/machine/template/crate/lead_crate"
     },
     "taped=true": {
-      "model": "gtceu:block/machine/template/crate/metal_crate_taped"
+      "model": "gtceu:block/machine/template/crate/lead_crate_taped"
     }
   }
 }

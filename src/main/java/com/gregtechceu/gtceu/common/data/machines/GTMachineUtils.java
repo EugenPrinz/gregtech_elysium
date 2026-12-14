@@ -524,7 +524,8 @@ public class GTMachineUtils {
                 .rotationState(RotationState.NONE)
                 .tooltips(GTCommonComponents.Tooltips.itemSlots(capacity))
                 .modelProperty(GTMachineModelProperties.IS_TAPED, false)
-                .model(GTMachineModels.createCrateModel(wooden))
+                .model(material == GTMaterials.Lead ?
+                        GTMachineModels.createCrateModel("lead") : GTMachineModels.createCrateModel(wooden))
                 .paintingColor(wooden ? 0xFFFFFF : material.getMaterialRGB())
                 .itemColor((s, t) -> wooden ? 0xFFFFFF : material.getMaterialRGB())
                 .register();

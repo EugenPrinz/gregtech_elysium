@@ -9,6 +9,7 @@ import com.gregtechceu.gtceu.api.item.IGTTool;
 import com.gregtechceu.gtceu.api.item.tool.GTToolType;
 import com.gregtechceu.gtceu.api.item.tool.ToolHelper;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
+import com.gregtechceu.gtceu.common.data.planned.PlannedContent;
 import com.gregtechceu.gtceu.common.item.LampBlockItem;
 import com.gregtechceu.gtceu.common.pipelike.cable.Insulation;
 import com.gregtechceu.gtceu.radiation.RadiationContent;
@@ -79,6 +80,14 @@ public class GTCreativeModeTabs {
             builder -> builder.displayItems((parameters, output) -> RadiationContent.fillCreativeTab(output))
                     .icon(() -> RadiationContent.PLUTONIUM_241_CAPSULE.asStack())
                     .title(REGISTRATE.addLang("itemGroup", GTCEu.id("radiation"), GTCEu.NAME + " Radiation"))
+                    .build())
+            .register();
+
+    /** What is drawn, but not a part of the game yet. */
+    public static RegistryEntry<CreativeModeTab> PLANNED = REGISTRATE.defaultCreativeTab("planned",
+            builder -> builder.displayItems((parameters, output) -> PlannedContent.fillCreativeTab(output))
+                    .icon(() -> GTHighCircuits.PLANCK_CIRCUIT.asStack())
+                    .title(REGISTRATE.addLang("itemGroup", GTCEu.id("planned"), GTCEu.NAME + " Planned"))
                     .build())
             .register();
 

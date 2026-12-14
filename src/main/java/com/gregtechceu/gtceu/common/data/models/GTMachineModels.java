@@ -403,8 +403,13 @@ public class GTMachineModels {
     // spotless:on
 
     public static MachineBuilder.ModelInitializer createCrateModel(boolean wooden) {
+        return createCrateModel(wooden ? "wooden" : "metal");
+    }
+
+    /** @param template the name of the models in {@code block/machine/template/crate} without {@code _crate} */
+    public static MachineBuilder.ModelInitializer createCrateModel(String template) {
         return (ctx, prov, builder) -> {
-            String modelPath = "block/machine/template/crate/" + (wooden ? "wooden" : "metal") + "_crate";
+            String modelPath = "block/machine/template/crate/" + template + "_crate";
             ModelFile baseModel = prov.models().getExistingFile(GTCEu.id(modelPath));
             ModelFile tapedModel = prov.models().getExistingFile(GTCEu.id(modelPath + "_taped"));
 

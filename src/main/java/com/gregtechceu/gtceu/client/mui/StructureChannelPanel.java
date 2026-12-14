@@ -2,6 +2,7 @@ package com.gregtechceu.gtceu.client.mui;
 
 import com.gregtechceu.gtceu.api.multiblock.blueprint.ChannelSettings;
 import com.gregtechceu.gtceu.api.multiblock.blueprint.StructureChannel;
+import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.common.network.GTNetwork;
 import com.gregtechceu.gtceu.common.network.packets.CPacketTerminalChannel;
 
@@ -159,7 +160,7 @@ public final class StructureChannelPanel {
 
     private static IDrawable getIcon(StructureChannel channel, @Nullable String key) {
         var option = channel.getOption(key);
-        return option == null ? Text.str("A").asIcon().center() :
+        return option == null ? GTGuiTextures.AUTO_OVERLAY.asIcon().size(18) :
                 new ItemDrawable(option.icon()).asIcon().size(16);
     }
 }

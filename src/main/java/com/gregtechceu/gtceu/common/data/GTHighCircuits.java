@@ -8,6 +8,9 @@ import net.minecraft.world.item.Item;
 
 import com.tterrag.registrate.util.entry.ItemEntry;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static com.gregtechceu.gtceu.common.data.GTItems.nameAndTooltip;
 import static com.gregtechceu.gtceu.common.registry.GTRegistration.REGISTRATE;
 
@@ -17,6 +20,8 @@ import static com.gregtechceu.gtceu.common.registry.GTRegistration.REGISTRATE;
  * Their textures are drawn by {@code tools/textures/high_circuits.py}.
  */
 public final class GTHighCircuits {
+
+    public static final List<ItemEntry<ComponentItem>> ALL = new ArrayList<>();
 
     static {
         REGISTRATE.creativeModeTab(() -> GTCreativeModeTabs.ITEM);
@@ -78,14 +83,20 @@ public final class GTHighCircuits {
             .transform(nameAndTooltip("Planck Circuit", "There is nothing smaller", "§f§lPlV-Tier Circuit"))
             .register();
 
+    static {
+        ALL.add(PLANCK_CIRCUIT);
+    }
+
     private GTHighCircuits() {}
 
     private static ItemEntry<ComponentItem> circuit(String id, String name, String tooltip, String tierTooltip,
                                                     TagKey<Item> tag) {
-        return REGISTRATE.item(id, ComponentItem::new)
+        ItemEntry<ComponentItem> circuit = REGISTRATE.item(id, ComponentItem::new)
                 .transform(nameAndTooltip(name, tooltip, tierTooltip))
                 .tag(tag)
                 .register();
+        ALL.add(circuit);
+        return circuit;
     }
 
     public static void init() {}

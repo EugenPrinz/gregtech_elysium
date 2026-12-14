@@ -1,0 +1,10 @@
+{
+  "parent": "gtceu:block/machine/template/sided/sided",
+  "textures": {
+    "bottom": "gtceu:block/casings/voltage/ulv/bottom",
+    "overlay_front": "gtceu:block/machines/primitive_wiremill/overlay_front_active",
+    "overlay_side": "gtceu:block/machines/primitive_wiremill/overlay_side_active",
+    "side": "gtceu:block/casings/voltage/ulv/side",
+    "top": "gtceu:block/casings/voltage/ulv/top"
+  }
+}

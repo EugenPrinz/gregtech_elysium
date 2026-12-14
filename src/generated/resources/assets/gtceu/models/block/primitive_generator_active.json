@@ -1,0 +1,13 @@
+{
+  "parent": "gtceu:block/machine/template/generator_machine",
+  "textures": {
+    "bottom": "gtceu:block/casings/voltage/ulv/bottom",
+    "overlay_energy_io": "gtceu:block/overlay/machine/overlay_energy_1a_out",
+    "overlay_energy_tint": "gtceu:block/void",
+    "overlay_front": "gtceu:block/machines/primitive_generator/overlay_front_active",
+    "overlay_front_emissive": "gtceu:block/machines/primitive_generator/overlay_front_active_emissive",
+    "overlay_side": "gtceu:block/machines/primitive_generator/overlay_side_active",
+    "side": "gtceu:block/casings/voltage/ulv/side",
+    "top": "gtceu:block/casings/voltage/ulv/top"
+  }
+}

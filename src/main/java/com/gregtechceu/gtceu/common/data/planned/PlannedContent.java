@@ -1,0 +1,235 @@
+package com.gregtechceu.gtceu.common.data.planned;
+
+import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.block.property.GTBlockStateProperties;
+import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
+import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.data.GTHighCircuits;
+import com.gregtechceu.gtceu.common.data.models.GTModels;
+import com.gregtechceu.gtceu.data.recipe.CustomTags;
+
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraftforge.client.model.generators.ConfiguredModel;
+import net.minecraftforge.client.model.generators.ModelFile;
+
+import com.tterrag.registrate.providers.DataGenContext;
+import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.util.entry.BlockEntry;
+import com.tterrag.registrate.util.entry.ItemEntry;
+import com.tterrag.registrate.util.nullness.NonNullBiConsumer;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.BiFunction;
+
+import static com.gregtechceu.gtceu.common.registry.GTRegistration.REGISTRATE;
+
+/**
+ * Items and blocks that are only drawn so far, and the creative tab with everything that is planned.
+ * <p>
+ * Nothing here has a recipe or a function. When something gets one, it moves out of this class.
+ */
+public final class PlannedContent {
+
+    static {
+        // they are only in the tab of the planned things, see fillCreativeTab
+        REGISTRATE.creativeModeTab(() -> null);
+        REGISTRATE.addRawLang("gtceu.planned.tooltip", "§8Planned: only its looks exist, there are no recipes");
+        REGISTRATE.addRawLang("gtceu.planned.switch", "§8Click on it to see it running");
+    }
+
+    private static final List<ItemEntry<? extends Item>> ITEMS = new ArrayList<>();
+    private static final List<BlockEntry<? extends Block>> BLOCKS = new ArrayList<>();
+
+    private PlannedContent() {}
+
+    public static void init() {
+        // parts and tools of the ULV tier, waste of ore processing, the voltage coils above UV
+        item("ulv_electric_motor", "Primitive Electric Motor");
+        item("ulv_electric_piston", "Primitive Electric Piston");
+        item("ulv_electric_pump", "Primitive Electric Pump");
+        item("ulv_conveyor_module", "Primitive Conveyor");
+        item("ulv_robot_arm", "Primitive Robot Arm");
+        item("ulv_emitter", "Arc Lamp");
+        item("ulv_sensor", "Crystal Receiver");
+        item("telegraph_key", "Telegraph Key");
+        item("dynamo_armature", "Dynamo Armature");
+        item("flywheel", "Flywheel");
+        item("glass_retort", "Glass Retort");
+        item("lead_acid_battery", "Lead-Acid Battery");
+        item("ore_tailings", "Tailings");
+        item("ore_slag", "Slag");
+        item("ore_flue_dust", "Flue Dust");
+        item("ore_anode_sludge", "Anode Sludge");
+        item("uhv_voltage_coil", "UHV Voltage Coil");
+        item("uev_voltage_coil", "UEV Voltage Coil");
+        item("uiv_voltage_coil", "UIV Voltage Coil");
+        item("uxv_voltage_coil", "UXV Voltage Coil");
+        item("opv_voltage_coil", "OpV Voltage Coil");
+        item("max_voltage_coil", "MAX Voltage Coil");
+        item("plv_voltage_coil", "PlV Voltage Coil");
+
+        machine("primitive_assembler", "Primitive Assembler", "side");
+        machine("primitive_generator", "Primitive Generator", "side");
+        machine("primitive_chemical_reactor", "Primitive Chemical Reactor", "top");
+        machine("primitive_wiremill", "Primitive Wiremill", "side");
+        machine("primitive_vacuum_pump", "Primitive Vacuum Pump", "side");
+        block("soldering_station", "Soldering Station", PlannedContent::solderingModel);
+
+        // the heating coils of the mod are the ones from LV to UV. These don't work in a multiblock yet
+        coil("wrought_iron", "Wrought Iron");
+        coil("flerovium_298", "Flerovium-298");
+        coil("magnetar_iron", "Magnetar Iron");
+        coil("monopolium", "Monopolium");
+        coil("cosmic_string", "Cosmic String");
+        coil("holographite", "Holographite");
+        coil("ylem", "Ylem");
+        coil("nuclear_pasta", "Nuclear Pasta");
+
+        casing("plv_machine_casing", "PlV Machine Casing", GTModels.createMachineCasingModel("plv"));
+        ResourceLocation ringworld = GTCEu.id("block/casings/solid/machine_casing_ringworld");
+        casing("ringworld_casing", "Ringworld Casing",
+                (ctx, prov) -> prov.simpleBlock(ctx.getEntry(), prov.models().cubeAll(ctx.getName(), ringworld)));
+        block("ringworld_controller", "Ringworld Control", (prov, name) -> prov.models()
+                .withExistingParent(name, GTCEu.id("block/machine/template/cube_all/sided"))
+                .texture("all", ringworld)
+                .texture("overlay_front", GTCEu.id("block/multiblock/ringworld/overlay_front" + getSuffix(name)))
+                .texture("overlay_front_emissive", name.endsWith("_active") ?
+                        GTCEu.id("block/multiblock/ringworld/overlay_front_active_emissive") : GTModels.BLANK_TEXTURE));
+    }
+
+    private static void item(String id, String name) {
+        ITEMS.add(REGISTRATE.item(id, PlannedItem::new).lang(name).register());
+    }
+
+    /** A machine of the ULV tier: the hull with an overlay on the front and on one more side. */
+    private static void machine(String id, String name, String secondSide) {
+        String folder = "block/machines/" + id + "/overlay_";
+        block(id, name, (prov, model) -> {
+            boolean active = model.endsWith("_active");
+            boolean generator = id.equals("primitive_generator");
+            var builder = prov.models().withExistingParent(model, GTCEu.id(generator ?
+                    "block/machine/template/generator_machine" : "block/machine/template/sided/sided"));
+            for (String side : List.of("top", "bottom", "side")) {
+                builder.texture(side, GTCEu.id("block/casings/voltage/ulv/" + side));
+            }
+            builder.texture("overlay_front", GTCEu.id(folder + "front" + getSuffix(model)));
+            builder.texture("overlay_" + secondSide, GTCEu.id(folder + secondSide + getSuffix(model)));
+            // the wiremill is the only one without a light
+            if (active && !id.equals("primitive_wiremill")) {
+                builder.texture("overlay_front_emissive", GTCEu.id(folder + "front_active_emissive"));
+            }
+            if (active && secondSide.equals("top")) {
+                builder.texture("overlay_top_emissive", GTCEu.id(folder + "top_active_emissive"));
+            }
+            if (generator) {
+                builder.texture("overlay_energy_io", GTCEu.id("block/overlay/machine/overlay_energy_1a_out"));
+                builder.texture("overlay_energy_tint", GTModels.BLANK_TEXTURE);
+            }
+            return builder;
+        });
+    }
+
+    private static ModelFile solderingModel(RegistrateBlockstateProvider prov, String name) {
+        String folder = "block/soldering_station/";
+        return prov.models().cube(name, GTCEu.id(folder + "side"), GTCEu.id(folder + "top" + getSuffix(name)),
+                GTCEu.id(folder + "front"), GTCEu.id(folder + "side"), GTCEu.id(folder + "side"),
+                GTCEu.id(folder + "side")).texture("particle", GTCEu.id(folder + "side"));
+    }
+
+    private static void coil(String material, String name) {
+        ResourceLocation texture = GTCEu.id("block/casings/coils/machine_coil_" + material);
+        block(material + "_coil_block", name + " Coil Block", (prov, model) -> model.endsWith("_active") ?
+                prov.models().withExistingParent(model, GTCEu.id("block/cube_2_layer/all"))
+                        .texture("bot_all", texture).texture("top_all", texture.withSuffix("_bloom")) :
+                prov.models().cubeAll(model, texture));
+    }
+
+    private static String getSuffix(String model) {
+        return model.endsWith("_active") ? "_active" : "";
+    }
+
+    private static void block(String id, String name, BiFunction<RegistrateBlockstateProvider, String, ModelFile> model) {
+        BLOCKS.add(REGISTRATE.block(id, PlannedBlock::new)
+                .lang(name)
+                .initialProperties(() -> Blocks.IRON_BLOCK)
+                .addLayer(() -> RenderType::cutoutMipped)
+                .blockstate((ctx, prov) -> {
+                    ModelFile idle = model.apply(prov, id);
+                    ModelFile active = model.apply(prov, id + "_active");
+                    prov.getVariantBuilder(ctx.getEntry()).forAllStates(state -> ConfiguredModel.builder()
+                            .modelFile(state.getValue(GTBlockStateProperties.ACTIVE) ? active : idle)
+                            .rotationY((int) state.getValue(PlannedBlock.FACING).toYRot() + 180)
+                            .build());
+                })
+                .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
+                .item(BlockItem::new)
+                .build()
+                .register());
+    }
+
+    private static void casing(String id, String name,
+                               NonNullBiConsumer<DataGenContext<Block, Block>, RegistrateBlockstateProvider> model) {
+        BLOCKS.add(REGISTRATE.block(id, Block::new)
+                .lang(name)
+                .initialProperties(() -> Blocks.IRON_BLOCK)
+                .addLayer(() -> RenderType::cutoutMipped)
+                .blockstate(model)
+                .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
+                .item(BlockItem::new)
+                .build()
+                .register());
+    }
+
+    public static void fillCreativeTab(CreativeModeTab.Output output) {
+        BLOCKS.forEach(output::accept);
+        ITEMS.forEach(output::accept);
+        GTHighCircuits.ALL.forEach(output::accept);
+        for (TagPrefix prefix : PlannedMaterials.PREFIXES) {
+            for (Material material : GTRegistries.MATERIALS) {
+                if (prefix.doGenerateItem(material)) accept(output, prefix, material);
+            }
+        }
+        for (Material material : PlannedMaterials.SOLIDS) {
+            for (TagPrefix prefix : List.of(TagPrefix.block, TagPrefix.ingot, TagPrefix.gem, TagPrefix.dust,
+                    TagPrefix.plate, TagPrefix.rod, TagPrefix.gear, TagPrefix.rotor, TagPrefix.lens)) {
+                accept(output, prefix, material);
+            }
+        }
+        for (Material material : PlannedMaterials.FLUIDS) {
+            Fluid fluid = material.getFluid();
+            output.accept(fluid.getBucket());
+        }
+    }
+
+    private static void accept(CreativeModeTab.Output output, TagPrefix prefix, Material material) {
+        ItemStack stack = ChemicalHelper.get(prefix, material);
+        if (!stack.isEmpty()) output.accept(stack);
+    }
+
+    private static class PlannedItem extends Item {
+
+        private PlannedItem(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+            tooltip.add(Component.translatable("gtceu.planned.tooltip"));
+        }
+    }
+}

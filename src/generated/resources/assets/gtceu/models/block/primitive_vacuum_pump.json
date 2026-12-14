@@ -1,0 +1,10 @@
+{
+  "parent": "gtceu:block/machine/template/sided/sided",
+  "textures": {
+    "bottom": "gtceu:block/casings/voltage/ulv/bottom",
+    "overlay_front": "gtceu:block/machines/primitive_vacuum_pump/overlay_front",
+    "overlay_side": "gtceu:block/machines/primitive_vacuum_pump/overlay_side",
+    "side": "gtceu:block/casings/voltage/ulv/side",
+    "top": "gtceu:block/casings/voltage/ulv/top"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "gtceu:block/soldering_station/side",
+    "east": "gtceu:block/soldering_station/side",
+    "north": "gtceu:block/soldering_station/front",
+    "particle": "gtceu:block/soldering_station/side",
+    "south": "gtceu:block/soldering_station/side",
+    "up": "gtceu:block/soldering_station/top",
+    "west": "gtceu:block/soldering_station/side"
+  }
+}

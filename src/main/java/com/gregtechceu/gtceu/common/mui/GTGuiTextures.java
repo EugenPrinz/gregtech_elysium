@@ -264,6 +264,7 @@ public interface GTGuiTextures {
             "textures/gui/widget/button_public_private.png",
             18, 36, 18, 18, ColorType.DEFAULT);
 
+    UITexture AUTO_OVERLAY = fullImage("textures/gui/overlay/auto.png");
     UITexture MENU_OVERLAY = fullImage("textures/gui/overlay/menu_overlay.png");
 
     UITexture RECIPE_LOCK = fullImage("textures/gui/widget/lock.png");

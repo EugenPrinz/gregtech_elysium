@@ -177,6 +177,23 @@
     "gtceu:small_duct_pipe",
     "gtceu:normal_duct_pipe",
     "gtceu:large_duct_pipe",
-    "gtceu:huge_duct_pipe"
+    "gtceu:huge_duct_pipe",
+    "gtceu:primitive_assembler",
+    "gtceu:primitive_generator",
+    "gtceu:primitive_chemical_reactor",
+    "gtceu:primitive_wiremill",
+    "gtceu:primitive_vacuum_pump",
+    "gtceu:soldering_station",
+    "gtceu:wrought_iron_coil_block",
+    "gtceu:flerovium_298_coil_block",
+    "gtceu:magnetar_iron_coil_block",
+    "gtceu:monopolium_coil_block",
+    "gtceu:cosmic_string_coil_block",
+    "gtceu:holographite_coil_block",
+    "gtceu:ylem_coil_block",
+    "gtceu:nuclear_pasta_coil_block",
+    "gtceu:plv_machine_casing",
+    "gtceu:ringworld_casing",
+    "gtceu:ringworld_controller"
   ]
 }

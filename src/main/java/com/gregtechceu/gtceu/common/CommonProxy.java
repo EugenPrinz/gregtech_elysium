@@ -35,6 +35,8 @@ import com.gregtechceu.gtceu.common.data.loot.*;
 import com.gregtechceu.gtceu.common.data.machines.GTMachineUtils;
 import com.gregtechceu.gtceu.common.data.materials.AlloyBlastPropertyAddition;
 import com.gregtechceu.gtceu.common.data.materials.GTFoods;
+import com.gregtechceu.gtceu.common.data.planned.PlannedContent;
+import com.gregtechceu.gtceu.common.data.planned.PlannedMaterials;
 import com.gregtechceu.gtceu.common.data.worldgen.*;
 import com.gregtechceu.gtceu.common.item.tool.rotation.CustomBlockRotations;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine;
@@ -125,10 +127,12 @@ public class CommonProxy {
         GTRecipeConditions.init();
         GTToolTiers.init();
         GTElements.init();
+        PlannedMaterials.initIconSets();
         MaterialIconSet.init();
         MaterialIconType.init();
         initMaterials();
         GTMedicalConditions.init();
+        PlannedMaterials.initPrefixes();
         TagPrefix.init();
         GTSoundEntries.init();
         GTDamageTypes.init();
@@ -156,6 +160,7 @@ public class CommonProxy {
         GTItems.init();
         GTHighCircuits.init();
         RadiationContent.init();
+        PlannedContent.init();
         GTDimensionMarkers.init();
         ChanceLogic.init();
         WaypointManager.init();
@@ -185,6 +190,7 @@ public class CommonProxy {
         GTRegistries.MATERIALS.unfreeze();
         GTCEu.LOGGER.info("Registering GTCEu Materials");
         GTMaterials.init();
+        PlannedMaterials.initMaterials();
 
         // Then, register addon Materials
         GTCEu.LOGGER.info("Registering addon Materials");
