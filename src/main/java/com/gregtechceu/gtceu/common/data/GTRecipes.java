@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.ItemMaterialData;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.data.recipe.MaterialInfoLoader;
 import com.gregtechceu.gtceu.data.recipe.configurable.RecipeAddition;
 import com.gregtechceu.gtceu.data.recipe.configurable.RecipeRemoval;
@@ -38,8 +39,10 @@ public class GTRecipes {
      * to respond to a config option in ConfigHolder.
      */
     public static void recipeAddition(Consumer<FinishedRecipe> originalConsumer) {
+        // The loaders still run when all recipes are disabled, as they also fill in the items' material data.
+        final boolean disableAll = ConfigHolder.INSTANCE.recipes.disableAllRecipes;
         Consumer<FinishedRecipe> consumer = recipe -> {
-            if (!RECIPE_FILTERS.contains(recipe.getId())) {
+            if (!disableAll && !RECIPE_FILTERS.contains(recipe.getId())) {
                 originalConsumer.accept(recipe);
             }
         };
@@ -115,7 +118,10 @@ public class GTRecipes {
     public static void recipeRemoval() {
         RECIPE_FILTERS.clear();
 
-        RecipeRemoval.init(RECIPE_FILTERS::add);
+        // These vanilla recipes are removed because GregTech replaces them. Without the replacements, keep them.
+        if (!ConfigHolder.INSTANCE.recipes.disableAllRecipes) {
+            RecipeRemoval.init(RECIPE_FILTERS::add);
+        }
         AddonFinder.getAddons().forEach(addon -> addon.removeRecipes(RECIPE_FILTERS::add));
     }
 

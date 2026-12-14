@@ -60,6 +60,19 @@ public class ConfigHolder {
     public static class RecipeConfigs {
 
         @Configurable
+        @Configurable.Comment({
+                "Whether to disable every recipe added by GregTech, including machine fuels and recycling.",
+                "Vanilla recipes are then left untouched, and recipes from other mods are not affected.",
+                "Default: false" })
+        @Configurable.UpdateRestriction(UpdateRestrictions.MAIN_MENU)
+        public boolean disableAllRecipes = false; // default false
+        @Configurable
+        @Configurable.Comment({ "List of mod IDs whose recipes are all disabled. For example: ae2",
+                "For GregTech's own recipes, use disableAllRecipes instead.",
+                "Default: none" })
+        @Configurable.UpdateRestriction(UpdateRestrictions.MAIN_MENU)
+        public String[] disabledRecipeMods = new String[0];
+        @Configurable
         @Configurable.Comment({ "Whether to generate Flawed and Chipped Gems for materials and recipes involving them.",
                 "Useful for mods like TerraFirmaCraft.", "Default: false" })
         @Configurable.UpdateRestriction(UpdateRestrictions.GAME_RESTART)

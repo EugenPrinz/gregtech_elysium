@@ -1279,6 +1279,8 @@
     "gtceu.hologram.progress.wrong": "Осталось блоков: %s, мешают: %s",
     "config.gtceu.option.terminalBlocksPerUse": "Блоков за одно применение терминала",
     "config.gtceu.option.terminalCooldown": "Пауза терминала между применениями, в тиках",
+    "config.gtceu.option.disableAllRecipes": "Отключить все рецепты GregTech",
+    "config.gtceu.option.disabledRecipeMods": "Моды, у которых отключены все рецепты",
     "config.gtceu.option.disableManualCompression": "disableManualCompression",
     "config.gtceu.option.doBedrockOres": "doBedrockOres",
     "config.gtceu.option.doesExplosionDamagesTerrain": "doesExplosionDamagesTerrain",

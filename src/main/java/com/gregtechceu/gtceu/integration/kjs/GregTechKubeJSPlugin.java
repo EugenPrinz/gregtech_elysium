@@ -69,6 +69,7 @@ import com.gregtechceu.gtceu.common.data.models.GTModels;
 import com.gregtechceu.gtceu.common.item.armor.PowerlessJetpack;
 import com.gregtechceu.gtceu.common.machine.multiblock.primitive.PrimitiveWorkableMachine;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
+import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.core.mixins.IngredientAccessor;
 import com.gregtechceu.gtceu.data.recipe.CraftingComponent;
 import com.gregtechceu.gtceu.data.recipe.GTCraftingComponents;
@@ -93,6 +94,7 @@ import com.gregtechceu.gtceu.integration.kjs.recipe.components.ExtendedOutputIte
 import com.gregtechceu.gtceu.integration.kjs.recipe.components.GTRecipeComponents;
 import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 
+import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
@@ -130,6 +132,7 @@ import it.unimi.dsi.fastutil.objects.Reference2LongOpenHashMap;
 
 import java.util.*;
 import java.util.Map;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
 import static dev.latvian.mods.kubejs.recipe.schema.minecraft.ShapedRecipeSchema.KEY;
@@ -465,10 +468,13 @@ public class GregTechKubeJSPlugin extends KubeJSPlugin {
 
         PowerlessJetpack.FUELS.clear();
         // Must run recycling recipes very last
-        RecyclingRecipes.init(builtRecipe -> recipesByName.put(builtRecipe.getId(),
-                GTRecipeSerializer.SERIALIZER.fromJson(builtRecipe.getId(), builtRecipe.serializeRecipe())));
-        ItemMaterialData.resolveItemMaterialInfos(builtRecipe -> recipesByName.put(builtRecipe.getId(),
-                GTRecipeSerializer.SERIALIZER.fromJson(builtRecipe.getId(), builtRecipe.serializeRecipe())));
+        Consumer<FinishedRecipe> recyclingConsumer = builtRecipe -> {
+            if (ConfigHolder.INSTANCE.recipes.disableAllRecipes) return;
+            recipesByName.put(builtRecipe.getId(),
+                    GTRecipeSerializer.SERIALIZER.fromJson(builtRecipe.getId(), builtRecipe.serializeRecipe()));
+        };
+        RecyclingRecipes.init(recyclingConsumer);
+        ItemMaterialData.resolveItemMaterialInfos(recyclingConsumer);
 
         // clone vanilla recipes for stuff like electric furnaces, etc
         for (RecipeType<?> recipeType : ForgeRegistries.RECIPE_TYPES) {

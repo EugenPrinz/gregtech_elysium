@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.recipe.gui.GTRecipeTypeUILayout;
 import com.gregtechceu.gtceu.api.recipe.lookup.RecipeAdditionHandler;
 import com.gregtechceu.gtceu.api.recipe.lookup.RecipeDB;
 import com.gregtechceu.gtceu.api.sound.SoundEntry;
+import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.data.lang.LangGenerationHandler;
 import com.gregtechceu.gtceu.data.recipe.builder.GTRecipeBuilder;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
@@ -202,6 +203,7 @@ public class GTRecipeType implements RecipeType<GTRecipe> {
             return iterator;
         }
 
+        if (ConfigHolder.INSTANCE.recipes.disableAllRecipes) return Collections.emptyIterator();
         for (ICustomRecipeLogic logic : customRecipeLogicRunners) {
             GTRecipe recipe = logic.createCustomRecipe(holder);
             if (recipe != null && canHandle.test(recipe)) return Collections.singleton(recipe).iterator();
@@ -299,6 +301,7 @@ public class GTRecipeType implements RecipeType<GTRecipe> {
     }
 
     public void buildRepresentativeRecipes() {
+        if (ConfigHolder.INSTANCE.recipes.disableAllRecipes) return;
         for (ICustomRecipeLogic logic : customRecipeLogicRunners) {
             logic.buildRepresentativeRecipes();
         }

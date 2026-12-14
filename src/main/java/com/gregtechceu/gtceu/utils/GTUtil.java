@@ -779,6 +779,8 @@ public class GTUtil {
     }
 
     public static void openRecipeViewerCategory(GTRecipeCategory category) {
+        // Recipe types without any recipes have no categories, and JEI throws when asked to show none.
+        if (category.getRecipeType().getCategories().isEmpty()) return;
         if (GTCEu.Mods.isEMILoaded()) {
             EmiCallWrapper.openRecipeCategory(category);
         } else if (GTCEu.Mods.isJEILoaded()) {

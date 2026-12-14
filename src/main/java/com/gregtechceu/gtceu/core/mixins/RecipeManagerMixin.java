@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.api.recipe.lookup.MapIngredientPool;
 import com.gregtechceu.gtceu.api.recipe.lookup.RecipeManagerHandler;
 import com.gregtechceu.gtceu.common.item.armor.PowerlessJetpack;
+import com.gregtechceu.gtceu.config.ConfigHolder;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -20,17 +21,28 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.Arrays;
 import java.util.Map;
+import java.util.Set;
 
-/**
- * Only fires if KubeJS is not interacting with GT recipes.
- */
 @Mixin(RecipeManager.class)
 public abstract class RecipeManagerMixin {
 
     @Shadow
     private Map<RecipeType<?>, Map<ResourceLocation, Recipe<?>>> recipes;
 
+    // This can't be done with a pack filter, as those match namespaces and paths separately.
+    @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
+            at = @At(value = "HEAD"))
+    private void gtceu$removeDisabledModRecipes(Map<ResourceLocation, JsonElement> map, ResourceManager resourceManager,
+                                                ProfilerFiller profiler, CallbackInfo ci) {
+        Set<String> disabledMods = Set.copyOf(Arrays.asList(ConfigHolder.INSTANCE.recipes.disabledRecipeMods));
+        map.keySet().removeIf(id -> disabledMods.contains(id.getNamespace()));
+    }
+
+    /**
+     * Only fires if KubeJS is not interacting with GT recipes.
+     */
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/server/packs/resources/ResourceManager;Lnet/minecraft/util/profiling/ProfilerFiller;)V",
             at = @At(value = "TAIL"))
     private void gtceu$cloneVanillaRecipes(Map<ResourceLocation, JsonElement> map, ResourceManager resourceManager,
