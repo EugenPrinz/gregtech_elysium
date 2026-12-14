@@ -2,6 +2,7 @@ package com.gregtechceu.gtceu.common.data.loot;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.loot.serializer.CodecBasedSerializer;
+import com.gregtechceu.gtceu.common.loot.function.OreGradeFunction;
 import com.gregtechceu.gtceu.common.loot.function.SetEUChargeFunction;
 
 import net.minecraft.core.registries.Registries;
@@ -17,6 +18,7 @@ public class GTLootFunctions {
 
 
     public static final RegistryObject<LootItemFunctionType> SET_EU_CHARGE = LOOT_FUNCTION_TYPES.register("set_eu_charge", () -> new LootItemFunctionType(new CodecBasedSerializer<>(SetEUChargeFunction.CODEC)));
+    public static final RegistryObject<LootItemFunctionType> ORE_GRADE = LOOT_FUNCTION_TYPES.register("ore_grade", () -> new LootItemFunctionType(new CodecBasedSerializer<>(OreGradeFunction.CODEC)));
 
     // spotless:on
 

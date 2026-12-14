@@ -2,16 +2,21 @@ package com.gregtechceu.gtceu.api.data.worldgen.ores;
 
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.data.worldgen.GTOreDefinition;
+import com.gregtechceu.gtceu.api.data.worldgen.GeoProvince;
 import com.gregtechceu.gtceu.api.data.worldgen.IWorldGenLayer;
 import com.gregtechceu.gtceu.api.data.worldgen.WorldGeneratorUtils;
+import com.gregtechceu.gtceu.api.data.worldgen.WorldGeneratorUtils.WeightedVein;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.worldgen.DeepChunkGenerator;
 import com.gregtechceu.gtceu.config.ConfigHolder;
+import com.gregtechceu.gtceu.core.IHeightOffset;
 import com.gregtechceu.gtceu.integration.map.cache.server.ServerCache;
 import com.gregtechceu.gtceu.utils.GTUtil;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -119,7 +124,7 @@ public class OreGenerator {
         var random = new XoroshiroRandomSource(level.getSeed() ^ chunkPos.toLong());
 
         return OreVeinUtil.getVeinCenter(chunkPos, random).stream()
-                .flatMap(veinCenter -> getEntries(level, veinCenter, random).map(entry -> {
+                .flatMap(veinCenter -> getEntries(level, generator, veinCenter, random).map(entry -> {
                     if (entry == null) return null;
                     var id = GTRegistries.ORE_VEINS.getKey(entry);
 
@@ -131,18 +136,26 @@ public class OreGenerator {
                 })).toList();
     }
 
-    private Stream<GTOreDefinition> getEntries(WorldGenLevel level, BlockPos veinCenter, XoroshiroRandomSource random) {
+    private Stream<GTOreDefinition> getEntries(WorldGenLevel level, ChunkGenerator generator, BlockPos veinCenter,
+                                               XoroshiroRandomSource random) {
+        GeoProvince province = generator instanceof DeepChunkGenerator deep ?
+                deep.provinceAt(level.getLevel().getChunkSource().randomState(), level, veinCenter.getX(),
+                        veinCenter.getZ()) :
+                null;
+        ResourceLocation dimension = WorldGeneratorUtils.getVeinDimension(level.getLevel()).location();
         return GTRegistries.WORLD_GEN_LAYERS.values().stream()
-                .filter(layer -> layer.isApplicableForLevel(level.getLevel().dimension().location()))
-                .map(layer -> getEntry(level, level.getBiome(veinCenter), random, layer))
+                .filter(layer -> layer.isApplicableForLevel(dimension))
+                .map(layer -> getEntry(level, level.getBiome(veinCenter), province, random, layer))
                 .filter(Objects::nonNull);
     }
 
     @Nullable
-    private GTOreDefinition getEntry(WorldGenLevel level, Holder<Biome> biome, RandomSource random,
-                                     IWorldGenLayer layer) {
+    private GTOreDefinition getEntry(WorldGenLevel level, Holder<Biome> biome, @Nullable GeoProvince province,
+                                     RandomSource random, IWorldGenLayer layer) {
         var veins = WorldGeneratorUtils.getCachedBiomeVeins(level.getLevel(), biome).stream()
                 .filter(vein -> vein.vein().layer().equals(layer))
+                .map(vein -> province == null ? vein : new WeightedVein(vein.vein(),
+                        vein.weight() + vein.vein().provinceBonuses().getOrDefault(province, 0)))
                 .toList();
         var randomVein = GTUtil.getRandomItem(random, veins);
         return randomVein == null ? null : randomVein.vein();
@@ -158,8 +171,10 @@ public class OreGenerator {
 
         veinCenter = OreVeinUtil.getVeinCenter(pos, layeredRandom).orElse(veinCenter);
         return entry.range().getPositions(
-                new PlacementContext(level, generator, Optional.empty()),
-                layeredRandom, veinCenter).findFirst();
+                IHeightOffset.withoutOffset(new PlacementContext(level, generator, Optional.empty())),
+                layeredRandom, veinCenter).findFirst()
+                .map(origin -> origin.above(
+                        OreVeinUtil.getSurfaceOffset(level, entry, origin.getX(), origin.getZ())));
     }
 
     /////////////////////////////////////

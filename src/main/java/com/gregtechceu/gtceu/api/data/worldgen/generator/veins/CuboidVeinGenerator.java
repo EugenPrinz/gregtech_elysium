@@ -98,7 +98,8 @@ public class CuboidVeinGenerator extends VeinGenerator {
         int northBound = origin.getZ() - random.nextInt(size);
         int southBound = origin.getZ() + 16 + random.nextInt(size);
 
-        int startY = minY + random.nextInt(this.maxY - minY - 5) - 1;
+        int startY = minY + random.nextInt(this.maxY - minY - 5) - 1 +
+                OreVeinUtil.getSurfaceOffset(level, entry, origin.getX(), origin.getZ());
 
         for (int layerOffset = 0; layerOffset <= totalLayers; layerOffset++) {
             int layer = startY + layerOffset;

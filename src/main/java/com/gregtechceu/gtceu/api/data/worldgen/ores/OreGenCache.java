@@ -136,6 +136,8 @@ public class OreGenCache {
             }
 
             return null;
-        }).takeWhile(Objects::nonNull);
+        }).takeWhile(Objects::nonNull)
+                // The other chunks are always empty, but would push the veins out of the caches
+                .filter(OreVeinUtil::isVeinOrigin);
     }
 }

@@ -42,6 +42,17 @@ public class BlockTagLoader {
         GTBlocks.STUDS.forEach((color, block) -> studs.add(block.get()));
 
         provider.addTag(CustomTags.ENDSTONE_ORE_REPLACEABLES).add(Blocks.END_STONE);
+        provider.addTag(CustomTags.PLACER_ORE_REPLACEABLES).add(Blocks.SAND, Blocks.RED_SAND, Blocks.GRAVEL);
+        provider.addTag(CustomTags.CRUST_ORE_REPLACEABLES).add(Blocks.STONE, Blocks.DEEPSLATE, Blocks.GRANITE,
+                Blocks.ANDESITE, Blocks.TUFF, Blocks.BASALT, GTBlocks.MARBLE.get(), GTBlocks.LIMESTONE.get(),
+                GTBlocks.SHALE.get(), GTBlocks.GNEISS.get());
+        provider.addTag(CustomTags.GREENSTONE_ORE_REPLACEABLES).add(Blocks.TUFF, Blocks.ANDESITE);
+        provider.addTag(CustomTags.GABBRO_ORE_REPLACEABLES).add(Blocks.DIORITE, Blocks.BASALT);
+        provider.addTag(CustomTags.GRANITE_ORE_REPLACEABLES).add(GTBlocks.RED_GRANITE.get(), Blocks.GRANITE);
+        provider.addTag(CustomTags.MANTLE_ORE_REPLACEABLES).add(GTBlocks.PERIDOTITE.get(), Blocks.BASALT);
+
+        // Rocks of the deep world that vanilla has in the nether only
+        provider.addTag(BlockTags.OVERWORLD_CARVER_REPLACEABLES).add(Blocks.BASALT, GTBlocks.MARBLE.get());
 
         provider.addTag(CustomTags.TALL_PLANTS)
                 .add(Blocks.SUGAR_CANE, Blocks.CACTUS)

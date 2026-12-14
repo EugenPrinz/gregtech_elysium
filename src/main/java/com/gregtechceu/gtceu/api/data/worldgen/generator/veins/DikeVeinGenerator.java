@@ -81,18 +81,21 @@ public class DikeVeinGenerator extends VeinGenerator {
         int size = entry.clusterSize().sample(random);
 
         int radius = Mth.ceil(size / 2f);
+        int reach = Mth.floor(Math.sqrt(radius * 2));
 
-        int xPos = chunkPos.getMinBlockX() + level.getRandom().nextInt(16);
-        int zPos = chunkPos.getMinBlockZ() + level.getRandom().nextInt(16);
+        int xPos = chunkPos.getMinBlockX() + random.nextInt(16);
+        int zPos = chunkPos.getMinBlockZ() + random.nextInt(16);
 
-        int yTop = maxYLevel;
+        // The roots of the dike stay where they are, its upper part and the zones inside move with the terrain
+        int surfaceOffset = OreVeinUtil.getSurfaceOffset(level, entry, xPos, zPos);
+        int yTop = maxYLevel + surfaceOffset;
         int yBottom = minYLevel;
 
         BlockPos basePos = new BlockPos(xPos, yBottom, zPos);
 
         for (int dY = yBottom; dY <= yTop; dY++) {
-            for (int dX = -radius; dX <= radius; dX++) {
-                for (int dZ = -radius; dZ <= radius; dZ++) {
+            for (int dX = -reach; dX <= reach; dX++) {
+                for (int dZ = -reach; dZ <= reach; dZ++) {
                     float dist = (dX * dX) + (dZ * dZ);
                     if (dist > radius * 2) {
                         continue;
@@ -102,7 +105,8 @@ public class DikeVeinGenerator extends VeinGenerator {
                         final var randomSeed = random.nextLong(); // Fully deterministic regardless of chunk order
 
                         generatedBlocks.put(pos,
-                                (access, section) -> placeBlock(access, section, randomSeed, pos, entry));
+                                (access, section) -> placeBlock(access, section, randomSeed, pos, entry,
+                                        surfaceOffset));
                     }
                 }
             }
@@ -112,7 +116,7 @@ public class DikeVeinGenerator extends VeinGenerator {
     }
 
     private void placeBlock(BulkSectionAccess level, LevelChunkSection section, long randomSeed, BlockPos pos,
-                            GTOreDefinition entry) {
+                            GTOreDefinition entry, int surfaceOffset) {
         var rand = new XoroshiroRandomSource(randomSeed);
         DikeBlockDefinition blockDefinition = GTUtil.getRandomItem(rand, blocks);
         BlockState current = level.getBlockState(pos);
@@ -121,7 +125,9 @@ public class DikeVeinGenerator extends VeinGenerator {
         int y = SectionPos.sectionRelative(pos.getY());
         int z = SectionPos.sectionRelative(pos.getZ());
 
-        if (pos.getY() >= blockDefinition.minY() && pos.getY() <= blockDefinition.maxY()) {
+        int minY = blockDefinition.minY() <= minYLevel ? minYLevel : blockDefinition.minY() + surfaceOffset;
+        int maxY = blockDefinition.maxY() + surfaceOffset;
+        if (pos.getY() >= minY && pos.getY() <= maxY) {
             blockDefinition.block.ifLeft(blockStates -> {
                 for (TargetBlockState targetState : blockStates) {
                     if (!OreVeinUtil.canPlaceOre(current, level::getBlockState, rand, entry, targetState,

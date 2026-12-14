@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.data.DimensionMarker;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.data.worldgen.GTDeepWorld;
 import com.gregtechceu.gtceu.integration.kjs.GTRegistryInfo;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
@@ -30,11 +31,14 @@ public class GTDimensionMarkers {
     }
 
     public static final BlockEntry<Block> OVERWORLD_MARKER = createMarker("overworld");
+    public static final BlockEntry<Block> DEEP_OVERWORLD_MARKER = createMarker("deep_overworld");
     public static final BlockEntry<Block> NETHER_MARKER = createMarker("the_nether");
     public static final BlockEntry<Block> END_MARKER = createMarker("the_end");
 
     public static final DimensionMarker OVERWORLD = createAndRegister(Level.OVERWORLD.location(), 0,
             () -> OVERWORLD_MARKER, null);
+    public static final DimensionMarker DEEP_OVERWORLD = createAndRegister(GTDeepWorld.VEIN_DIMENSION.location(), 0,
+            () -> DEEP_OVERWORLD_MARKER, null);
     public static final DimensionMarker NETHER = createAndRegister(Level.NETHER.location(), 0,
             () -> NETHER_MARKER, null);
     public static final DimensionMarker END = createAndRegister(Level.END.location(), 0,

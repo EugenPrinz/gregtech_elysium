@@ -76,13 +76,18 @@ public class GTOreDefinition {
                             .forGetter(ext -> ext.biomeWeightModifier),
                     VeinGenerator.DIRECT_CODEC.fieldOf("generator").forGetter(ft -> ft.veinGenerator),
                     Codec.list(IndicatorGenerator.DIRECT_CODEC).fieldOf("indicators")
-                            .forGetter(ft -> ft.indicatorGenerators))
+                            .forGetter(ft -> ft.indicatorGenerators),
+                    Codec.BOOL.optionalFieldOf("follows_surface", false).forGetter(ft -> ft.followsSurface),
+                    Codec.unboundedMap(GeoProvince.CODEC, Codec.INT).optionalFieldOf("province_bonus", Map.of())
+                            .forGetter(ft -> ft.provinceBonuses))
                     .apply(instance,
                             (clusterSize, density, weight, layer, dimensionFilter, range, discardChanceOnAirExposure,
-                             biomes, biomeWeightModifier, veinGenerator, indicatorGenerators) -> new GTOreDefinition(
+                             biomes, biomeWeightModifier, veinGenerator, indicatorGenerators,
+                             followsSurface, provinceBonuses) -> new GTOreDefinition(
                                      clusterSize, density, weight, layer, new HashSet<>(dimensionFilter), range,
                                      discardChanceOnAirExposure, biomes == null ? HolderSet::direct : () -> biomes,
-                                     biomeWeightModifier, veinGenerator, indicatorGenerators)));
+                                     biomeWeightModifier, veinGenerator, indicatorGenerators)
+                                     .followsSurface(followsSurface).provinceBonuses(provinceBonuses)));
 
     private final InferredProperties inferredProperties = new InferredProperties();
 
@@ -109,6 +114,18 @@ public class GTOreDefinition {
     @Setter
     private BiomeWeightModifier biomeWeightModifier = BiomeWeightModifier.EMPTY;
 
+    /**
+     * Whether the vein is moved up and down with the terrain above its center.
+     * Its heights are then meant for terrain at sea level.
+     */
+    @Getter
+    @Setter
+    private boolean followsSurface;
+
+    /** Weight to add in a geological province of the deep world type. */
+    @Getter
+    private Map<GeoProvince, Integer> provinceBonuses = Map.of();
+
     @Getter
     @Setter
     private VeinGenerator veinGenerator;
@@ -122,6 +139,8 @@ public class GTOreDefinition {
                 other.clusterSize, other.density, other.weight, other.layer,
                 Set.copyOf(other.dimensionFilter), other.range, other.discardChanceOnAirExposure,
                 other.biomes, other.biomeWeightModifier, other.veinGenerator, List.copyOf(other.indicatorGenerators));
+        this.followsSurface = other.followsSurface;
+        this.provinceBonuses = other.provinceBonuses;
     }
 
     public GTOreDefinition(IntProvider clusterSize, float density, int weight, IWorldGenLayer layer,
@@ -152,6 +171,17 @@ public class GTOreDefinition {
         int w = weight;
         if (biomeWeightModifier != null) w += biomeWeightModifier.applyAsInt(biome);
         return w;
+    }
+
+    public GTOreDefinition provinceBonus(int weight, GeoProvince province) {
+        provinceBonuses = new EnumMap<>(provinceBonuses.isEmpty() ? Map.of(province, weight) : provinceBonuses);
+        provinceBonuses.put(province, weight);
+        return this;
+    }
+
+    private GTOreDefinition provinceBonuses(Map<GeoProvince, Integer> provinceBonuses) {
+        this.provinceBonuses = provinceBonuses;
+        return this;
     }
 
     @HideFromJS

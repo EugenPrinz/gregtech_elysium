@@ -42,7 +42,14 @@ public class DataGenerators {
                             .add(Registries.DAMAGE_TYPE, GTDamageTypes::bootstrap)
                             .add(Registries.CONFIGURED_FEATURE, GTConfiguredFeatures::bootstrap)
                             .add(Registries.PLACED_FEATURE, GTPlacedFeatures::bootstrap)
-                            .add(Registries.DENSITY_FUNCTION, GTDensityFunctions::bootstrap)
+                            .add(Registries.DENSITY_FUNCTION, ctx -> {
+                                GTDensityFunctions.bootstrap(ctx);
+                                GTDeepWorld.bootstrapDensityFunctions(ctx);
+                            })
+                            .add(Registries.NOISE, GTDeepWorld::bootstrapNoises)
+                            .add(Registries.DIMENSION_TYPE, GTDeepWorld::bootstrapDimensionType)
+                            .add(Registries.NOISE_SETTINGS, GTDeepWorld::bootstrapNoiseSettings)
+                            .add(Registries.WORLD_PRESET, GTDeepWorld::bootstrapWorldPreset)
                             .add(ForgeRegistries.Keys.BIOME_MODIFIERS, GTBiomeModifiers::bootstrap),
                     set));
             generator.addProvider(true,

@@ -152,6 +152,7 @@ public class FirstDegreeMaterials {
         Chalcopyrite = new Material.Builder(GTCEu.id("chalcopyrite"))
                 .dust(1).ore()
                 .color(0x96c185).secondaryColor(0xe3af1a)
+                .flags(NO_ORE_SMELTING)
                 .components(Copper, 1, Iron, 1, Sulfur, 2)
                 .buildAndRegister();
 
@@ -255,8 +256,15 @@ public class FirstDegreeMaterials {
         Galena = new Material.Builder(GTCEu.id("galena"))
                 .dust(3).ore()
                 .color(0xf3e8fa).secondaryColor(0x331d42).iconSet(METALLIC)
-                .flags(NO_SMELTING)
+                .flags(NO_SMELTING, NO_ORE_SMELTING)
                 .components(Lead, 1, Sulfur, 1)
+                .buildAndRegister();
+
+        // Oxidized lead ore from the weathered cap of lead-zinc deposits
+        Cerussite = new Material.Builder(GTCEu.id("cerussite"))
+                .dust(1).ore()
+                .color(0xe6e4dc).secondaryColor(0x6b675c).iconSet(ROUGH)
+                .components(Lead, 1, Carbon, 1, Oxygen, 3)
                 .buildAndRegister();
 
         Garnierite = new Material.Builder(GTCEu.id("garnierite"))
@@ -500,7 +508,7 @@ public class FirstDegreeMaterials {
         Pyrite = new Material.Builder(GTCEu.id("pyrite"))
                 .dust(1).ore()
                 .color(0xfffee6).secondaryColor(0xb69f4e).iconSet(ROUGH)
-                .flags(BLAST_FURNACE_CALCITE_DOUBLE)
+                .flags(BLAST_FURNACE_CALCITE_DOUBLE, NO_ORE_SMELTING)
                 .components(Iron, 1, Sulfur, 2)
                 .buildAndRegister();
 
@@ -635,8 +643,15 @@ public class FirstDegreeMaterials {
         Sphalerite = new Material.Builder(GTCEu.id("sphalerite"))
                 .dust(1).ore()
                 .color(0xffdc88).secondaryColor(0x0f1605)
-                .flags(DISABLE_DECOMPOSITION)
+                .flags(DISABLE_DECOMPOSITION, NO_ORE_SMELTING)
                 .components(Zinc, 1, Sulfur, 1)
+                .buildAndRegister();
+
+        // Oxidized zinc ore ("calamine") from the weathered cap of lead-zinc deposits
+        Smithsonite = new Material.Builder(GTCEu.id("smithsonite"))
+                .dust(1).ore()
+                .color(0xa6d6c4).secondaryColor(0x4f6e62).iconSet(ROUGH)
+                .components(Zinc, 1, Carbon, 1, Oxygen, 3)
                 .buildAndRegister();
 
         StainlessSteel = new Material.Builder(GTCEu.id("stainless_steel"))

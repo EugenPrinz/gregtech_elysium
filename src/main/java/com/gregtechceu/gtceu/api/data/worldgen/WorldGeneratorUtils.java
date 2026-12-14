@@ -3,6 +3,7 @@ package com.gregtechceu.gtceu.api.data.worldgen;
 import com.gregtechceu.gtceu.api.data.worldgen.generator.IndicatorGenerator;
 import com.gregtechceu.gtceu.api.data.worldgen.generator.VeinGenerator;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
+import com.gregtechceu.gtceu.common.data.worldgen.GTDeepWorld;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.utils.WeightedEntry;
 
@@ -21,6 +22,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 
 import com.google.common.collect.HashBiMap;
 import com.mojang.serialization.Codec;
+import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
+import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 
@@ -55,9 +58,10 @@ public class WorldGeneratorUtils {
         private final Map<Holder<Biome>, List<WeightedVein>> biomeVeins = new Object2ObjectOpenHashMap<>();
 
         public WorldOreVeinCache(ServerLevel level) {
+            ResourceKey<Level> dimension = getVeinDimension(level);
             this.worldVeins = GTRegistries.ORE_VEINS.entries().stream()
                     .filter(entry -> entry.getValue().dimensionFilter().stream()
-                            .anyMatch(dim -> WorldGeneratorUtils.isSameDimension(dim, level.dimension())))
+                            .anyMatch(dim -> WorldGeneratorUtils.isSameDimension(dim, dimension)))
                     .sorted(Entry.comparingByKey())
                     .map(Entry::getValue)
                     .collect(Collectors.toList());
@@ -79,15 +83,28 @@ public class WorldGeneratorUtils {
         return oreVeinCache.computeIfAbsent(level, WorldOreVeinCache::new).getEntry(biome);
     }
 
+    /**
+     * The dimension that the filters of ore veins and worldgen layers are compared with.
+     * <p>
+     * It is the level's own dimension, except in the deep world type. Its overworld is also
+     * {@code minecraft:overworld}, but it has its own vein set, so it goes by the id of its dimension type.
+     */
+    public static ResourceKey<Level> getVeinDimension(Level level) {
+        return level.dimensionTypeId() == GTDeepWorld.DIMENSION_TYPE ? GTDeepWorld.VEIN_DIMENSION : level.dimension();
+    }
+
     public static boolean isSameDimension(ResourceKey<Level> first, ResourceKey<Level> second) {
         return first == second;
     }
 
     public static <T> Map<ChunkPos, Map<BlockPos, T>> groupByChunks(Map<BlockPos, T> input) {
-        return input.entrySet().stream().collect(Collectors.groupingBy(
-                entry -> new ChunkPos(entry.getKey()),
-                Object2ObjectOpenHashMap::new,
-                Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (a, b) -> a, Object2ObjectOpenHashMap::new)));
+        Long2ObjectMap<Map<BlockPos, T>> chunks = new Long2ObjectOpenHashMap<>();
+        input.forEach((pos, value) -> chunks
+                .computeIfAbsent(ChunkPos.asLong(pos), chunk -> new Object2ObjectOpenHashMap<>()).put(pos, value));
+
+        Map<ChunkPos, Map<BlockPos, T>> result = new Object2ObjectOpenHashMap<>(chunks.size());
+        chunks.forEach((chunk, positions) -> result.put(new ChunkPos(chunk), positions));
+        return result;
     }
 
     public static Map<ChunkPos, List<BlockPos>> groupByChunks(Collection<BlockPos> positions) {

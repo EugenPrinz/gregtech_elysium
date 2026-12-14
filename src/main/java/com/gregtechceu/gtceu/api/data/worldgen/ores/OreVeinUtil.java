@@ -14,8 +14,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
 
@@ -67,6 +70,14 @@ public class OreVeinUtil {
     }
 
     /**
+     * @return Whether the chunk is on one of the ore vein grid's intersections. Other chunks never have a vein.
+     */
+    public static boolean isVeinOrigin(ChunkPos chunkPos) {
+        int gridSize = ConfigHolder.INSTANCE.worldgen.oreVeins.oreVeinGridSize;
+        return chunkPos.x % gridSize == 0 && chunkPos.z % gridSize == 0;
+    }
+
+    /**
      * Resolves a vein's center for the supplied chunk position.
      * 
      * <p>
@@ -77,10 +88,9 @@ public class OreVeinUtil {
      *         {@code Optional.empty()} if no vein should exist for the specified chunk.
      */
     public static Optional<BlockPos> getVeinCenter(ChunkPos chunkPos, RandomSource random) {
-        int gridSize = ConfigHolder.INSTANCE.worldgen.oreVeins.oreVeinGridSize;
         int randomOffset = ConfigHolder.INSTANCE.worldgen.oreVeins.oreVeinRandomOffset;
 
-        if (chunkPos.x % gridSize != 0 || chunkPos.z % gridSize != 0)
+        if (!isVeinOrigin(chunkPos))
             return Optional.empty();
 
         var chunkCenter = chunkPos.getMiddleBlockPosition(0);
@@ -92,6 +102,19 @@ public class OreVeinUtil {
                 random.nextInt(-randomOffset, +randomOffset),
                 0,
                 random.nextInt(-randomOffset, +randomOffset)));
+    }
+
+    /**
+     * @return How far a vein at this position is moved vertically: the height of the terrain above sea level
+     *         if the vein {@link GTOreDefinition#followsSurface() follows the surface}, otherwise 0.
+     */
+    public static int getSurfaceOffset(WorldGenLevel level, GTOreDefinition entry, int x, int z) {
+        if (!entry.followsSurface()) return 0;
+        var chunkSource = level.getLevel().getChunkSource();
+        ChunkGenerator generator = chunkSource.getGenerator();
+        // Computed from noise, the chunk does not have to exist yet
+        return generator.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, chunkSource.randomState()) -
+                generator.getSeaLevel();
     }
 
     /**

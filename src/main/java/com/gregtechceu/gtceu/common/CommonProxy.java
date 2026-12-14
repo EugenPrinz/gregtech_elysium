@@ -104,6 +104,7 @@ public class CommonProxy {
         GTLootConditions.init(eventBus);
         GTLootFunctions.init(eventBus);
         GTFeatures.init(eventBus);
+        GTChunkGenerators.init(eventBus);
         GTCommandArguments.init(eventBus);
         GTMobEffects.init(eventBus);
         GTParticleTypes.init(eventBus);

@@ -44,6 +44,7 @@ import lombok.experimental.Accessors;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -120,14 +121,7 @@ public class VeinedVeinGenerator extends VeinGenerator {
                 .registryOrThrow(Registries.DENSITY_FUNCTION);
 
         RandomState randomState = level.getLevel().getChunkSource().randomState();
-        Blender blender;
-        if (level instanceof WorldGenRegion region) {
-            blender = Blender.of(region);
-        } else {
-            blender = Blender.empty();
-        }
-
-        final Blender finalizedBlender = blender;
+        Blender blender = level instanceof WorldGenRegion region ? Blender.of(region) : Blender.empty();
         DensityFunction veinToggle = mapToNoise(densityFunctions.get(GTDensityFunctions.NEW_ORE_VEIN_TOGGLE),
                 randomState);
         DensityFunction veinRidged = mapToNoise(densityFunctions.get(GTDensityFunctions.NEW_ORE_VEIN_RIDGED),
@@ -141,60 +135,44 @@ public class VeinedVeinGenerator extends VeinGenerator {
         int randOffsetY = random.nextInt(16);
         int randOffsetZ = random.nextInt(16);
 
-        var posMin = origin.offset(-radius, -radius, -radius);
-        var posMax = origin.offset(+radius, +radius, +radius);
+        int lowY = Math.min(this.maxYLevel - origin.getY(), origin.getY() - this.minYLevel);
+        if (lowY < 0) return generatedBlocks;
+        double edgeRoundoff = Mth.clampedMap(lowY, 0.0, edgeRoundoffBegin, -maxEdgeRoundoff, 0.0);
 
-        for (BlockPos chunkedPos : BlockPos.betweenClosed(posMin, posMax)) {
-            final int x = chunkedPos.getX();
-            final int y = chunkedPos.getY();
-            final int z = chunkedPos.getZ();
+        BlockPos posMin = origin.offset(-radius, -radius, -radius);
+        int side = 2 * radius + 1;
 
-            DensityFunction.FunctionContext functionContext = new DensityFunction.FunctionContext() {
-
-                @Override
-                public int blockX() {
-                    return x + randOffsetX;
+        // Noise takes almost all of the time, so it is computed on all threads. It does not use the random source,
+        // whose calls below have to stay in order.
+        double[] toggleNoise = new double[side * side * side];
+        double[] ridgedNoise = new double[side * side * side];
+        IntStream.range(0, side).parallel().forEach(dZ -> {
+            for (int index = dZ * side * side; index < (dZ + 1) * side * side; index++) {
+                var context = new NoiseContext(posMin.getX() + index % side + randOffsetX,
+                        posMin.getY() + index / side % side + randOffsetY, posMin.getZ() + dZ + randOffsetZ, blender);
+                toggleNoise[index] = Math.abs(veinToggle.compute(context));
+                if (toggleNoise[index] + edgeRoundoff >= veininessThreshold) {
+                    ridgedNoise[index] = veinRidged.compute(context);
                 }
-
-                @Override
-                public int blockY() {
-                    return y + randOffsetY;
-                }
-
-                @Override
-                public int blockZ() {
-                    return z + randOffsetZ;
-                }
-
-                @Override
-                public Blender getBlender() {
-                    return finalizedBlender;
-                }
-            };
-
-            double toggleNoise = veinToggle.compute(functionContext);
-            int blockY = origin.getY();
-            double absToggleNoise = Math.abs(toggleNoise);
-            int minY = blockY - this.minYLevel;
-            int maxY = this.maxYLevel - blockY;
-            if (minY < 0 || maxY < 0) {
-                continue;
             }
-            int lowY = Math.min(maxY, minY);
-            double edgeRoundoff = Mth.clampedMap(lowY, 0.0, edgeRoundoffBegin, -maxEdgeRoundoff, 0.0);
+        });
+
+        for (int index = 0; index < toggleNoise.length; index++) {
+            double absToggleNoise = toggleNoise[index];
             if (absToggleNoise + edgeRoundoff < veininessThreshold) {
                 continue;
             }
             if (random.nextFloat() > entry.density()) {
                 continue;
             }
-            if (veinRidged.compute(functionContext) >= 0.0) {
+            if (ridgedNoise[index] >= 0.0) {
                 continue;
             }
             double chance = Mth.clampedMap(absToggleNoise, veininessThreshold, maxRichnessThreshold, minRichness,
                     maxRichness);
 
-            BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(x, y, z);
+            BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos(posMin.getX() + index % side,
+                    posMin.getY() + index / side % side, posMin.getZ() + index / (side * side));
 
             final var randomSeed = random.nextLong(); // Fully deterministic regardless of chunk order
             generatedBlocks.put(pos, (access, section) -> placeBlock(access, section, randomSeed, entry, chance,
@@ -203,6 +181,9 @@ public class VeinedVeinGenerator extends VeinGenerator {
 
         return generatedBlocks;
     }
+
+    private record NoiseContext(int blockX, int blockY, int blockZ, Blender getBlender)
+            implements DensityFunction.FunctionContext {}
 
     private void placeBlock(BulkSectionAccess access, LevelChunkSection section, long randomSeed, GTOreDefinition entry,
                             double chance, List<VeinBlockDefinition> rareEntries,

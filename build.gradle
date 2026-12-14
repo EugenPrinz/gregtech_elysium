@@ -104,6 +104,11 @@ jacoco {
     applyTo runGameTestServer
 }
 
+// Coverage makes world generation several times slower, see WorldGenProbe
+runGameTestServer {
+    jacoco.enabled = System.getenv('GTCEU_WORLDGEN_PROBE') == null
+}
+
 jacocoTestReport {
     doFirst {
         try {

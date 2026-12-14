@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "gtceu:block/shale"
+      },
+      {
+        "model": "gtceu:block/shale",
+        "y": 180
+      },
+      {
+        "model": "gtceu:block/shale_mirrored"
+      },
+      {
+        "model": "gtceu:block/shale_mirrored",
+        "y": 180
+      }
+    ]
+  }
+}

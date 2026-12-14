@@ -1,5 +1,9 @@
 {
   "values": [
+    "gtceu:limestone",
+    "gtceu:shale",
+    "gtceu:gneiss",
+    "gtceu:peridotite",
     "gtceu:red_granite",
     "gtceu:marble"
   ]

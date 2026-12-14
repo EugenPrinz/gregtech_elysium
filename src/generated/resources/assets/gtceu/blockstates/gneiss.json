@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "gtceu:block/gneiss"
+      },
+      {
+        "model": "gtceu:block/gneiss",
+        "y": 180
+      },
+      {
+        "model": "gtceu:block/gneiss_mirrored"
+      },
+      {
+        "model": "gtceu:block/gneiss_mirrored",
+        "y": 180
+      }
+    ]
+  }
+}

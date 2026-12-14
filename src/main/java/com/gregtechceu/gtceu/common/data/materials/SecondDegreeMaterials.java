@@ -203,6 +203,27 @@ public class SecondDegreeMaterials {
                 .components(Magnesium, 1, Calcite, 7)
                 .buildAndRegister();
 
+        Limestone = new Material.Builder(GTCEu.id("limestone"))
+                .dust()
+                .color(0xd6ccae).secondaryColor(0xa89c7c).iconSet(ROUGH)
+                .flags(NO_SMASHING, DECOMPOSITION_BY_CENTRIFUGING)
+                .components(Calcite, 9, SiliconDioxide, 1)
+                .buildAndRegister();
+
+        Gneiss = new Material.Builder(GTCEu.id("gneiss"))
+                .dust()
+                .color(0x9a9796).secondaryColor(0x4d4a50).iconSet(ROUGH)
+                .flags(NO_SMASHING, DECOMPOSITION_BY_CENTRIFUGING)
+                .components(SiliconDioxide, 3, PotassiumFeldspar, 2, Biotite, 1)
+                .buildAndRegister();
+
+        Peridotite = new Material.Builder(GTCEu.id("peridotite"))
+                .dust()
+                .color(0x66724a).secondaryColor(0x2f3a2a).iconSet(ROUGH)
+                .flags(NO_SMASHING, DECOMPOSITION_BY_CENTRIFUGING)
+                .components(Olivine, 4, Pyrope, 1)
+                .buildAndRegister();
+
         Deepslate = new Material.Builder(GTCEu.id("deepslate"))
                 .dust()
                 .color(0x797979).secondaryColor(0x2f2f37).iconSet(ROUGH)
@@ -551,6 +572,13 @@ public class SecondDegreeMaterials {
                 .color(0xbec9e8).secondaryColor(0x373944).iconSet(ROUGH)
                 .flags(MORTAR_GRINDABLE, EXCLUDE_BLOCK_CRAFTING_BY_HAND_RECIPES)
                 .components(Sodium, 2, Lithium, 1, Aluminium, 2, Silicon, 2, Water, 6)
+                .buildAndRegister();
+
+        Shale = new Material.Builder(GTCEu.id("shale"))
+                .dust()
+                .color(0x62605b).secondaryColor(0x3f3d3a).iconSet(ROUGH)
+                .flags(NO_SMASHING, DECOMPOSITION_BY_CENTRIFUGING)
+                .components(Clay, 2, SiliconDioxide, 1)
                 .buildAndRegister();
 
         Redstone = new Material.Builder(GTCEu.id("redstone"))

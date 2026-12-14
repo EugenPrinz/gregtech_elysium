@@ -37,6 +37,7 @@ public class IntegrationLang {
         provider.add("recipeviewer.gtceu.ore_vein_diagram.chance", "§eChance: %s§r");
         provider.add("recipeviewer.gtceu.ore_vein_diagram.spawn_range", "Spawn Range:");
         provider.add("recipeviewer.gtceu.ore_vein_diagram.weight", "Weight: %s");
+        provider.add("recipeviewer.gtceu.ore_vein_diagram.province", "%s: +%s");
         provider.add("recipeviewer.gtceu.ore_vein_diagram.dimensions", "Dimensions:");
 
         // Fluid vein

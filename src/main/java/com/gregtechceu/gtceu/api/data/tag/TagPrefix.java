@@ -149,6 +149,34 @@ public class TagPrefix {
                             .mapColor(MapColor.QUARTZ).requiresCorrectToolForDrops().strength(3.0F, 3.0F),
                     GTCEu.id("block/marble"));
 
+    public static final TagPrefix oreLimestone = oreTagPrefix(GTCEu.id("limestone"), BlockTags.MINEABLE_WITH_PICKAXE)
+            .langValue("Limestone %s Ore")
+            .registerOre(() -> GTBlocks.LIMESTONE.getDefaultState(), () -> GTMaterials.Limestone,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.SAND).requiresCorrectToolForDrops()
+                            .strength(3.0F, 3.0F),
+                    GTCEu.id("block/limestone"));
+
+    public static final TagPrefix oreShale = oreTagPrefix(GTCEu.id("shale"), BlockTags.MINEABLE_WITH_PICKAXE)
+            .langValue("Shale %s Ore")
+            .registerOre(() -> GTBlocks.SHALE.getDefaultState(), () -> GTMaterials.Shale,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GRAY).requiresCorrectToolForDrops()
+                            .strength(3.0F, 3.0F),
+                    GTCEu.id("block/shale"));
+
+    public static final TagPrefix oreGneiss = oreTagPrefix(GTCEu.id("gneiss"), BlockTags.MINEABLE_WITH_PICKAXE)
+            .langValue("Gneiss %s Ore")
+            .registerOre(() -> GTBlocks.GNEISS.getDefaultState(), () -> GTMaterials.Gneiss,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).requiresCorrectToolForDrops()
+                            .strength(3.0F, 3.0F),
+                    GTCEu.id("block/gneiss"));
+
+    public static final TagPrefix orePeridotite = oreTagPrefix(GTCEu.id("peridotite"), BlockTags.MINEABLE_WITH_PICKAXE)
+            .langValue("Peridotite %s Ore")
+            .registerOre(() -> GTBlocks.PERIDOTITE.getDefaultState(), () -> GTMaterials.Peridotite,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_GREEN).requiresCorrectToolForDrops()
+                            .strength(3.0F, 3.0F),
+                    GTCEu.id("block/peridotite"));
+
     public static final TagPrefix oreDeepslate = oreTagPrefix(GTCEu.id("deepslate"), BlockTags.MINEABLE_WITH_PICKAXE)
             .langValue("Deepslate %s Ore")
             .registerOre(

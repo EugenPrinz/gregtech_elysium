@@ -9,6 +9,18 @@ public class BlockLang {
         generatePipeKeys(provider);
 
         provider.add("block.gtceu.surface_rock", "%s Surface Rock");
+
+        provider.add("gtceu.ore_grade.message", "Ore grade: %s");
+        provider.add("gtceu.ore_grade.poor", "§7Poor§r");
+        provider.add("gtceu.ore_grade.normal", "§fNormal§r");
+        provider.add("gtceu.ore_grade.rich", "§6Rich§r");
+
+        provider.add("gtceu.geo_province.sedimentary_basin", "Sedimentary Basin");
+        provider.add("gtceu.geo_province.volcanic_belt", "Volcanic Belt");
+        provider.add("gtceu.geo_province.granite_shield", "Granite Shield");
+        provider.add("gtceu.geo_province.fold_belt", "Fold Belt");
+        provider.add("gtceu.geo_province.ocean_floor", "Ocean Floor");
+        provider.add("generator.gtceu.deep", "Deep World");
     }
 
     private static void generateBlockTooltips(GTLangProvider provider) {

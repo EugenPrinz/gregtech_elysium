@@ -731,6 +731,7 @@ public class GTOres {
     }
 
     public static void init() {
+        GTDeepOres.init();
         toReRegister.forEach(GTRegistries.ORE_VEINS::registerOrOverride);
     }
 

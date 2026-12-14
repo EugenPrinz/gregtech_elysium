@@ -167,6 +167,10 @@ public class GTMaterials {
         block.setIgnored(Wax, Blocks.HONEYCOMB_BLOCK);
 
         rock.setIgnored(Marble, GTMemoizer.memoizeBlockSupplier(() -> GTBlocks.MARBLE.get()));
+        rock.setIgnored(Limestone, GTMemoizer.memoizeBlockSupplier(() -> GTBlocks.LIMESTONE.get()));
+        rock.setIgnored(Shale, GTMemoizer.memoizeBlockSupplier(() -> GTBlocks.SHALE.get()));
+        rock.setIgnored(Gneiss, GTMemoizer.memoizeBlockSupplier(() -> GTBlocks.GNEISS.get()));
+        rock.setIgnored(Peridotite, GTMemoizer.memoizeBlockSupplier(() -> GTBlocks.PERIDOTITE.get()));
         rock.setIgnored(Granite, Blocks.GRANITE);
         rock.setIgnored(Granite, Blocks.POLISHED_GRANITE);
         rock.setIgnored(GraniteRed, GTMemoizer.memoizeBlockSupplier(() -> GTBlocks.RED_GRANITE.get()));
@@ -479,6 +483,7 @@ public class GTMaterials {
     public static Material Electrum;
     public static Material Emerald;
     public static Material Galena;
+    public static Material Cerussite;
     public static Material Garnierite;
     public static Material GreenSapphire;
     public static Material Grossular;
@@ -525,6 +530,7 @@ public class GTMaterials {
     public static Material SolderingAlloy;
     public static Material Spessartine;
     public static Material Sphalerite;
+    public static Material Smithsonite;
     public static Material StainlessSteel;
     public static Material Steel;
     public static Material Stibnite;
@@ -925,6 +931,10 @@ public class GTMaterials {
     public static Material GarnetYellow;
     public static Material Marble;
     public static Material Deepslate;
+    public static Material Limestone;
+    public static Material Shale;
+    public static Material Gneiss;
+    public static Material Peridotite;
     public static Material GraniteRed;
     public static Material Blackstone;
     public static Material VanadiumMagnetite;

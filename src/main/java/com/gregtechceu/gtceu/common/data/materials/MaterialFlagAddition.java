@@ -118,10 +118,10 @@ public class MaterialFlagAddition {
         oreProp.setOreByProducts(Tin);
         oreProp.setDirectSmeltResult(Tin);
 
+        // Sulfide ores are not smelted directly: roast them in the Electric Blast Furnace (MV) first.
         oreProp = Chalcopyrite.getProperty(PropertyKey.ORE);
         oreProp.setOreByProducts(Pyrite, Cobalt, Cadmium, Gold);
         oreProp.setWashedIn(Mercury);
-        oreProp.setDirectSmeltResult(Copper);
 
         oreProp = Chromite.getProperty(PropertyKey.ORE);
         oreProp.setOreByProducts(Iron, Magnesium, Chromium);
@@ -148,9 +148,13 @@ public class MaterialFlagAddition {
         oreProp = Emerald.getProperty(PropertyKey.ORE);
         oreProp.setOreByProducts(Beryllium, Aluminium);
 
+        // Sulfide ores are not smelted directly: roast them in the Electric Blast Furnace (MV) first.
         oreProp = Galena.getProperty(PropertyKey.ORE);
         oreProp.setOreByProducts(Sulfur, Silver);
         oreProp.setWashedIn(Mercury);
+
+        oreProp = Cerussite.getProperty(PropertyKey.ORE);
+        oreProp.setOreByProducts(Lead, Smithsonite, Calcite);
         oreProp.setDirectSmeltResult(Lead);
 
         oreProp = Garnierite.getProperty(PropertyKey.ORE);
@@ -189,10 +193,10 @@ public class MaterialFlagAddition {
         oreProp.setOreByProducts(Molybdenum, Sulfur, Quartzite);
         oreProp.setDirectSmeltResult(Molybdenum);
 
+        // Sulfide ores are not smelted directly: roast them in the Electric Blast Furnace (MV) first.
         oreProp = Pyrite.getProperty(PropertyKey.ORE);
         oreProp.setOreByProducts(Sulfur, TricalciumPhosphate, Iron);
         oreProp.setSeparatedInto(Iron);
-        oreProp.setDirectSmeltResult(Iron);
 
         oreProp = Pyrolusite.getProperty(PropertyKey.ORE);
         oreProp.setOreByProducts(Manganese, Tantalite, Niobium);
@@ -231,9 +235,13 @@ public class MaterialFlagAddition {
         oreProp = Spessartine.getProperty(PropertyKey.ORE);
         oreProp.setOreByProducts(GarnetRed, Manganese);
 
+        // Sulfide ores are not smelted directly: roast them in the Electric Blast Furnace (MV) first.
         oreProp = Sphalerite.getProperty(PropertyKey.ORE);
         oreProp.setOreByProducts(GarnetYellow, Gallium, Cadmium, Zinc);
         oreProp.setWashedIn(SodiumPersulfate);
+
+        oreProp = Smithsonite.getProperty(PropertyKey.ORE);
+        oreProp.setOreByProducts(Zinc, Cerussite, Cadmium);
         oreProp.setDirectSmeltResult(Zinc);
 
         oreProp = Stibnite.getProperty(PropertyKey.ORE);

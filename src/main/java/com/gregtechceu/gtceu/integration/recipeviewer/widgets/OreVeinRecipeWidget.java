@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.data.DimensionMarker;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.data.worldgen.GTOreDefinition;
+import com.gregtechceu.gtceu.api.data.worldgen.GeoProvince;
 import com.gregtechceu.gtceu.api.data.worldgen.bedrockfluid.BedrockFluidDefinition;
 import com.gregtechceu.gtceu.api.data.worldgen.bedrockore.BedrockOreDefinition;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
@@ -41,11 +42,12 @@ public class OreVeinRecipeWidget extends ParentWidget<OreVeinRecipeWidget> {
     private final @Nullable Set<ResourceKey<Level>> dimensionFilter;
     private final @Nullable String veinYield;
     private final @Nullable String depleted;
+    private final Map<GeoProvince, Integer> provinceBonuses;
     public final static int WIDTH = 120;
 
     private OreVeinRecipeWidget(int width, int height, String nameLang, int weight, @Nullable String range,
                                 @Nullable Set<ResourceKey<Level>> dimensionFilter, @Nullable String veinYield,
-                                @Nullable String depleted) {
+                                @Nullable String depleted, Map<GeoProvince, Integer> provinceBonuses) {
         size(width, height);
         this.nameLang = nameLang;
         this.weight = weight;
@@ -53,18 +55,19 @@ public class OreVeinRecipeWidget extends ParentWidget<OreVeinRecipeWidget> {
         this.dimensionFilter = dimensionFilter;
         this.veinYield = veinYield;
         this.depleted = depleted;
+        this.provinceBonuses = provinceBonuses;
     }
 
     public OreVeinRecipeWidget(BedrockFluidDefinition fluid) {
         this(WIDTH, 140, getFluidName(fluid), fluid.getWeight(), null, fluid.dimensionFilter, veinYield(fluid),
-                depletion(fluid));
+                depletion(fluid), Map.of());
         drawUI(Flow.row().coverChildren().child(RecipeViewerSlotWidget.create(FluidStack.class)
                 .value(new FluidStack(fluid.getStoredFluid().get(), 1000)).recipeSlotRole(RecipeSlotRole.OUTPUT)));
     }
 
     public OreVeinRecipeWidget(GTOreDefinition oreDefinition) {
         this(WIDTH, 160, getOreName(oreDefinition), oreDefinition.weight(), range(oreDefinition),
-                oreDefinition.dimensionFilter(), null, null);
+                oreDefinition.dimensionFilter(), null, null, oreDefinition.provinceBonuses());
 
         NonNullList<ItemStack> containedOresAsItemStacks = NonNullList.create();
         List<Integer> chances = oreDefinition.veinGenerator().getAllChances();
@@ -84,7 +87,7 @@ public class OreVeinRecipeWidget extends ParentWidget<OreVeinRecipeWidget> {
 
     public OreVeinRecipeWidget(BedrockOreDefinition bedrockOre) {
         this(WIDTH, 140, getBedrockOreName(bedrockOre), bedrockOre.weight(), null, bedrockOre.dimensionFilter(),
-                veinYield(bedrockOre), depletion(bedrockOre));
+                veinYield(bedrockOre), depletion(bedrockOre), Map.of());
 
         NonNullList<ItemStack> containedOresAsItemStacks = NonNullList.create();
         IntList chances = bedrockOre.getAllChances();
@@ -109,7 +112,12 @@ public class OreVeinRecipeWidget extends ParentWidget<OreVeinRecipeWidget> {
                 .childIf(range != null,
                         () -> Text.lang("recipeviewer.gtceu.ore_vein_diagram.spawn_range").asWidget().marginBottom(1))
                 .childIf(range != null, () -> Text.str(Objects.requireNonNull(range)).asWidget().marginBottom(3))
-                .child(Text.lang("recipeviewer.gtceu.ore_vein_diagram.weight", weight).asWidget().marginBottom(3))
+                .child(Text.lang("recipeviewer.gtceu.ore_vein_diagram.weight", weight).asWidget().marginBottom(3));
+        // Where in the deep world the vein is more common
+        provinceBonuses.forEach((province, bonus) -> col.child(
+                Text.lang("recipeviewer.gtceu.ore_vein_diagram.province", Text.lang(province.getTranslationKey()), bonus)
+                        .asWidget().marginBottom(3)));
+        col
                 .childIf(veinYield != null,
                         () -> Text.str(Objects.requireNonNull(veinYield)).asWidget().marginBottom(3))
                 .childIf(depleted != null, () -> Text.str(Objects.requireNonNull(depleted)).asWidget().marginBottom(3))

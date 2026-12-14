@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "gtceu:block/peridotite"
+      },
+      {
+        "model": "gtceu:block/peridotite",
+        "y": 180
+      },
+      {
+        "model": "gtceu:block/peridotite_mirrored"
+      },
+      {
+        "model": "gtceu:block/peridotite_mirrored",
+        "y": 180
+      }
+    ]
+  }
+}

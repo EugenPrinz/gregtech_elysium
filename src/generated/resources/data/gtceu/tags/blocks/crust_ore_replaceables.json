@@ -1,0 +1,14 @@
+{
+  "values": [
+    "minecraft:stone",
+    "minecraft:deepslate",
+    "minecraft:granite",
+    "minecraft:andesite",
+    "minecraft:tuff",
+    "minecraft:basalt",
+    "gtceu:marble",
+    "gtceu:limestone",
+    "gtceu:shale",
+    "gtceu:gneiss"
+  ]
+}

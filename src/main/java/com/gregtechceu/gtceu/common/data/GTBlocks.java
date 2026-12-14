@@ -1298,6 +1298,23 @@ public class GTBlocks {
             .build()
             .register();
 
+    // Rocks of the deep world. Unlike the stone types above they have no building blocks
+    public static final BlockEntry<Block> LIMESTONE = createNaturalRock("limestone", MapColor.SAND);
+    public static final BlockEntry<Block> SHALE = createNaturalRock("shale", MapColor.COLOR_GRAY);
+    public static final BlockEntry<Block> GNEISS = createNaturalRock("gneiss", MapColor.STONE);
+    public static final BlockEntry<Block> PERIDOTITE = createNaturalRock("peridotite", MapColor.TERRACOTTA_GREEN);
+
+    private static BlockEntry<Block> createNaturalRock(String name, MapColor color) {
+        return REGISTRATE.block(name, Block::new)
+                .initialProperties(() -> Blocks.STONE)
+                .properties(p -> p.mapColor(color))
+                .tag(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.BASE_STONE_OVERWORLD, Tags.Blocks.STONE,
+                        BlockTags.DRIPSTONE_REPLACEABLE, BlockTags.MOSS_REPLACEABLE)
+                .blockstate(GTModels.randomRotatedModel(GTCEu.id("block/stones/%s/stone".formatted(name))))
+                .simpleItem()
+                .register();
+    }
+
     public static void generateStoneBlocks() {
         // Stone type blocks
         ImmutableTable.Builder<StoneBlockType, StoneTypes, BlockEntry<Block>> builder = ImmutableTable.builder();

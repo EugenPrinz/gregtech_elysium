@@ -8,6 +8,8 @@ import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.integration.map.cache.server.ServerCache;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -29,6 +31,9 @@ public class OreBlock extends MaterialBlock {
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand,
                                  BlockHitResult hit) {
         if (!level.isClientSide) {
+            OreGrade grade = OreGrade.of(((ServerLevel) level).getSeed(), pos);
+            player.displayClientMessage(
+                    Component.translatable("gtceu.ore_grade.message", grade.getDisplayName()), true);
             ServerCache.instance.prospectByOreMaterial(
                     level.dimension(),
                     this.material,
