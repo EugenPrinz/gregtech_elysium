@@ -26,6 +26,8 @@ import net.minecraftforge.fluids.FluidType;
 
 import it.unimi.dsi.fastutil.objects.ObjectLinkedOpenHashSet;
 import lombok.Getter;
+import lombok.Setter;
+import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
@@ -41,6 +43,12 @@ public abstract class GTFluid extends FlowingFluid implements IAttributedFluid, 
     private final Collection<FluidAttribute> attributes = new ObjectLinkedOpenHashSet<>();
     @Getter
     private final FluidState state;
+    /**
+     * Pressure of this fluid in bar, {@code 0} if the fluid does not press on its container
+     */
+    @Getter
+    @Setter(onMethod_ = @ApiStatus.Internal)
+    private int pressure = 0;
     private final Supplier<? extends Item> bucketItem;
     private final Supplier<? extends Fluid> stillFluid;
     private final Supplier<? extends Fluid> flowingFluid;
@@ -135,6 +143,13 @@ public abstract class GTFluid extends FlowingFluid implements IAttributedFluid, 
 
     public FluidType getFluidType() {
         return fluidType.get();
+    }
+
+    /**
+     * @return the pressure of a fluid in bar, {@code 0} for fluids without pressure
+     */
+    public static int getPressure(Fluid fluid) {
+        return fluid instanceof GTFluid gtFluid ? gtFluid.getPressure() : 0;
     }
 
     public static class Source extends GTFluid {

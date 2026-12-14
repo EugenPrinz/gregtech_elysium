@@ -111,6 +111,63 @@ public class MachineLang {
         provider.add("gui.gtceu.machine.steam.venting_blocked", "Venting Blocked!");
 
         provider.add("gui.gtceu.machine.boiler.heating_up", "Heating up");
+        provider.add("gui.gtceu.machine.steam_hammer.receiver",
+                "Steam in the receiver: %s / %s mB");
+        provider.add("gui.gtceu.machine.steam_hammer.low_steam",
+                "Waiting for steam");
+        provider.add("machine.gtceu.steam_hammer.tooltip.0",
+                "Forges plates, double and dense plates and long rods in batches, without any loss of metal");
+        provider.add("machine.gtceu.steam_hammer.tooltip.1",
+                "Every blow takes a lot of steam at once. With few boilers it strikes less often");
+        provider.add("machine.gtceu.steam_hammer.tooltip.2",
+                "Kills everyone under the hammer");
+        provider.add("gtceu.steam_hammer.recipe",
+                "%s blows, %s mB of steam each");
+        provider.add("machine.gtceu.steam_reducer.tooltip.0",
+                "Expands steam to the next lower pressure for old machines and weak pipes: 40 to 10 bar, 100 to 40 bar");
+        provider.add("machine.gtceu.high_pressure_steam_input_hatch.tooltip",
+                "Steam multiblocks work 1.5 times faster with it for the same energy");
+        provider.add("machine.gtceu.steam_large_turbine.cascade_tooltip",
+                "Cascade mode gives weaker steam back for a second turbine, 25% more energy in total. Needs two output hatches: for steam and for water");
+        provider.add("gui.gtceu.machine.boiler.plug_slot",
+                "Fusible plug: puts out the fire if the water is gone");
+        provider.add("gui.gtceu.machine.boiler.status.plug_melted",
+                "The plug melted and put out the fire. Insert a new one.");
+        provider.add("recipe_type.gtceu.steam_turbine.tooltip",
+                "Turns steam into energy");
+        provider.add("recipe_type.gtceu.gas_turbine.tooltip",
+                "Turns combustible gases into energy");
+        provider.add("recipe_type.gtceu.combustion_generator.tooltip",
+                "Turns liquid fuels into energy");
+        provider.add("gui.gtceu.machine.large_boiler.max_steam", "§6Steam: §fup to %s bar");
+        provider.add("gui.gtceu.machine.boiler.pressure", "Pressure: %s%%");
+        provider.add("gui.gtceu.machine.boiler.grade", "Steam: %s bar");
+        provider.add("gui.gtceu.machine.boiler.grade.tooltip", "Click to change. The old steam is let out of the output hatches");
+        provider.add("gui.gtceu.machine.boiler.status.overpressure", "Nobody takes the steam! Explosion in %s");
+        provider.add("gui.gtceu.machine.boiler.status.valve_open", "Nobody takes the steam. The valve lets it out.");
+        provider.add("gui.gtceu.machine.boiler.status.out_of_water", "Out of water! Explosion in %s");
+        provider.add("gui.gtceu.machine.large_boiler.pressure_tooltip", "Explodes if nobody takes the steam. A safety valve prevents that");
+        provider.add("machine.gtceu.safety_valve.tooltip.0", "Replaces a casing of a large boiler");
+        provider.add("machine.gtceu.safety_valve.tooltip.1", "Lets surplus steam out at %s%% pressure. The fuel is wasted");
+        provider.add("gui.gtceu.machine.boiler.temperature", "Temperature: %s of %s °C");
+        provider.add("gui.gtceu.machine.boiler.temperature_mark", "The mark is at %s °C: steam appears here");
+        provider.add("gui.gtceu.machine.boiler.steam_tank", "Steam tank: %s%% full");
+        provider.add("gui.gtceu.machine.boiler.water_hatches", "Water in the hatches: %s%%");
+        provider.add("gui.gtceu.machine.boiler.throttle", "Power: %s%%");
+        provider.add("gui.gtceu.machine.boiler.output", "Steam: %s mB/t");
+        provider.add("gui.gtceu.machine.boiler.output_and_water", "Steam: %s mB/t\nWater for %s");
+        provider.add("gui.gtceu.machine.boiler.hours", "%s h %s min");
+        provider.add("gui.gtceu.machine.boiler.status.idle", "No fire. Add fuel.");
+        provider.add("gui.gtceu.machine.boiler.status.no_sun", "No sun. It needs a clear sky in the daytime.");
+        provider.add("gui.gtceu.machine.boiler.status.heating", "Heating up. Steam in %s");
+        provider.add("gui.gtceu.machine.boiler.status.heating_no_water", "No water! Fill it before it boils, in %s");
+        provider.add("gui.gtceu.machine.boiler.status.warming_up", "Gaining heat. Full power in %s");
+        provider.add("gui.gtceu.machine.boiler.status.working", "Full power.");
+        provider.add("gui.gtceu.machine.boiler.status.cooling", "The fire is out. Steam for another %s");
+        provider.add("gui.gtceu.machine.boiler.status.full", "Nobody takes the steam, the surplus is lost.");
+        provider.add("gui.gtceu.machine.boiler.status.low_water", "Water runs out in %s!");
+        provider.add("gui.gtceu.machine.boiler.status.dry", "Hot and dry! Water will blow it up. Safe in %s");
+        provider.add("gui.gtceu.machine.boiler.status.dry.burning", "Hot and dry! Water will blow it up. Let it cool down.");
         provider.add("gui.gtceu.machine.boiler.cooling_down", "Cooling down");
         provider.add("gui.gtceu.machine.boiler.production", "Producing %s mB/t");
         provider.add("gui.gtceu.machine.boiler.heat", "Heat Capacity: %s %%");
@@ -314,6 +371,9 @@ public class MachineLang {
 
         // General Steam Multiblocks
         provider.add("gui.gtceu.machine.steam.low_steam", "Not enough Steam to run!");
+        provider.add("machine.gtceu.steam_reducer.tooltip.1",
+                "Takes up to %s mB/t at the back and gives steam out at the front");
+        provider.add("machine.gtceu.steam_reducer.tooltip.2", "Waits if nobody takes the steam, nothing is lost");
         provider.add("gui.gtceu.machine.steam.steam_stored", "Steam: %s / %s mB");
         provider.add("gui.gtceu.machine.steam.duration_modifier",
                 "Takes §f1.5x §rbase duration to process, not affected by number of items.");

@@ -1745,6 +1745,19 @@ public class GTItems {
             .onRegister(attach(new CoverPlaceBehavior(GTCovers.MAINTENANCE_DETECTOR)))
             .register();
 
+    public static ItemEntry<ComponentItem> FUSIBLE_PLUG = REGISTRATE
+            .item("fusible_plug", ComponentItem::create)
+            .transform(nameAndTooltip("Fusible Plug",
+                    "Goes into the window of a §fLarge Boiler§r. Melts if the water is gone and puts out the fire, so the boiler doesn't explode."))
+            .register();
+
+    public static ItemEntry<ComponentItem> COVER_PRESSURE_GAUGE = REGISTRATE
+            .item("pressure_gauge_cover", ComponentItem::create)
+            .transform(nameAndTooltip("Pressure Gauge",
+                    "Shows the §fPressure§r of pipes and boilers as §fCover§r. Gives 1 level of Redstone per 10%, 11 means danger."))
+            .onRegister(attach(new CoverPlaceBehavior(GTCovers.PRESSURE_GAUGE)))
+            .register();
+
     public static ItemEntry<ComponentItem> COVER_SCREEN = REGISTRATE
             .item("computer_monitor_cover", ComponentItem::create)
             .transform(nameAndTooltip("Computer Monitor Cover", "Displays §fData§r as §fCover§r."))

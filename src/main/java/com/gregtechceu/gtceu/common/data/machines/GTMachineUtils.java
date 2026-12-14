@@ -16,6 +16,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
 import com.gregtechceu.gtceu.api.data.medicalcondition.MedicalCondition;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.PropertyFluidFilter;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.machine.*;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
@@ -81,6 +82,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
+import java.util.function.IntFunction;
 import java.util.function.Supplier;
 import java.util.stream.IntStream;
 
@@ -211,10 +213,13 @@ public class GTMachineUtils {
         MachineDefinition lowTier = builder.apply(false,
                 registrate.machine("lp_%s".formatted(name), holder -> factory.buildMachine(holder, false))
                         .langValue("Low Pressure " + FormattingUtil.toEnglishName(name))
+                        // without steam the machine stands still, it doesn't lose its work
+                        .regressWhenWaiting(false)
                         .tier(0));
         MachineDefinition highTier = builder.apply(true,
                 registrate.machine("hp_%s".formatted(name), holder -> factory.buildMachine(holder, true))
                         .langValue("High Pressure " + FormattingUtil.toEnglishName(name))
+                        .regressWhenWaiting(false)
                         .tier(1));
         return Pair.of(lowTier, highTier);
     }
@@ -302,6 +307,19 @@ public class GTMachineUtils {
                                                               Int2IntFunction tankScalingFunction,
                                                               float hazardStrengthPerOperation,
                                                               int... tiers) {
+        return registerSimpleGenerator(registrate, name, recipeType, addRecipeTooltip, tankScalingFunction,
+                (holder, tier) -> new SimpleGeneratorMachine(holder, tier, hazardStrengthPerOperation * tier,
+                        tankScalingFunction),
+                tier -> new Component[0], tiers);
+    }
+
+    public static <MACHINE extends SimpleGeneratorMachine> MachineDefinition[] registerSimpleGenerator(GTRegistrate registrate, String name,
+                                                                                                       GTRecipeType recipeType,
+                                                                                                       boolean addRecipeTooltip,
+                                                                                                       Int2IntFunction tankScalingFunction,
+                                                                                                       MachineInstanceFactory.Tiered<MACHINE> factory,
+                                                                                                       IntFunction<Component[]> extraTooltips,
+                                                                                                       int... tiers) {
         List<Component> machineTooltips = new ArrayList<>();
         if (addRecipeTooltip) {
             var regName = recipeType.registryName;
@@ -309,8 +327,7 @@ public class GTMachineUtils {
         }
 
         return registerTieredMachines(registrate, name,
-                (holder, tier) -> new SimpleGeneratorMachine(holder, tier, hazardStrengthPerOperation * tier,
-                        tankScalingFunction),
+                factory,
                 (tier, builder) -> builder
                         .langValue("%s %s Generator %s".formatted(VLVH[tier], toEnglishName(name), VLVT[tier]))
                         .rotationState(RotationState.ALL)
@@ -325,8 +342,35 @@ public class GTMachineUtils {
                                         Arrays.stream(workableTiered(tier, V[tier] * 64, recipeType,
                                                 tankScalingFunction.applyAsInt(tier), false)))
                                 .toArray(Component[]::new))
+                        .tooltips(extraTooltips.apply(tier))
                         .register(),
                 tiers);
+    }
+
+    public static SteamGrade steamGrade(boolean isHighPressure) {
+        return isHighPressure ? SteamGrade.HIGH : SteamGrade.LOW;
+    }
+
+    /**
+     * @return what steam a machine uses, and what happens to it afterwards
+     */
+    public static Component[] steamMachineTooltips(boolean isHighPressure) {
+        SteamGrade grade = steamGrade(isHighPressure);
+        SteamGrade exhaust = grade.getLower();
+        if (exhaust == null) return new Component[] { grade.getTooltip() };
+        return new Component[] { grade.getTooltip(),
+                Component.translatable("gtceu.steam_grade.exhaust", exhaust.getPressure()) };
+    }
+
+    /**
+     * @param outputPerSecond the configured output of a small boiler, in mB of low pressure steam
+     */
+    public static Component[] producedSteam(boolean isHighPressure, int outputPerSecond) {
+        SteamGrade grade = steamGrade(isHighPressure);
+        return new Component[] {
+                Component.translatable("common.gtceu.tooltip.produces_fluid",
+                        FormattingUtil.formatNumber2Places(outputPerSecond / 20.0 / grade.getDensity())),
+                grade.getTooltip() };
     }
 
     public static Pair<MachineDefinition, MachineDefinition> registerSimpleSteamMachines(GTRegistrate registrate,
@@ -340,6 +384,7 @@ public class GTMachineUtils {
                         .themeId((i) -> i > 0 ? GTGuiTheme.STEEL.getId() : GTGuiTheme.BRONZE.getId())
                         .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
                         .modelProperty(GTMachineModelProperties.VENT_DIRECTION, RelativeDirection.BACK)
+                        .tooltips(steamMachineTooltips(pressure))
                         .workableSteamHullModel(pressure, GTCEu.id("block/machines/" + name))
                         .register());
     }
@@ -357,6 +402,7 @@ public class GTMachineUtils {
                         .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
                         .tooltipLang(descTooltip)
                         .modelProperty(GTMachineModelProperties.VENT_DIRECTION, RelativeDirection.BACK)
+                        .tooltips(steamMachineTooltips(pressure))
                         .workableSteamHullModel(pressure, GTCEu.id("block/machines/" + name))
                         .register());
     }
@@ -635,10 +681,24 @@ public class GTMachineUtils {
                                                                   Supplier<? extends Block> fireBox,
                                                                   ResourceLocation texture, BoilerFireboxType firebox,
                                                                   int maxTemperature, int heatSpeed) {
+        return registerLargeBoiler(registrate, name, casing, pipe, fireBox, texture, firebox, maxTemperature, heatSpeed,
+                SteamGrade.LOW);
+    }
+
+    /**
+     * @param maxSteamGrade the best steam the boiler is strong enough for
+     */
+    public static MultiblockMachineDefinition registerLargeBoiler(GTRegistrate registrate, String name,
+                                                                  Supplier<? extends Block> casing,
+                                                                  Supplier<? extends Block> pipe,
+                                                                  Supplier<? extends Block> fireBox,
+                                                                  ResourceLocation texture, BoilerFireboxType firebox,
+                                                                  int maxTemperature, int heatSpeed,
+                                                                  SteamGrade maxSteamGrade) {
         // spotless:off
         return registrate
                 .multiblock("%s_large_boiler".formatted(name),
-                        holder -> new LargeBoilerMachine(holder, maxTemperature, heatSpeed))
+                        holder -> new LargeBoilerMachine(holder, maxTemperature, heatSpeed, maxSteamGrade))
                 .langValue("Large %s Boiler".formatted(FormattingUtil.toEnglishName(name)))
                 .allowExtendedFacing(false)
                 .rotationState(RotationState.NON_Y_AXIS)
@@ -669,9 +729,13 @@ public class GTMachineUtils {
                             .where('X', fireboxPred)
                             .where('C', blocks(casing.get()).setMinGlobalLimited(20)
                                     .and(Predicates.abilities(PartAbility.EXPORT_FLUIDS)
-                                            .setMinGlobalLimited(1, 1)))
+                                            .setMinGlobalLimited(1, 1))
+                                    .and(Predicates.abilities(PartAbility.SAFETY_VALVE)
+                                            .setMaxGlobalLimited(1, 1)))
                             .build();
                 })
+                // the front is the only free side of the controller, a machine controller cover has to go somewhere
+                .allowCoverOnFront(true)
                 .recoveryItems(
                         () -> new ItemLike[] {
                                 ChemicalHelper.getItemOrThrow(TagPrefix.dustTiny, GTMaterials.Ash)})
@@ -685,7 +749,9 @@ public class GTMachineUtils {
                                 GTCommonComponents.mbPerTick(maxTemperature).withStyle(ChatFormatting.WHITE)),
                         Component.translatable("gui.gtceu.machine.large_boiler.heat_time_tooltip",
                                 GTCommonComponents.seconds(maxTemperature / heatSpeed / 20).withStyle(ChatFormatting.WHITE)),
-                        Component.translatable("gui.gtceu.machine.large_boiler.explosion_tooltip").withStyle(ChatFormatting.RED))
+                        Component.translatable("gui.gtceu.machine.large_boiler.explosion_tooltip").withStyle(ChatFormatting.RED),
+                        Component.translatable("gui.gtceu.machine.large_boiler.pressure_tooltip").withStyle(ChatFormatting.RED),
+                        Component.translatable("gui.gtceu.machine.large_boiler.max_steam", maxSteamGrade.getPressure()))
                 .register();
         // spotless:on
     }
@@ -784,9 +850,24 @@ public class GTMachineUtils {
                                                                    ResourceLocation casingTexture,
                                                                    ResourceLocation overlayModel,
                                                                    boolean needsMuffler) {
+        return registerLargeTurbine(registrate, name, langName, tier, new GTRecipeType[] { recipeType }, casing, gear,
+                casingTexture, overlayModel, needsMuffler);
+    }
+
+    /**
+     * @param recipeTypes fuels of the turbine, the player can switch between them
+     */
+    public static MultiblockMachineDefinition registerLargeTurbine(GTRegistrate registrate,
+                                                                   String name, @Nullable String langName, int tier,
+                                                                   GTRecipeType[] recipeTypes,
+                                                                   Supplier<? extends Block> casing,
+                                                                   Supplier<? extends Block> gear,
+                                                                   ResourceLocation casingTexture,
+                                                                   ResourceLocation overlayModel,
+                                                                   boolean needsMuffler, Component... extraTooltips) {
         var multi = registrate.multiblock(name, holder -> new LargeTurbineMachine(holder, tier))
                 .rotationState(RotationState.ALL)
-                .recipeType(recipeType)
+                .recipeTypes(recipeTypes)
                 .generator(true)
                 .recipeModifier(LargeTurbineMachine::recipeModifier, true)
                 .appearanceBlock(casing)
@@ -810,7 +891,8 @@ public class GTMachineUtils {
                 .tooltips(
                         Component.translatable("common.gtceu.tooltip.base_production",
                                 GTCommonComponents.euPerTick(V[tier] * 2).withStyle(ChatFormatting.WHITE)),
-                        Component.translatable("gui.gtceu.machine.large_turbine.efficiency_tooltip", VNC[tier]));
+                        Component.translatable("gui.gtceu.machine.large_turbine.efficiency_tooltip", VNC[tier]))
+                .tooltips(extraTooltips);
         if (langName != null) multi.langValue(langName);
         return multi.register();
     }

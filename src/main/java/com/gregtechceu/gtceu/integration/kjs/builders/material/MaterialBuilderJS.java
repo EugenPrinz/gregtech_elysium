@@ -725,6 +725,11 @@ public class MaterialBuilderJS extends BuilderBase<Material> {
         return this;
     }
 
+    public MaterialBuilderJS fluidPipePressure(float maxPressure) {
+        internal.fluidPipePressure(maxPressure);
+        return this;
+    }
+
     public MaterialBuilderJS itemPipeProperties(int priority, float stacksPerSec) {
         internal.itemPipeProperties(priority, stacksPerSec);
         return this;

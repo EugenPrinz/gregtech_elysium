@@ -13,12 +13,10 @@ import net.minecraft.util.RandomSource;
 
 import brachy.modularui.drawable.UITexture;
 import brachy.modularui.drawable.progress.ProgressDrawable;
-import brachy.modularui.factory.PosGuiData;
-import brachy.modularui.screen.UISettings;
 import brachy.modularui.value.sync.DoubleSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widgets.ProgressWidget;
+import brachy.modularui.widgets.layout.Flow;
 
 import java.util.Objects;
 
@@ -71,25 +69,19 @@ public class SteamSolarBoiler extends SteamBoilerMachine {
     }
 
     @Override
-    public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager,
-                            UISettings settings) {
-        super.buildMainUI(mainWidget, guiData, syncManager, settings);
-
+    protected void addHeatSource(Flow gauges, PanelSyncManager syncManager) {
         UITexture progressTexture = isHighPressure() ? GTGuiTextures.PROGRESS_BAR_SOLAR_STEEL :
                 GTGuiTextures.PROGRESS_BAR_SOLAR_BRONZE;
 
-        DoubleSyncValue canSeeSun = syncManager.getOrCreateSyncHandler("canSeeSun", DoubleSyncValue.class,
-                () -> new DoubleSyncValue(() -> {
-                    if (GTUtil.canSeeSunClearly(getLevel(), getBlockPos())) return 1.0f;
-                    return 0.0f;
-                }));
-
-        mainWidget.child(new ProgressWidget()
-                .right(20)
-                .top(30)
+        gauges.child(new ProgressWidget()
                 .size(18)
                 .texture(progressTexture, ProgressDrawable.Direction.UP)
-                .value(canSeeSun));
+                .value(new DoubleSyncValue(() -> GTUtil.canSeeSunClearly(getLevel(), getBlockPos()) ? 1 : 0)));
+    }
+
+    @Override
+    public String getIdleTranslationKey() {
+        return "gui.gtceu.machine.boiler.status.no_sun";
     }
 
     @Override

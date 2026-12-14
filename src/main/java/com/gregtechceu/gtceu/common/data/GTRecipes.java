@@ -64,6 +64,7 @@ public class GTRecipes {
             PipeRecipeHandler.run(consumer, material);
             PolarizingRecipeHandler.run(consumer, material);
             RecyclingRecipeHandler.run(consumer, material);
+            SteamHammerRecipeHandler.run(consumer, material);
             ToolRecipeHandler.run(consumer, material);
             WireCombiningHandler.run(consumer, material);
             WireRecipeHandler.run(consumer, material);

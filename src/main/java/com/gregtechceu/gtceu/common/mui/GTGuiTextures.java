@@ -215,6 +215,9 @@ public interface GTGuiTextures {
 
     UITexture STEAM_DIAL_BRONZE = fullImage("textures/gui/widget/steam_dial_bronze.png");
     UITexture STEAM_DIAL_STEEL = fullImage("textures/gui/widget/steam_dial_steel.png");
+    UITexture BOILER_DIAL_BRONZE = fullImage("textures/gui/widget/boiler_dial_bronze.png");
+    UITexture FUSIBLE_PLUG_OVERLAY = fullImage("textures/gui/overlay/fusible_plug_overlay.png");
+    UITexture BOILER_DIAL_STEEL = fullImage("textures/gui/widget/boiler_dial_steel.png");
 
     UITexture[] MANUAL_IO_OVERLAY_IN = { fullImage("textures/gui/icon/manual_io_mode/disabled.png"),
             fullImage("textures/gui/icon/manual_io_mode/filtered.png"),
@@ -629,6 +632,8 @@ public interface GTGuiTextures {
 
     UITexture PROGRESS_BAR_BOILER_HEAT = progressBar(
             "textures/gui/progress_bar/progress_bar_boiler_heat.png", ColorType.DEFAULT);
+    UITexture PROGRESS_BAR_BOILER_WATER = progressBar(
+            "textures/gui/progress_bar/progress_bar_boiler_water.png", ColorType.DEFAULT);
     UITexture PROGRESS_BAR_ASSEMBLY_LINE = progressBar(
             "textures/gui/progress_bar/progress_bar_assembly_line.png", 54, 144, ColorType.DEFAULT);
     UITexture PROGRESS_BAR_ASSEMBLY_LINE_ARROW = progressBar(

@@ -1,5 +1,6 @@
 package com.gregtechceu.gtceu.api.misc.virtualregistry.entries;
 
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.misc.virtualregistry.EntryTypes;
 import com.gregtechceu.gtceu.api.misc.virtualregistry.VirtualEntry;
 
@@ -20,7 +21,7 @@ public class VirtualTank extends VirtualEntry {
 
     public VirtualTank(int capacity) {
         this.capacity = capacity;
-        fluidTank = new FluidTank(this.capacity);
+        fluidTank = new FluidTank(this.capacity, stack -> !SteamGrade.needsPressureVessel(stack.getFluid()));
     }
 
     public VirtualTank() {

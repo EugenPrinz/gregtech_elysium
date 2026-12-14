@@ -1,0 +1,198 @@
+{
+    "parent": "gtceu:block/cube/tinted/bottom_top",
+    "textures": {
+        "overlay_in": "gtceu:block/overlay/machine/overlay_fluid_hatch_input",
+        "overlay_out": "gtceu:block/overlay/machine/overlay_fluid_hatch_output",
+        "overlay_side": "gtceu:block/overlay/machine/overlay_steam_gauge"
+    },
+    "elements": [
+        {
+            "from": [
+                0,
+                0,
+                0
+            ],
+            "to": [
+                16,
+                16,
+                16
+            ],
+            "faces": {
+                "down": {
+                    "texture": "#bottom",
+                    "cullface": "down",
+                    "tintindex": 1
+                },
+                "up": {
+                    "texture": "#top",
+                    "cullface": "up",
+                    "tintindex": 1
+                },
+                "north": {
+                    "texture": "#side",
+                    "cullface": "north",
+                    "tintindex": 1
+                },
+                "south": {
+                    "texture": "#side",
+                    "cullface": "south",
+                    "tintindex": 1
+                },
+                "west": {
+                    "texture": "#side",
+                    "cullface": "west",
+                    "tintindex": 1
+                },
+                "east": {
+                    "texture": "#side",
+                    "cullface": "east",
+                    "tintindex": 1
+                }
+            }
+        },
+        {
+            "from": [
+                0,
+                0,
+                -0.01
+            ],
+            "to": [
+                16,
+                16,
+                -0.01
+            ],
+            "faces": {
+                "north": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#overlay_out",
+                    "cullface": "north"
+                }
+            }
+        },
+        {
+            "from": [
+                0,
+                0,
+                16.01
+            ],
+            "to": [
+                16,
+                16,
+                16.01
+            ],
+            "faces": {
+                "south": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#overlay_in",
+                    "cullface": "south"
+                }
+            }
+        },
+        {
+            "from": [
+                -0.01,
+                0,
+                0
+            ],
+            "to": [
+                -0.01,
+                16,
+                16
+            ],
+            "faces": {
+                "west": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#overlay_side",
+                    "cullface": "west"
+                }
+            }
+        },
+        {
+            "from": [
+                16.01,
+                0,
+                0
+            ],
+            "to": [
+                16.01,
+                16,
+                16
+            ],
+            "faces": {
+                "east": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#overlay_side",
+                    "cullface": "east"
+                }
+            }
+        },
+        {
+            "from": [
+                0,
+                16.01,
+                0
+            ],
+            "to": [
+                16,
+                16.01,
+                16
+            ],
+            "faces": {
+                "up": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#overlay_side",
+                    "cullface": "up"
+                }
+            }
+        },
+        {
+            "from": [
+                0,
+                -0.01,
+                0
+            ],
+            "to": [
+                16,
+                -0.01,
+                16
+            ],
+            "faces": {
+                "down": {
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ],
+                    "texture": "#overlay_side",
+                    "cullface": "down"
+                }
+            }
+        }
+    ]
+}

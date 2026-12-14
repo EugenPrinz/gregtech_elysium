@@ -15,6 +15,7 @@ import com.gregtechceu.gtceu.api.recipe.gui.RecipeUIModifier;
 import com.gregtechceu.gtceu.api.recipe.ingredient.FluidIngredient;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.api.sound.ExistingSoundEntry;
+import com.gregtechceu.gtceu.common.data.machines.GTMultiMachines;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.FusionReactorMachine;
 import com.gregtechceu.gtceu.common.machine.trait.LatheRecipeLogic;
 import com.gregtechceu.gtceu.common.machine.trait.customlogic.*;
@@ -567,6 +568,14 @@ public class GTRecipeTypes {
                     .setProgressBar(GTGuiTextures.PROGRESS_GAS_COLLECTOR))
             .setSound(GTSoundEntries.TURBINE);
 
+    /** The turbine only takes a part of the energy and gives weaker steam back */
+    public final static GTRecipeType STEAM_TURBINE_CASCADE_FUELS = register("steam_turbine_cascade", GENERATOR)
+            .setMaxIOSize(0, 0, 1, 2)
+            .setEUIO(IO.OUT)
+            .UI(builder -> builder.setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.CENTRIFUGE_OVERLAY)
+                    .setProgressBar(GTGuiTextures.PROGRESS_GAS_COLLECTOR))
+            .setSound(GTSoundEntries.TURBINE);
+
     public final static GTRecipeType PLASMA_GENERATOR_FUELS = register("plasma_generator", GENERATOR)
             .setMaxIOSize(0, 0, 1, 1).setEUIO(IO.OUT)
             .UI(builder -> builder.setFluidSlotOverlay(IO.IN, 0, GTGuiTextures.CENTRIFUGE_OVERLAY)
@@ -592,6 +601,13 @@ public class GTRecipeTypes {
             .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_ARROW))
             .setMaxTooltips(1)
             .setSound(GTSoundEntries.FIRE);
+
+    public final static GTRecipeType STEAM_HAMMER_RECIPES = register("steam_hammer", MULTIBLOCK)
+            .setMaxIOSize(1, 1, 0, 0)
+            .UI(builder -> builder.setProgressBar(GTGuiTextures.PROGRESS_HAMMER)
+                    .setItemSlotOverlay(IO.IN, 0, GTGuiTextures.HAMMER_OVERLAY)
+                    .addRecipeUIModifier(GTRecipeUIModifiers.STEAM_HAMMER_BLOWS))
+            .setIconSupplier(() -> GTMultiMachines.STEAM_HAMMER.asStack());
 
     public final static GTRecipeType BLAST_RECIPES = register("electric_blast_furnace", MULTIBLOCK)
             .setMaxIOSize(3, 3, 1, 1).setEUIO(IO.IN)

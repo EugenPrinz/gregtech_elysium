@@ -1,6 +1,8 @@
 package com.gregtechceu.gtceu.api.item.component;
 
+import com.gregtechceu.gtceu.api.capability.IPropertyFluidFilter;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.FluidPipeProperties;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.item.component.forge.IComponentCapability;
 import com.gregtechceu.gtceu.api.misc.forge.SimpleThermalFluidHandlerItemStack;
 import com.gregtechceu.gtceu.api.misc.forge.ThermalFluidHandlerItemStack;
@@ -32,9 +34,12 @@ public class ThermalFluidStats implements IItemComponent, IComponentCapability, 
     public final boolean cryoProof;
     public final boolean plasmaProof;
     public final boolean allowPartialFill;
+    public final float maxPressure;
 
     protected ThermalFluidStats(int capacity, int maxFluidTemperature, boolean gasProof, boolean acidProof,
-                                boolean cryoProof, boolean plasmaProof, boolean allowPartialFill) {
+                                boolean cryoProof, boolean plasmaProof, boolean allowPartialFill,
+                                float maxPressure) {
+        this.maxPressure = maxPressure;
         this.capacity = capacity;
         this.maxFluidTemperature = maxFluidTemperature;
         this.gasProof = gasProof;
@@ -47,13 +52,14 @@ public class ThermalFluidStats implements IItemComponent, IComponentCapability, 
     public static ThermalFluidStats create(int capacity, int maxFluidTemperature, boolean gasProof, boolean acidProof,
                                            boolean cryoProof, boolean plasmaProof, boolean allowPartialFill) {
         return new ThermalFluidStats(capacity, maxFluidTemperature, gasProof, acidProof, cryoProof, plasmaProof,
-                allowPartialFill);
+                allowPartialFill, SteamGrade.LOW.getPressure());
     }
 
     public static ThermalFluidStats create(int capacity, @NotNull FluidPipeProperties properties,
                                            boolean allowPartialFill) {
         return new ThermalFluidStats(capacity, properties.getMaxFluidTemperature(), properties.isGasProof(),
-                properties.isAcidProof(), properties.isCryoProof(), properties.isPlasmaProof(), allowPartialFill);
+                properties.isAcidProof(), properties.isCryoProof(), properties.isPlasmaProof(), allowPartialFill,
+                properties.getMaxPressure());
     }
 
     @Override
@@ -62,10 +68,10 @@ public class ThermalFluidStats implements IItemComponent, IComponentCapability, 
             return ForgeCapabilities.FLUID_HANDLER_ITEM.orEmpty(cap, LazyOptional.of(() -> {
                 if (allowPartialFill) {
                     return new ThermalFluidHandlerItemStack(itemStack, capacity, maxFluidTemperature, gasProof,
-                            acidProof, cryoProof, plasmaProof);
+                            acidProof, cryoProof, plasmaProof, maxPressure);
                 }
                 return new SimpleThermalFluidHandlerItemStack(itemStack, capacity, maxFluidTemperature, gasProof,
-                        acidProof, cryoProof, plasmaProof);
+                        acidProof, cryoProof, plasmaProof, maxPressure);
             }));
         }
         return LazyOptional.empty();
@@ -86,6 +92,7 @@ public class ThermalFluidStats implements IItemComponent, IComponentCapability, 
         if (GTUtil.isShiftDown()) {
             tooltipComponents.add(Component.translatable("tooltip.gtceu.fluid_pipe.max_temperature",
                     GTCommonComponents.temperature(maxFluidTemperature).withStyle(ChatFormatting.WHITE)));
+            if (gasProof) tooltipComponents.add(IPropertyFluidFilter.getPressureTooltip(maxPressure));
             if (gasProof) tooltipComponents
                     .add(Component.translatable("tooltip.gtceu.fluid_pipe.gas_proof").withStyle(ChatFormatting.GOLD));
             else tooltipComponents.add(Component.translatable("tooltip.gtceu.fluid_pipe.not_gas_proof")

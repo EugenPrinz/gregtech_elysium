@@ -2,6 +2,7 @@ package com.gregtechceu.gtceu.common.pipelike.fluidpipe.longdistance;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.transfer.fluid.IFluidHandlerModifiable;
 import com.gregtechceu.gtceu.common.machine.storage.LongDistanceEndpointMachine;
 import com.gregtechceu.gtceu.utils.GTTransferUtils;
@@ -66,7 +67,7 @@ public class LDFluidEndpointMachine extends LongDistanceEndpointMachine {
 
         @Override
         public boolean isFluidValid(int tank, @NotNull FluidStack stack) {
-            return delegate.isFluidValid(tank, stack);
+            return !SteamGrade.needsPressureVessel(stack.getFluid()) && delegate.isFluidValid(tank, stack);
         }
 
         @Override
@@ -79,6 +80,8 @@ public class LDFluidEndpointMachine extends LongDistanceEndpointMachine {
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
+            // the pipeline has no limits of its own, so dense steam is simply not let in
+            if (SteamGrade.needsPressureVessel(resource.getFluid())) return 0;
             return delegate.fill(resource, action);
         }
 

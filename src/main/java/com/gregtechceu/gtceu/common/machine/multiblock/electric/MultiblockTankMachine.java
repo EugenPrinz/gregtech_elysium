@@ -2,6 +2,7 @@ package com.gregtechceu.gtceu.common.machine.multiblock.electric;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.fluids.GTFluid;
 import com.gregtechceu.gtceu.api.fluids.PropertyFluidFilter;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
@@ -38,6 +39,9 @@ import javax.annotation.ParametersAreNonnullByDefault;
 @ParametersAreNonnullByDefault
 public class MultiblockTankMachine extends MultiblockControllerMachine implements IMuiMachine {
 
+    /** The same as a normal steel pipe, in bar */
+    private static final int UNFILTERED_MAX_PRESSURE = 60;
+
     @SaveField
     @Getter
     private final NotifiableFluidTank tank;
@@ -46,7 +50,9 @@ public class MultiblockTankMachine extends MultiblockControllerMachine implement
         super(info);
 
         this.tank = attachTrait(new NotifiableFluidTank(1, capacity, IO.BOTH));
-        if (filter != null) tank.setFilter(filter);
+        // a tank without a filter has steel walls
+        tank.setFilter(filter != null ? filter :
+                stack -> GTFluid.getPressure(stack.getFluid()) <= UNFILTERED_MAX_PRESSURE);
     }
 
     @Override

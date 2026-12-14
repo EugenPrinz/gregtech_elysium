@@ -155,6 +155,7 @@ public class SecondDegreeMaterials {
                         .enchantability(14).build())
                 .rotorStats(160, 120, 4.0f, 2560)
                 .fluidPipeProperties(3587, 225, true)
+                .fluidPipePressure(300)
                 .cableProperties(V[IV], 3, 2)
                 .blast(b -> b.temp(3000, GasTier.MID)
                         .blastStats(VA[EV], 1000)
@@ -340,6 +341,7 @@ public class SecondDegreeMaterials {
                         .attackSpeed(-0.2F).enchantability(5).build())
                 .rotorStats(130, 115, 3.0f, 1920)
                 .fluidPipeProperties(2073, 50, true, true, false, false)
+                .fluidPipePressure(90)
                 .blast(1453, GasTier.LOW)
                 .buildAndRegister();
 
@@ -350,6 +352,7 @@ public class SecondDegreeMaterials {
                 .appendFlags(EXT2_METAL, GENERATE_GEAR)
                 .components(Copper, 6, Tin, 2, Lead, 1)
                 .fluidPipeProperties(1456, 40, true)
+                .fluidPipePressure(12)
                 .buildAndRegister();
 
         BorosilicateGlass = new Material.Builder(GTCEu.id("borosilicate_glass"))

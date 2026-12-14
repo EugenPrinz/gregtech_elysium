@@ -460,6 +460,39 @@ public class MetaTileEntityLoader {
                 new MaterialEntry(TagPrefix.pipeSmallFluid, GTMaterials.Steel), 'S',
                 new MaterialEntry(TagPrefix.plateDouble, GTMaterials.Silver), 'G', new ItemStack(Blocks.GLASS));
 
+        VanillaRecipeHelper.addShapedRecipe(provider, true, "steam_reducer",
+                GTMachines.STEAM_REDUCER.asStack(), "PPP", "SwB", "PPP", 'P',
+                new MaterialEntry(TagPrefix.plate, GTMaterials.Steel), 'S',
+                new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Steel), 'B',
+                new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Bronze));
+
+        VanillaRecipeHelper.addShapedRecipe(provider, true, "high_pressure_steam_hatch",
+                GTMachines.HIGH_PRESSURE_STEAM_HATCH.asStack(), "BPB", "BHB", "BPB", 'B',
+                new MaterialEntry(TagPrefix.plate, GTMaterials.Steel), 'P',
+                new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Steel), 'H',
+                GTMachines.STEAM_HATCH.asStack());
+        VanillaRecipeHelper.addShapedRecipe(provider, true, "steam_hammer_head",
+                GTBlocks.STEAM_HAMMER_HEAD.asStack(2), "hB", 'B',
+                new MaterialEntry(TagPrefix.block, GTMaterials.Steel));
+        VanillaRecipeHelper.addShapedRecipe(provider, true, "steam_hammer",
+                GTMultiMachines.STEAM_HAMMER.asStack(), "PVP", "PHP", "PwP", 'P',
+                new MaterialEntry(TagPrefix.plate, GTMaterials.Steel), 'V',
+                new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Steel), 'H',
+                GTMachines.STEAM_HAMMER.right().asStack());
+        VanillaRecipeHelper.addShapedRecipe(provider, true, "fusible_plug",
+                GTItems.FUSIBLE_PLUG.asStack(2), "fL", "B ", 'L',
+                new MaterialEntry(TagPrefix.ingot, GTMaterials.Lead), 'B',
+                new MaterialEntry(TagPrefix.rod, GTMaterials.Bronze));
+        VanillaRecipeHelper.addShapedRecipe(provider, true, "safety_valve",
+                GTMachines.SAFETY_VALVE.asStack(), " P ", "RHR", " w ", 'P',
+                new MaterialEntry(TagPrefix.pipeNormalFluid, GTMaterials.Steel), 'R',
+                new MaterialEntry(TagPrefix.rod, GTMaterials.Iron), 'H', GTBlocks.STEEL_HULL.asStack());
+        VanillaRecipeHelper.addShapedRecipe(provider, true, "pressure_gauge",
+                GTItems.COVER_PRESSURE_GAUGE.asStack(), "PGP", " R ", "PSP", 'P',
+                new MaterialEntry(TagPrefix.plate, GTMaterials.Bronze), 'G', new ItemStack(Blocks.GLASS_PANE), 'R',
+                new MaterialEntry(TagPrefix.dust, GTMaterials.Redstone), 'S',
+                new MaterialEntry(TagPrefix.pipeSmallFluid, GTMaterials.Bronze));
+
         VanillaRecipeHelper.addShapedRecipe(provider, true, "steam_furnace_bronze",
                 GTMachines.STEAM_FURNACE.left().asStack(), "XXX", "XMX", "XFX", 'M',
                 GTBlocks.BRONZE_BRICKS_HULL.asStack(), 'X',

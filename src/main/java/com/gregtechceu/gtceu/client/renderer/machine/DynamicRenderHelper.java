@@ -79,6 +79,10 @@ public class DynamicRenderHelper {
                 .getRenderer(), Optional.of(Fluids.LAVA.getSource()), FluidAreaRender.DEFAULT_FACES);
     }
 
+    public static DynamicRender<?, ?> createSteamHammerRender() {
+        return new SteamHammerRender();
+    }
+
     public static DynamicRender<?, ?> createFusionRingRender() {
         return new FusionRingRender();
     }

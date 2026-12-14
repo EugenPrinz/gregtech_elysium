@@ -458,14 +458,27 @@ public class MultiblockControllerMachine extends MetaMachine {
     @Override
     public void onRotated(Direction oldFacing, Direction newFacing) {
         if (oldFacing != newFacing && getLevel() instanceof ServerLevel serverLevel) {
-            // invalid structure
-            invalidateStructureCaches();
-            var mwsd = MultiblockWorldSavedData.getOrCreate(serverLevel);
-            for (var patternState : patternStates.values()) {
-                mwsd.removeMapping(patternState);
-            }
-            checkAndFormStructure();
+            resetStructures(serverLevel);
+            // the block entity doesn't know its new facing yet, so the structure can't be checked right now
+            var server = serverLevel.getServer();
+            server.tell(new TickTask(server.getTickCount(), this::checkAndFormStructure));
         }
+    }
+
+    /**
+     * Takes everything apart and forgets the result of the last check. Used when the controller looks elsewhere:
+     * the structure in the world stays valid for the old facing, but it has to be found again for the new one.
+     */
+    private void resetStructures(ServerLevel level) {
+        var mwsd = MultiblockWorldSavedData.getOrCreate(level);
+        for (var entry : List.copyOf(patternStates.entrySet())) {
+            PatternState patternState = entry.getValue();
+            mwsd.removeMapping(patternState);
+            if (patternState.isFormed()) invalidateStructure(entry.getKey());
+            patternState.clearErrors();
+            patternState.setState(PatternState.CheckState.UNINITIALIZED);
+        }
+        invalidateStructureCaches();
     }
 
     public boolean allowFlip() {
@@ -490,9 +503,9 @@ public class MultiblockControllerMachine extends MetaMachine {
                 blockState.getValue(GTBlockStateProperties.UPWARDS_FACING) != upwardsFacing) {
             getLevel().setBlockAndUpdate(getBlockPos(),
                     blockState.setValue(GTBlockStateProperties.UPWARDS_FACING, upwardsFacing));
-            if (getLevel() != null && !getLevel().isClientSide) {
+            if (getLevel() instanceof ServerLevel serverLevel) {
                 notifyBlockUpdate();
-                invalidateStructureCaches();
+                resetStructures(serverLevel);
                 checkAndFormStructure();
             }
         }
@@ -502,8 +515,8 @@ public class MultiblockControllerMachine extends MetaMachine {
     public void setFrontFacing(Direction facing) {
         super.setFrontFacing(facing);
 
+        // onRotated has reset the structure if the facing is really a new one
         if (getLevel() != null && !getLevel().isClientSide) {
-            invalidateStructureCaches();
             checkAndFormStructure();
         }
     }

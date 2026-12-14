@@ -3,6 +3,7 @@ package com.gregtechceu.gtceu.common.block;
 import com.gregtechceu.gtceu.GTCEu;
 import com.gregtechceu.gtceu.api.block.MaterialPipeBlock;
 import com.gregtechceu.gtceu.api.blockentity.PipeBlockEntity;
+import com.gregtechceu.gtceu.api.capability.IPropertyFluidFilter;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.chemical.material.Material;
 import com.gregtechceu.gtceu.api.data.chemical.material.properties.FluidPipeProperties;
@@ -98,6 +99,10 @@ public class FluidPipeBlock extends MaterialPipeBlock<FluidPipeType, FluidPipePr
                 GTCommonComponents.mbPerTick(properties.getThroughput()).withStyle(ChatFormatting.WHITE)));
         tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.max_temperature",
                 GTCommonComponents.temperature(properties.getMaxFluidTemperature()).withStyle(ChatFormatting.WHITE)));
+
+        if (properties.isGasProof()) {
+            tooltip.add(IPropertyFluidFilter.getPressureTooltip(properties.getMaxPressure()));
+        }
 
         if (properties.getChannels() > 1) {
             tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.channels",

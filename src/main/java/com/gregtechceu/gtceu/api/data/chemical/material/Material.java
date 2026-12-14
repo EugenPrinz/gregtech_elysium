@@ -1867,6 +1867,19 @@ public final class Material implements Comparable<Material> {
         }
 
         /**
+         * Set the pressure limit of this Material's Fluid Pipes. Must be called after {@code fluidPipeProperties}.
+         *
+         * @param maxPressure The pressure in bar a normal sized Pipe can hold. Thin Pipes hold more, wide ones less.
+         */
+        public Builder fluidPipePressure(float maxPressure) {
+            FluidPipeProperties pipeProperties = properties.getProperty(PropertyKey.FLUID_PIPE);
+            Preconditions.checkState(pipeProperties != null,
+                    "Material has no Fluid Pipe properties to set a pressure limit for");
+            pipeProperties.setMaxPressure(maxPressure);
+            return this;
+        }
+
+        /**
          * Add Item Pipes to this Material.
          *
          * @param priority     Priority of this Item Pipe, used for the standard routing mode.

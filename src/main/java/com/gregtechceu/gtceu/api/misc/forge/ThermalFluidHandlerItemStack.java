@@ -1,6 +1,7 @@
 package com.gregtechceu.gtceu.api.misc.forge;
 
 import com.gregtechceu.gtceu.api.capability.IThermalFluidHandlerItemStack;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.item.component.ThermalFluidStats;
 
 import net.minecraft.world.item.ItemStack;
@@ -22,19 +23,28 @@ public class ThermalFluidHandlerItemStack extends FluidHandlerItemStack implemen
     private final boolean cryoProof;
     @Getter
     private final boolean plasmaProof;
+    @Getter
+    private final float maxPressure;
 
     /**
      * @param container The container itemStack, data is stored on it directly as NBT.
      * @param capacity  The maximum capacity of this fluid tank.
      */
     public ThermalFluidHandlerItemStack(@NotNull ItemStack container, int capacity, int maxFluidTemperature,
-                                        boolean gasProof, boolean acidProof, boolean cryoProof, boolean plasmaProof) {
+                                        boolean gasProof, boolean acidProof, boolean cryoProof, boolean plasmaProof, float maxPressure) {
         super(container, capacity);
         this.maxFluidTemperature = maxFluidTemperature;
         this.gasProof = gasProof;
         this.acidProof = acidProof;
         this.cryoProof = cryoProof;
         this.plasmaProof = plasmaProof;
+        this.maxPressure = maxPressure;
+    }
+
+    public ThermalFluidHandlerItemStack(@NotNull ItemStack container, int capacity, int maxFluidTemperature,
+                                        boolean gasProof, boolean acidProof, boolean cryoProof, boolean plasmaProof) {
+        this(container, capacity, maxFluidTemperature, gasProof, acidProof, cryoProof, plasmaProof,
+                SteamGrade.LOW.getPressure());
     }
 
     public ThermalFluidHandlerItemStack(@NotNull ItemStack container, ThermalFluidStats stats) {
@@ -44,6 +54,7 @@ public class ThermalFluidHandlerItemStack extends FluidHandlerItemStack implemen
         this.acidProof = stats.acidProof;
         this.cryoProof = stats.cryoProof;
         this.plasmaProof = stats.plasmaProof;
+        this.maxPressure = stats.maxPressure;
     }
 
     @Override

@@ -38,6 +38,6 @@ public class DrumMachineItem extends MetaMachineItem {
         return new ThermalFluidHandlerItemStack(stack,
                 GTMachineUtils.DRUM_CAPACITY.getInt(getDefinition()),
                 property.getMaxFluidTemperature(), property.isGasProof(), property.isAcidProof(),
-                property.isCryoProof(), property.isPlasmaProof());
+                property.isCryoProof(), property.isPlasmaProof(), property.getMaxPressure());
     }
 }

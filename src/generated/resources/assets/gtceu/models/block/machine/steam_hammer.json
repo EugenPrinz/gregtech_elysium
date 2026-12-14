@@ -1,0 +1,55 @@
+{
+  "parent": "minecraft:block/block",
+  "dynamic_renders": [
+    {
+      "type": "gtceu:steam_hammer"
+    }
+  ],
+  "loader": "gtceu:machine",
+  "machine": "gtceu:steam_hammer",
+  "texture_overrides": {
+    "all": "minecraft:block/stone_bricks"
+  },
+  "variants": {
+    "recipe_logic_status=idle": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "minecraft:block/stone_bricks",
+          "overlay_front": "gtceu:block/multiblock/steam_grinder/overlay_front",
+          "overlay_front_emissive": "gtceu:block/multiblock/steam_grinder/overlay_front_emissive"
+        }
+      }
+    },
+    "recipe_logic_status=suspend": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "minecraft:block/stone_bricks",
+          "overlay_front": "gtceu:block/multiblock/steam_grinder/overlay_front",
+          "overlay_front_emissive": "gtceu:block/multiblock/steam_grinder/overlay_front_emissive"
+        }
+      }
+    },
+    "recipe_logic_status=waiting": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "minecraft:block/stone_bricks",
+          "overlay_front": "gtceu:block/multiblock/steam_grinder/overlay_front_active",
+          "overlay_front_emissive": "gtceu:block/multiblock/steam_grinder/overlay_front_active_emissive"
+        }
+      }
+    },
+    "recipe_logic_status=working": {
+      "model": {
+        "parent": "gtceu:block/machine/template/cube_all/sided",
+        "textures": {
+          "all": "minecraft:block/stone_bricks",
+          "overlay_front": "gtceu:block/multiblock/steam_grinder/overlay_front_active",
+          "overlay_front_emissive": "gtceu:block/multiblock/steam_grinder/overlay_front_active_emissive"
+        }
+      }
+    }
+  }
+}

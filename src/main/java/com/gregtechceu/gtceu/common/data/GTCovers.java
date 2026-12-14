@@ -8,8 +8,10 @@ import com.gregtechceu.gtceu.api.addon.IGTAddon;
 import com.gregtechceu.gtceu.api.cover.CoverDefinition;
 import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.client.renderer.cover.*;
+import com.gregtechceu.gtceu.client.renderer.cover.PressureGaugeCoverRenderer;
 import com.gregtechceu.gtceu.common.cover.*;
 import com.gregtechceu.gtceu.common.cover.detector.*;
+import com.gregtechceu.gtceu.common.cover.detector.PressureGaugeCover;
 import com.gregtechceu.gtceu.common.cover.ender.EnderFluidLinkCover;
 import com.gregtechceu.gtceu.common.cover.ender.EnderItemLinkCover;
 import com.gregtechceu.gtceu.common.cover.ender.EnderRedstoneLinkCover;
@@ -104,6 +106,9 @@ public class GTCovers {
             AdvancedEnergyDetectorCover::new);
     public final static CoverDefinition MAINTENANCE_DETECTOR = register("maintenance_detector",
             MaintenanceDetectorCover::new);
+
+    public final static CoverDefinition PRESSURE_GAUGE = register("pressure_gauge", PressureGaugeCover::new,
+            () -> () -> PressureGaugeCoverRenderer.INSTANCE);
 
     // Solar Panels
     public final static CoverDefinition SOLAR_PANEL_BASIC = register("solar_panel", CoverSolarPanel::new);

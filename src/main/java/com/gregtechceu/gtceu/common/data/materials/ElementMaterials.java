@@ -41,6 +41,7 @@ public class ElementMaterials {
                 .rotorStats(100, 140, 2.0f, 128)
                 .cableProperties(V[EV], 1, 1)
                 .fluidPipeProperties(1166, 100, true)
+                .fluidPipePressure(30)
                 .blast(1700, GasTier.LOW)
                 .buildAndRegister();
 
@@ -179,6 +180,7 @@ public class ElementMaterials {
                 .element(GTElements.Cr)
                 .rotorStats(130, 155, 3.0f, 512)
                 .fluidPipeProperties(2180, 35, true, true, false, false)
+                .fluidPipePressure(40)
                 .blast(1700, GasTier.LOW)
                 .hazard(HazardProperty.HazardTrigger.SKIN_CONTACT, GTMedicalConditions.CARCINOGEN)
                 .buildAndRegister();
@@ -210,6 +212,7 @@ public class ElementMaterials {
                 .element(GTElements.Cu)
                 .cableProperties(V[MV], 1, 2)
                 .fluidPipeProperties(1696, 6, true)
+                .fluidPipePressure(10)
                 .buildAndRegister();
 
         Curium = new Material.Builder(GTCEu.id("curium"))
@@ -261,6 +264,7 @@ public class ElementMaterials {
                 .element(GTElements.Eu)
                 .cableProperties(V[UHV], 2, 32)
                 .fluidPipeProperties(7750, 300, true)
+                .fluidPipePressure(200)
                 .blast(b -> b.temp(6000, GasTier.MID)
                         .blastStats(VA[IV], 180)
                         .vacuumStats(VA[HV]))
@@ -317,6 +321,7 @@ public class ElementMaterials {
                 .element(GTElements.Au)
                 .cableProperties(V[HV], 3, 2)
                 .fluidPipeProperties(1671, 25, true, true, false, false)
+                .fluidPipePressure(10)
                 .buildAndRegister();
 
         Hafnium = new Material.Builder(GTCEu.id("hafnium"))
@@ -382,6 +387,7 @@ public class ElementMaterials {
                 .element(GTElements.Ir)
                 .rotorStats(130, 115, 3.0f, 2560)
                 .fluidPipeProperties(3398, 250, true, false, true, false)
+                .fluidPipePressure(350)
                 .blast(b -> b.temp(4500, GasTier.HIGH)
                         .blastStats(VA[IV], 1100)
                         .vacuumStats(VA[EV], 250))
@@ -434,6 +440,7 @@ public class ElementMaterials {
                 .element(GTElements.Pb)
                 .cableProperties(V[ULV], 2, 2)
                 .fluidPipeProperties(1200, 32, true)
+                .fluidPipePressure(4)
                 .hazard(HazardProperty.HazardTrigger.INHALATION, GTMedicalConditions.WEAK_POISON)
                 .buildAndRegister();
 
@@ -865,6 +872,7 @@ public class ElementMaterials {
                         .enchantability(18).toughness(5.0f).knockbackResistance(0.4f).build())
                 .rotorStats(130, 115, 3.0f, 1600)
                 .fluidPipeProperties(2426, 150, true)
+                .fluidPipePressure(200)
                 .blast(b -> b.temp(1941, GasTier.MID)
                         .blastStats(VA[HV], 1500)
                         .vacuumStats(VA[HV]))
@@ -888,6 +896,7 @@ public class ElementMaterials {
                 .rotorStats(130, 115, 3.0f, 2560)
                 .cableProperties(V[IV], 2, 2)
                 .fluidPipeProperties(4618, 50, true, true, false, true)
+                .fluidPipePressure(250)
                 .blast(b -> b.temp(3600, GasTier.MID)
                         .blastStats(VA[EV], 1800)
                         .vacuumStats(VA[HV], 300))
@@ -959,6 +968,7 @@ public class ElementMaterials {
                 .rotorStats(160, 105, 4.0f, 1280)
                 .cableProperties(V[ZPM], 2, 2)
                 .fluidPipeProperties(3776, 200, true, false, true, true)
+                .fluidPipePressure(500)
                 .blast(b -> b.temp(5000, GasTier.HIGH)
                         .blastStats(VA[IV], 600)
                         .vacuumStats(VA[EV], 150))
@@ -997,6 +1007,7 @@ public class ElementMaterials {
                         .attackSpeed(0.5F).enchantability(33).magnetic().unbreakable().build())
                 .rotorStats(400, 250, 12.0f, 655360)
                 .fluidPipeProperties(100_000, 5000, true, true, true, true)
+                .fluidPipePressure(5000)
                 .radioactiveHazard(10)
                 .buildAndRegister();
 
@@ -1020,6 +1031,7 @@ public class ElementMaterials {
                 .toolStats(ToolProperty.Builder.of(14.0F, 12.0F, 8192, 5)
                         .attackSpeed(0.3F).enchantability(33).magnetic().build())
                 .fluidPipeProperties(9625, 500, true, true, true, true)
+                .fluidPipePressure(800)
                 .buildAndRegister();
 
         Trinium = new Material.Builder(GTCEu.id("trinium"))

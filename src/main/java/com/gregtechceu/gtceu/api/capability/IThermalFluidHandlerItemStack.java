@@ -2,6 +2,8 @@ package com.gregtechceu.gtceu.api.capability;
 
 import com.gregtechceu.gtceu.api.fluids.FluidConstants;
 import com.gregtechceu.gtceu.api.fluids.FluidState;
+import com.gregtechceu.gtceu.api.fluids.GTFluid;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.fluids.attribute.FluidAttribute;
 import com.gregtechceu.gtceu.api.fluids.attribute.FluidAttributes;
 import com.gregtechceu.gtceu.api.fluids.attribute.IAttributedFluid;
@@ -33,6 +35,7 @@ public interface IThermalFluidHandlerItemStack {
 
         FluidType fluidType = fluid.getFluidType();
         if (fluidType.isLighterThanAir() && !isGasProof()) return false;
+        if (GTFluid.getPressure(fluid) > getMaxPressure()) return false;
 
         if (fluid instanceof IAttributedFluid attributedFluid) {
             Collection<FluidAttribute> attributes = attributedFluid.getAttributes();
@@ -47,6 +50,13 @@ public interface IThermalFluidHandlerItemStack {
         if (temperature < FluidConstants.CRYOGENIC_FLUID_THRESHOLD && !isCryoProof()) return false;
 
         return temperature <= getMaxFluidTemperature();
+    }
+
+    /**
+     * @return the maximum allowed pressure in bar for a fluid to be stored in this container
+     */
+    default float getMaxPressure() {
+        return SteamGrade.LOW.getPressure();
     }
 
     /**

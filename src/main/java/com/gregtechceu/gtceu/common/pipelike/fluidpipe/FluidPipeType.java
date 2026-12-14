@@ -18,31 +18,39 @@ import static com.gregtechceu.gtceu.api.data.tag.TagPrefix.*;
 
 public enum FluidPipeType implements IMaterialPipeType<FluidPipeProperties> {
 
-    TINY("tiny", 0.25f, 1, pipeTinyFluid),
-    SMALL("small", 0.375f, 2, pipeSmallFluid),
-    NORMAL("normal", 0.5f, 6, pipeNormalFluid),
-    LARGE("large", 0.625f, 12, pipeLargeFluid),
-    HUGE("huge", 0.75f, 24, pipeHugeFluid),
-    QUADRUPLE("quadruple", 0.875f, 2, pipeQuadrupleFluid, 4),
-    NONUPLE("nonuple", 0.875f, 2, pipeNonupleFluid, 9);
+    TINY("tiny", 0.25f, 1, 2.0f, pipeTinyFluid),
+    SMALL("small", 0.375f, 2, 1.5f, pipeSmallFluid),
+    NORMAL("normal", 0.5f, 6, 1.0f, pipeNormalFluid),
+    LARGE("large", 0.625f, 12, 0.75f, pipeLargeFluid),
+    HUGE("huge", 0.75f, 24, 0.5f, pipeHugeFluid),
+    // every channel is a small pipe
+    QUADRUPLE("quadruple", 0.875f, 2, 1.5f, pipeQuadrupleFluid, 4),
+    NONUPLE("nonuple", 0.875f, 2, 1.5f, pipeNonupleFluid, 9);
 
     public static final ResourceLocation TYPE_ID = GTCEu.id("fluid");
 
     public final String name;
     public final float thickness;
     public final int capacityMultiplier;
+    /**
+     * Wide pipes burst at a lower pressure: with the same wall, the stress in the metal grows with the diameter
+     */
+    public final float pressureMultiplier;
     @Getter
     public final TagPrefix tagPrefix;
     public final int channels;
 
-    FluidPipeType(String name, float thickness, int capacityMultiplier, TagPrefix TagPrefix) {
-        this(name, thickness, capacityMultiplier, TagPrefix, 1);
+    FluidPipeType(String name, float thickness, int capacityMultiplier, float pressureMultiplier,
+                  TagPrefix TagPrefix) {
+        this(name, thickness, capacityMultiplier, pressureMultiplier, TagPrefix, 1);
     }
 
-    FluidPipeType(String name, float thickness, int capacityMultiplier, TagPrefix TagPrefix, int channels) {
+    FluidPipeType(String name, float thickness, int capacityMultiplier, float pressureMultiplier,
+                  TagPrefix TagPrefix, int channels) {
         this.name = name;
         this.thickness = thickness;
         this.capacityMultiplier = capacityMultiplier;
+        this.pressureMultiplier = pressureMultiplier;
         this.tagPrefix = TagPrefix;
         this.channels = channels;
     }
@@ -61,7 +69,8 @@ public enum FluidPipeType implements IMaterialPipeType<FluidPipeProperties> {
                 fluidPipeData.isAcidProof(),
                 fluidPipeData.isCryoProof(),
                 fluidPipeData.isPlasmaProof(),
-                channels);
+                channels,
+                fluidPipeData.getMaxPressure() * pressureMultiplier);
     }
 
     @Override

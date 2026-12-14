@@ -10,6 +10,7 @@ import com.gregtechceu.gtceu.api.data.chemical.material.properties.ToolProperty;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.FluidBuilder;
 import com.gregtechceu.gtceu.api.fluids.FluidState;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.fluids.attribute.FluidAttributes;
 import com.gregtechceu.gtceu.api.item.tool.GTToolType;
 import com.gregtechceu.gtceu.common.data.GTMedicalConditions;
@@ -118,6 +119,7 @@ public class FirstDegreeMaterials {
                         .enchantability(8).build())
                 .rotorStats(115, 105, 2.5f, 192)
                 .fluidPipeProperties(1696, 20, true)
+                .fluidPipePressure(16)
                 .buildAndRegister();
 
         Goethite = new Material.Builder(GTCEu.id("goethite"))
@@ -399,6 +401,7 @@ public class FirstDegreeMaterials {
                 .appendFlags(EXT2_METAL, GENERATE_SPRING, GENERATE_SPRING_SMALL, GENERATE_FOIL, GENERATE_FINE_WIRE)
                 .components(Niobium, 1, Titanium, 1)
                 .fluidPipeProperties(5900, 175, true)
+                .fluidPipePressure(220)
                 .cableProperties(V[LuV], 4, 2)
                 .blast(b -> b.temp(4500, GasTier.HIGH)
                         .blastStats(VA[HV], 1500)
@@ -647,6 +650,7 @@ public class FirstDegreeMaterials {
                         .enchantability(14).build())
                 .rotorStats(160, 115, 4.0f, 480)
                 .fluidPipeProperties(2428, 75, true, true, true, false)
+                .fluidPipePressure(120)
                 .blast(b -> b.temp(1700, GasTier.LOW)
                         .blastStats(VA[HV], 1100))
                 .buildAndRegister();
@@ -666,6 +670,7 @@ public class FirstDegreeMaterials {
                         .enchantability(14).build())
                 .rotorStats(130, 105, 3.0f, 512)
                 .fluidPipeProperties(1855, 50, true)
+                .fluidPipePressure(60)
                 .cableProperties(V[EV], 2, 2)
                 .blast(b -> b.temp(1000)
                         .blastStats(VA[MV], 800)) // no gas tier for steel
@@ -691,6 +696,7 @@ public class FirstDegreeMaterials {
                 .appendFlags(EXT2_METAL)
                 .components(Tin, 1, Iron, 1)
                 .fluidPipeProperties(1572, 20, true)
+                .fluidPipePressure(12)
                 .buildAndRegister();
 
         Topaz = new Material.Builder(GTCEu.id("topaz"))
@@ -1166,6 +1172,7 @@ public class FirstDegreeMaterials {
                         .enchantability(21).build())
                 .rotorStats(160, 155, 4.0f, 1280)
                 .fluidPipeProperties(3837, 200, true)
+                .fluidPipePressure(350)
                 .blast(b -> b.temp(3058, GasTier.MID)
                         .blastStats(VA[EV], 1500)
                         .vacuumStats(VA[HV]))
@@ -1342,6 +1349,27 @@ public class FirstDegreeMaterials {
                 .gas(new FluidBuilder()
                         .state(FluidState.GAS)
                         .temperature(373)
+                        .pressure(SteamGrade.LOW.getPressure())
+                        .customStill())
+                .flags(DISABLE_DECOMPOSITION)
+                .components(Hydrogen, 2, Oxygen, 1)
+                .buildAndRegister();
+
+        HighPressureSteam = new Material.Builder(GTCEu.id("high_pressure_steam"))
+                .gas(new FluidBuilder()
+                        .state(FluidState.GAS)
+                        .temperature(523)
+                        .pressure(SteamGrade.HIGH.getPressure())
+                        .customStill())
+                .flags(DISABLE_DECOMPOSITION)
+                .components(Hydrogen, 2, Oxygen, 1)
+                .buildAndRegister();
+
+        SuperheatedSteam = new Material.Builder(GTCEu.id("superheated_steam"))
+                .gas(new FluidBuilder()
+                        .state(FluidState.GAS)
+                        .temperature(813)
+                        .pressure(SteamGrade.SUPERHEATED.getPressure())
                         .customStill())
                 .flags(DISABLE_DECOMPOSITION)
                 .components(Hydrogen, 2, Oxygen, 1)

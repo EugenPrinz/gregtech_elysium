@@ -112,6 +112,7 @@ public class OrganicChemistryMaterials {
                                 .build())
                 .components(Carbon, 20, Hydrogen, 12, Nitrogen, 4)
                 .fluidPipeProperties(1000, 350, true)
+                .fluidPipePressure(10)
                 .buildAndRegister();
 
         Polydimethylsiloxane = new Material.Builder(GTCEu.id("polydimethylsiloxane"))
@@ -130,6 +131,7 @@ public class OrganicChemistryMaterials {
                         ToolProperty.Builder.of(1.0F, 1.0F, 256, 1, GTToolType.SOFT_MALLET, GTToolType.PLUNGER).build())
                 .components(Carbon, 2, Hydrogen, 4)
                 .fluidPipeProperties(370, 60, true)
+                .fluidPipePressure(4)
                 .buildAndRegister();
 
         Epoxy = new Material.Builder(GTCEu.id("epoxy"))
@@ -157,6 +159,7 @@ public class OrganicChemistryMaterials {
                         ToolProperty.Builder.of(1.0F, 1.0F, 512, 1, GTToolType.SOFT_MALLET, GTToolType.PLUNGER).build())
                 .components(Carbon, 2, Fluorine, 4)
                 .fluidPipeProperties(600, 100, true, true, false, false)
+                .fluidPipePressure(4)
                 .buildAndRegister();
 
         Sugar = new Material.Builder(GTCEu.id("sugar"))

@@ -74,6 +74,7 @@ public class SteamMinerMachine extends SteamWorkableMachine implements IControll
         this.exhaustVentTrait = new ExhaustVentMachineTrait();
         attachPersistentTrait("exhaustVent", this.exhaustVentTrait);
         exhaustVentTrait.setVentingDamageAmount(isHighPressure() ? 12F : 6F);
+        exhaustVentTrait.setExhaustGrade(getSteamGrade().getLower());
         getRecipeLogic().resetRecipeLogic();
     }
 
@@ -231,8 +232,10 @@ public class SteamMinerMachine extends SteamWorkableMachine implements IControll
     public boolean drainInput(boolean simulate) {
         long resultSteam = steamTank.getFluidInTank(0).getAmount() - energyPerTick;
         if (!exhaustVentTrait.isVentingBlocked() && resultSteam >= 0L && resultSteam <= steamTank.getTankCapacity(0)) {
-            if (!simulate)
+            if (!simulate) {
                 steamTank.drainInternal(energyPerTick, IFluidHandler.FluidAction.EXECUTE);
+                exhaustVentTrait.addExhaust(energyPerTick);
+            }
             return true;
         }
         return false;

@@ -48,6 +48,12 @@ public class BlockLang {
         provider.add("tooltip.gtceu.fluid_pipe.throughput", "§bTransfer Rate: %s");
         provider.add("tooltip.gtceu.fluid_pipe.channels", "§eChannels: %s");
         provider.add("tooltip.gtceu.fluid_pipe.max_temperature", "§cTemperature Limit: %s");
+        provider.add("tooltip.gtceu.fluid_pipe.max_pressure", "§6Pressure Limit: %s (%s)");
+        provider.add("tooltip.gtceu.fluid_pipe.pressure", "%s bar");
+        provider.add("tooltip.gtceu.fluid_pipe.no_steam", "can't hold steam");
+        provider.add("item.gtceu.behavior.portable_scanner.pipe_pressure", "Pressure: %s of %s bar");
+        provider.add("item.gtceu.behavior.portable_scanner.pipe_pressure_danger",
+                "Pressure: %s bar, the pipe holds only %s bar. It will burst!");
         provider.add("tooltip.gtceu.fluid_pipe.gas_proof", "Can handle Gases");
         provider.add("tooltip.gtceu.fluid_pipe.not_gas_proof", "Gases may leak!");
         provider.add("tooltip.gtceu.fluid_pipe.acid_proof", "Can handle Acids");

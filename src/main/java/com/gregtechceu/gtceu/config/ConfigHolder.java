@@ -498,6 +498,11 @@ public class ConfigHolder {
         public boolean doesExplosionDamagesTerrain = true;
         @Configurable
         @Configurable.Comment({
+                "Whether too high pressure causes accidents: fluid pipes burst and large boilers explode.",
+                "Default: true" })
+        public boolean pressureAccidents = true;
+        @Configurable
+        @Configurable.Comment({
                 "Enables Safe Active Transformers, removing their ability to explode if unformed while transmitting/receiving power.",
                 "Default: false" })
         @Configurable.Synchronized

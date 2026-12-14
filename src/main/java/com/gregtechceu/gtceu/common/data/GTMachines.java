@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.capability.IMiner;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.capability.recipe.ItemRecipeCapability;
 import com.gregtechceu.gtceu.api.data.RotationState;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.SimpleTieredMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
@@ -20,6 +21,7 @@ import com.gregtechceu.gtceu.client.model.machine.MachineRenderState;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderHelper;
 import com.gregtechceu.gtceu.client.util.TooltipHelper;
 import com.gregtechceu.gtceu.common.data.machines.*;
+import com.gregtechceu.gtceu.common.data.models.GTMachineModels;
 import com.gregtechceu.gtceu.common.data.models.GTModels;
 import com.gregtechceu.gtceu.common.machine.GTMachineInstanceFactories;
 import com.gregtechceu.gtceu.common.machine.electric.*;
@@ -28,10 +30,13 @@ import com.gregtechceu.gtceu.common.machine.mui.TestMuiMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.*;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.monitor.AdvancedMonitorPartMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.monitor.MonitorPartMachine;
+import com.gregtechceu.gtceu.common.machine.multiblock.steam.LargeBoilerMachine;
 import com.gregtechceu.gtceu.common.machine.steam.SteamLiquidBoilerMachine;
 import com.gregtechceu.gtceu.common.machine.steam.SteamMinerMachine;
+import com.gregtechceu.gtceu.common.machine.steam.SteamReducerMachine;
 import com.gregtechceu.gtceu.common.machine.steam.SteamSolarBoiler;
 import com.gregtechceu.gtceu.common.machine.steam.SteamSolidBoilerMachine;
+import com.gregtechceu.gtceu.common.machine.steam.SteamTurbineMachine;
 import com.gregtechceu.gtceu.common.machine.storage.*;
 import com.gregtechceu.gtceu.common.machine.trait.LatheRecipeLogic;
 import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
@@ -92,10 +97,9 @@ public class GTMachines {
                     .tooltipLang(pressure ? "Faster than the Small Steam Solid Fuel Boiler" :
                             "An early way to get Steam Power")
                     .defaultTooltip()
-                    .tooltips(Component.translatable("common.gtceu.tooltip.produces_fluid",
-                            (pressure ? ConfigHolder.INSTANCE.machines.smallBoilers.hpSolidBoilerBaseOutput :
-                                    ConfigHolder.INSTANCE.machines.smallBoilers.solidBoilerBaseOutput) *
-                                    FluidType.BUCKET_VOLUME / 20000))
+                    .tooltips(GTMachineUtils.producedSteam(pressure,
+                            pressure ? ConfigHolder.INSTANCE.machines.smallBoilers.hpSolidBoilerBaseOutput :
+                                    ConfigHolder.INSTANCE.machines.smallBoilers.solidBoilerBaseOutput))
                     .register());
 
     public static final Pair<MachineDefinition, MachineDefinition> STEAM_LIQUID_BOILER = registerSteamMachines(
@@ -110,10 +114,9 @@ public class GTMachines {
                     .tooltipLang(pressure ? "Faster than the Small Steam Liquid Fuel Boiler" :
                             "A Boiler running off Liquids")
                     .defaultTooltip()
-                    .tooltips(Component.translatable("common.gtceu.tooltip.produces_fluid",
-                            (pressure ? ConfigHolder.INSTANCE.machines.smallBoilers.hpLiquidBoilerBaseOutput :
-                                    ConfigHolder.INSTANCE.machines.smallBoilers.liquidBoilerBaseOutput) *
-                                    FluidType.BUCKET_VOLUME / 20000))
+                    .tooltips(GTMachineUtils.producedSteam(pressure,
+                            pressure ? ConfigHolder.INSTANCE.machines.smallBoilers.hpLiquidBoilerBaseOutput :
+                                    ConfigHolder.INSTANCE.machines.smallBoilers.liquidBoilerBaseOutput))
                     .register());
 
     public static final Pair<MachineDefinition, MachineDefinition> STEAM_SOLAR_BOILER = registerSteamMachines(
@@ -127,10 +130,9 @@ public class GTMachines {
                     .themeId((i) -> i > 0 ? GTGuiTheme.STEEL.getId() : GTGuiTheme.BRONZE.getId())
                     .tooltipLang("Steam Power by Sun")
                     .defaultTooltip()
-                    .tooltips(Component.translatable("common.gtceu.tooltip.produces_fluid",
-                            (pressure ? ConfigHolder.INSTANCE.machines.smallBoilers.hpSolarBoilerBaseOutput :
-                                    ConfigHolder.INSTANCE.machines.smallBoilers.solarBoilerBaseOutput) *
-                                    FluidType.BUCKET_VOLUME / 20000))
+                    .tooltips(GTMachineUtils.producedSteam(pressure,
+                            pressure ? ConfigHolder.INSTANCE.machines.smallBoilers.hpSolarBoilerBaseOutput :
+                                    ConfigHolder.INSTANCE.machines.smallBoilers.solarBoilerBaseOutput))
                     .register());
 
     public static final Pair<MachineDefinition, MachineDefinition> STEAM_EXTRACTOR = registerSimpleSteamMachines(
@@ -147,6 +149,7 @@ public class GTMachines {
                     .ui(GTSingleblockMachinePanels.GENERAL_MACHINE)
                     .tooltipLang("Macerating your Ores without Byproducts")
                     .defaultTooltip()
+                    .tooltips(GTMachineUtils.steamMachineTooltips(pressure))
                     .modelProperty(GTMachineModelProperties.VENT_DIRECTION, RelativeDirection.BACK)
                     .workableSteamHullModel(pressure, GTCEu.id("block/machines/macerator"))
                     .register());
@@ -168,17 +171,20 @@ public class GTMachines {
             "rock_crusher", GTRecipeTypes.ROCK_BREAKER_RECIPES, "Place Water and Lava horizontally adjacent");
     public static final Pair<MachineDefinition, MachineDefinition> STEAM_MINER = registerSteamMachines(REGISTRATE,
             "steam_miner",
-            (holder, isHP) -> isHP ? new SteamMinerMachine(holder, true, 240, 6, 0, 32) :
+            (holder, isHP) -> isHP ? new SteamMinerMachine(holder, true, 240, 6, 0, 32 / SteamGrade.HIGH.getDensity()) :
                     new SteamMinerMachine(holder, false, 320, 4, 0, 16),
             (isHP, builder) -> builder
                     .rotationState(RotationState.NON_Y_AXIS)
                     .recipeType(DUMMY_RECIPES)
                     .tooltipLang("Mines ores below the Miner!")
                     .defaultTooltip()
-                    .tooltips(Component.translatable("common.gtceu.tooltip.uses_per_tick_steam", isHP ? 32 : 16)
-                            .append(ChatFormatting.GRAY + ", ")
-                            .append(Component.translatable("machine.gtceu.miner.per_block",
-                                    isHP ? 240 / 20 : 280 / 20)),
+                    .tooltips(GTMachineUtils.steamMachineTooltips(isHP))
+                    .tooltips(
+                            Component
+                                    .translatable("common.gtceu.tooltip.uses_per_tick_steam", isHP ? 32 / SteamGrade.HIGH.getDensity() : 16)
+                                    .append(ChatFormatting.GRAY + ", ")
+                                    .append(Component.translatable("machine.gtceu.miner.per_block",
+                                            isHP ? 240 / 20 : 320 / 20)),
                             Component.translatable("machine.gtceu.miner.working_area",
                                     IMiner.getWorkingArea(isHP ? 6 : 4), IMiner.getWorkingArea(isHP ? 6 : 4)))
                     .themeId((i) -> i > 0 ? GTGuiTheme.STEEL.getId() : GTGuiTheme.BRONZE.getId())
@@ -187,6 +193,19 @@ public class GTMachines {
                             GTCEu.id("block/machines/high_pressure_steam_miner") :
                             GTCEu.id("block/machines/steam_miner"))
                     .register());
+
+    public static final MachineDefinition STEAM_REDUCER = REGISTRATE
+            .machine("steam_reducer", SteamReducerMachine::new)
+            .langValue("Steam Reducer")
+            .rotationState(RotationState.ALL)
+            .modelProperty(IS_FORMED, false)
+            .modelProperty(GTMachineModelProperties.IS_STEEL_MACHINE, true)
+            .model(GTMachineModels.createOverlaySteamHullMachineModel(GTCEu.id("block/machine/part/steam_reducer")))
+            .tooltips(
+                    Component.translatable("machine.gtceu.steam_reducer.tooltip.0"),
+                    Component.translatable("machine.gtceu.steam_reducer.tooltip.1", SteamReducerMachine.MAX_FLOW),
+                    Component.translatable("machine.gtceu.steam_reducer.tooltip.2"))
+            .register();
 
     //////////////////////////////////////
     // *** SimpleTieredMachine ***//
@@ -517,8 +536,11 @@ public class GTMachines {
             GTValues.MV,
             GTValues.HV);
     public static final MachineDefinition[] STEAM_TURBINE = registerSimpleGenerator(REGISTRATE, "steam_turbine",
-            GTRecipeTypes.STEAM_TURBINE_FUELS, true, steamGeneratorTankSizeFunction, 0.0f, GTValues.LV, GTValues.MV,
-            GTValues.HV);
+            GTRecipeTypes.STEAM_TURBINE_FUELS, true, steamGeneratorTankSizeFunction,
+            (holder, tier) -> new SteamTurbineMachine(holder, tier, steamGeneratorTankSizeFunction),
+            tier -> new Component[] { Component.translatable("gui.gtceu.machine.large_boiler.max_steam",
+                    SteamTurbineMachine.getMaxSteamGrade(tier).getPressure()) },
+            GTValues.LV, GTValues.MV, GTValues.HV);
     public static final MachineDefinition[] GAS_TURBINE = registerSimpleGenerator(REGISTRATE, "gas_turbine",
             GTRecipeTypes.GAS_TURBINE_FUELS, true, genericGeneratorTankSizeFunction, 0.1f, GTValues.LV, GTValues.MV,
             GTValues.HV);
@@ -1078,6 +1100,33 @@ public class GTMachines {
             .tooltips(GTCommonComponents.Tooltips.fluidStorageCapacity(SteamHatchPartMachine.INITIAL_TANK_CAPACITY),
                     Component.translatable("machine.gtceu.steam.steam_hatch.tooltip"))
             .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineDefinition HIGH_PRESSURE_STEAM_HATCH = REGISTRATE
+            .machine("high_pressure_steam_input_hatch", holder -> new SteamHatchPartMachine(holder, SteamGrade.HIGH))
+            .langValue("High Pressure Steam Hatch")
+            .rotationState(RotationState.ALL)
+            .abilities(PartAbility.STEAM)
+            .modelProperty(IS_FORMED, false)
+            .modelProperty(GTMachineModelProperties.IS_STEEL_MACHINE, true)
+            .model(GTMachineModels.createOverlaySteamHullMachineModel(GTCEu.id("block/machine/part/steam_hatch")))
+            .themeId(GTGuiTheme.STEEL.getId())
+            .tooltips(GTCommonComponents.Tooltips.fluidStorageCapacity(SteamHatchPartMachine.INITIAL_TANK_CAPACITY),
+                    SteamGrade.HIGH.getTooltip(),
+                    Component.translatable("machine.gtceu.high_pressure_steam_input_hatch.tooltip"))
+            .allowCoverOnFront(true)
+            .register();
+
+    public static final MachineDefinition SAFETY_VALVE = REGISTRATE
+            .machine("safety_valve", SafetyValvePartMachine::new)
+            .langValue("Safety Valve")
+            .rotationState(RotationState.ALL)
+            .abilities(PartAbility.SAFETY_VALVE)
+            .modelProperty(IS_FORMED, false)
+            .modelProperty(GTMachineModelProperties.IS_STEEL_MACHINE, true)
+            .model(GTMachineModels.createOverlaySteamHullMachineModel(GTCEu.id("block/machine/part/safety_valve")))
+            .tooltips(Component.translatable("machine.gtceu.safety_valve.tooltip.0"),
+                    Component.translatable("machine.gtceu.safety_valve.tooltip.1", LargeBoilerMachine.VALVE_PRESSURE))
             .register();
 
     public static final MachineDefinition COKE_OVEN_HATCH = REGISTRATE.machine("coke_oven_hatch", CokeOvenHatch::new)

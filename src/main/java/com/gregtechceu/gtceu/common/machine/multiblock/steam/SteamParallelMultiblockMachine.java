@@ -4,6 +4,7 @@ import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.IMuiMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.PartAbility;
@@ -18,7 +19,6 @@ import com.gregtechceu.gtceu.api.recipe.content.ContentModifier;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.mui.GTMultiblockTextUtil;
 import com.gregtechceu.gtceu.config.ConfigHolder;
 
@@ -50,6 +50,10 @@ public class SteamParallelMultiblockMachine extends WorkableMultiblockMachine im
     @Nullable
     private SteamEnergyRecipeHandler steamEnergy = null;
 
+    /** What the steam hatch takes. Machines on high pressure steam work without the slowdown of steam multiblocks */
+    @Getter
+    private SteamGrade steamGrade = SteamGrade.LOW;
+
     // if in millibuckets, this is 2.0, Meaning 2mb of steam -> 1 EU
     public static final double CONVERSION_RATE = 2.0;
 
@@ -79,8 +83,10 @@ public class SteamParallelMultiblockMachine extends WorkableMultiblockMachine im
                 if (!hl.isValid(IO.IN)) continue;
                 for (var fluidHandler : hl.getCapability(FluidRecipeCapability.CAP)) {
                     if (!(fluidHandler instanceof NotifiableFluidTank nft)) continue;
-                    if (nft.isFluidValid(0, GTMaterials.Steam.getFluid(1))) {
-                        steamEnergy = new SteamEnergyRecipeHandler(nft, getConversionRate());
+                    for (SteamGrade grade : SteamGrade.values()) {
+                        if (!nft.isFluidValid(0, grade.getFluid(1))) continue;
+                        steamGrade = grade;
+                        steamEnergy = new SteamEnergyRecipeHandler(nft, getConversionRate(), grade);
                         addHandlerList(RecipeHandlerList.of(IO.IN, steamEnergy));
                         return;
                     }
@@ -95,8 +101,11 @@ public class SteamParallelMultiblockMachine extends WorkableMultiblockMachine im
         }
     }
 
+    /**
+     * @return mB of the used steam per EU
+     */
     public double getConversionRate() {
-        return CONVERSION_RATE;
+        return CONVERSION_RATE / steamGrade.getDensity();
     }
 
     /**
@@ -107,7 +116,7 @@ public class SteamParallelMultiblockMachine extends WorkableMultiblockMachine im
      * <p>
      * Recipe is parallelized up to the Multiblock's parallel limit.
      * Then, duration is multiplied by {@code 1.5×} and EUt is multiplied by {@code (8/9) × parallels}, up to a cap of
-     * 32 EUt
+     * 32 EUt. With a high pressure steam hatch the duration is kept and EUt is 1.5 times higher instead.
      * </p>
      *
      * @param machine a {@link SteamParallelMultiblockMachine}
@@ -125,10 +134,16 @@ public class SteamParallelMultiblockMachine extends WorkableMultiblockMachine im
         long eut = recipe.getInputEUt().getTotalEU();
         int parallelAmount = ParallelLogic.getParallelAmount(machine, recipe, steamMachine.maxParallels);
         double eutMultiplier = (eut * 0.8888 * parallelAmount <= 32) ? (0.8888 * parallelAmount) : (32.0 / eut);
+        // the same energy in two thirds of the time
+        double durationMultiplier = 1.5;
+        if (steamMachine.steamGrade != SteamGrade.LOW) {
+            eutMultiplier *= durationMultiplier;
+            durationMultiplier = 1;
+        }
         return ModifierFunction.builder()
                 .inputModifier(ContentModifier.multiplier(parallelAmount))
                 .outputModifier(ContentModifier.multiplier(parallelAmount))
-                .durationMultiplier(1.5)
+                .durationMultiplier(durationMultiplier)
                 .eutMultiplier(eutMultiplier)
                 .parallels(parallelAmount)
                 .build();

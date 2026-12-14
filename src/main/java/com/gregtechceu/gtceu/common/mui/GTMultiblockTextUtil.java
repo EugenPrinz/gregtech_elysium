@@ -501,13 +501,13 @@ public class GTMultiblockTextUtil {
     public static TextWidget<?> addRecipeTypeField(WorkableMultiblockMachine rlMachine, PanelSyncManager syncManager) {
         StringSyncValue recipeTypeName = syncManager.getOrCreateSyncHandler("recipeTypeName", StringSyncValue.class,
                 () -> new StringSyncValue(
-                        () -> FormattingUtil.toEnglishName(rlMachine.getRecipeType().registryName.getPath())));
+                        () -> rlMachine.getRecipeType().registryName.toLanguageKey("recipe_type")));
 
         // No need to sync the rlMachine.getRecipeTypes().length > 1 condition because the recipe type array is the same
         // on client side.
         return Text
                 .dynamic(() -> Component.translatable("gui.gtceu.machine.active_machine_mode",
-                        Component.literal(recipeTypeName.getStringValue())
+                        Component.translatable(recipeTypeName.getStringValue())
                                 .withStyle(ChatFormatting.GOLD)))
                 .asWidget()
                 .tooltip(

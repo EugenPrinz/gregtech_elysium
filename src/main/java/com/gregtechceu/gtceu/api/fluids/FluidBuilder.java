@@ -57,6 +57,7 @@ public class FluidBuilder {
     private int density = INFER_DENSITY;
     private int luminosity = INFER_LUMINOSITY;
     private int viscosity = INFER_VISCOSITY;
+    private int pressure = 0;
     @Setter
     private int burnTime = -1;
 
@@ -82,6 +83,16 @@ public class FluidBuilder {
     public @NotNull FluidBuilder temperature(int temperature) {
         Preconditions.checkArgument(temperature >= 0, "temperature must be >= 0");
         this.temperature = temperature;
+        return this;
+    }
+
+    /**
+     * @param pressure the pressure of the fluid in bar. Pipes which can't hold it will burst.
+     * @return this
+     */
+    public @NotNull FluidBuilder pressure(int pressure) {
+        Preconditions.checkArgument(pressure >= 0, "pressure must be >= 0");
+        this.pressure = pressure;
         return this;
     }
 
@@ -282,8 +293,14 @@ public class FluidBuilder {
 
         builder.onFluidRegister(fluid -> {
             if (fluid instanceof FlowingFluid flowingFluid) {
-                if (flowingFluid.getSource() instanceof GTFluid gtSource) attributes.forEach(gtSource::addAttribute);
-                if (flowingFluid.getFlowing() instanceof GTFluid gtFlowing) attributes.forEach(gtFlowing::addAttribute);
+                if (flowingFluid.getSource() instanceof GTFluid gtSource) {
+                    attributes.forEach(gtSource::addAttribute);
+                    gtSource.setPressure(this.pressure);
+                }
+                if (flowingFluid.getFlowing() instanceof GTFluid gtFlowing) {
+                    attributes.forEach(gtFlowing::addAttribute);
+                    gtFlowing.setPressure(this.pressure);
+                }
             }
         });
 

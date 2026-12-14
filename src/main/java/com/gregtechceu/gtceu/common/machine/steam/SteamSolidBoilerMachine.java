@@ -20,11 +20,8 @@ import net.minecraftforge.fluids.FluidUtil;
 
 import brachy.modularui.drawable.UITexture;
 import brachy.modularui.drawable.progress.ProgressDrawable;
-import brachy.modularui.factory.PosGuiData;
-import brachy.modularui.screen.UISettings;
 import brachy.modularui.value.sync.DoubleSyncValue;
 import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widgets.ProgressWidget;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.slot.ItemSlot;
@@ -118,31 +115,21 @@ public class SteamSolidBoilerMachine extends SteamBoilerMachine {
     }
 
     @Override
-    public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager,
-                            UISettings settings) {
-        super.buildMainUI(mainWidget, guiData, syncManager, settings);
-
+    protected void addHeatSource(Flow gauges, PanelSyncManager syncManager) {
         UITexture progressTexture = isHighPressure() ? GTGuiTextures.PROGRESS_BAR_BOILER_FUEL_STEEL :
                 GTGuiTextures.PROGRESS_BAR_BOILER_FUEL_BRONZE;
+        ProgressWidget flame = new ProgressWidget()
+                .size(18)
+                .texture(progressTexture, ProgressDrawable.Direction.UP)
+                .value(new DoubleSyncValue(recipeLogic::getProgressPercent));
 
-        DoubleSyncValue progressPercent = syncManager.getOrCreateSyncHandler("progressPercent", DoubleSyncValue.class,
-                () -> new DoubleSyncValue(() -> {
-                    if (recipeLogic == null) return -1f;
-                    return recipeLogic.getProgressPercent();
-                }));
-
-        mainWidget.child(Flow.col()
+        // the fire is between the fuel and the ash
+        gauges.child(Flow.col()
                 .coverChildren()
-                .right(18).top(7)
-                .childPadding(4)
-                .reverseLayout(true)
                 .child(new ItemSlot()
                         .slot(new ModularSlot(this.fuelHandler.storage, 0).accessibility(true, true)
                                 .singletonSlotGroup()))
-                .child(new ProgressWidget()
-                        .size(18)
-                        .texture(progressTexture, ProgressDrawable.Direction.UP)
-                        .value(progressPercent))
+                .child(flame)
                 .child(new ItemSlot()
                         .slot(new ModularSlot(this.ashHandler.storage, 0).accessibility(false, true))));
     }

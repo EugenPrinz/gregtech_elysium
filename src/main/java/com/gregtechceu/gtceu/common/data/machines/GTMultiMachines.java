@@ -7,6 +7,7 @@ import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.data.chemical.ChemicalHelper;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.PropertyFluidFilter;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.machine.MachineDefinition;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.multiblock.CoilWorkableElectricMultiblockMachine;
@@ -17,16 +18,19 @@ import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
 import com.gregtechceu.gtceu.api.multiblock.MultiPredicate;
 import com.gregtechceu.gtceu.api.multiblock.Predicates;
 import com.gregtechceu.gtceu.api.multiblock.pattern.MultiblockPatternBuilder;
+import com.gregtechceu.gtceu.api.recipe.GTRecipeType;
 import com.gregtechceu.gtceu.client.renderer.machine.DynamicRenderHelper;
 import com.gregtechceu.gtceu.client.util.TooltipHelper;
 import com.gregtechceu.gtceu.common.block.BoilerFireboxType;
 import com.gregtechceu.gtceu.common.data.*;
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.*;
 import com.gregtechceu.gtceu.common.machine.multiblock.electric.BedrockOreMinerMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.primitive.CharcoalPileIgniterMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.primitive.CokeOvenMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.primitive.PrimitiveBlastFurnaceMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.primitive.PrimitivePumpMachine;
+import com.gregtechceu.gtceu.common.machine.multiblock.steam.SteamHammerMachine;
 import com.gregtechceu.gtceu.common.machine.multiblock.steam.SteamParallelMultiblockMachine;
 import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
 import com.gregtechceu.gtceu.common.mui.factory.CentralMonitorUIFactory;
@@ -37,8 +41,11 @@ import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraftforge.client.model.generators.BlockModelBuilder;
 import net.minecraftforge.client.model.generators.ConfiguredModel;
 
@@ -80,19 +87,22 @@ public class GTMultiMachines {
             CASING_STEEL_SOLID, CASING_STEEL_PIPE, FIREBOX_STEEL,
             GTCEu.id("block/casings/solid/machine_casing_solid_steel"), BoilerFireboxType.STEEL_FIREBOX,
             ConfigHolder.INSTANCE.machines.largeBoilers.steelBoilerMaxTemperature,
-            ConfigHolder.INSTANCE.machines.largeBoilers.steelBoilerHeatSpeed);
+            ConfigHolder.INSTANCE.machines.largeBoilers.steelBoilerHeatSpeed,
+            SteamGrade.HIGH);
     public static final MultiblockMachineDefinition LARGE_BOILER_TITANIUM = registerLargeBoiler(REGISTRATE, "titanium",
             CASING_TITANIUM_STABLE, CASING_TITANIUM_PIPE, FIREBOX_TITANIUM,
             GTCEu.id("block/casings/solid/machine_casing_stable_titanium"), BoilerFireboxType.TITANIUM_FIREBOX,
             ConfigHolder.INSTANCE.machines.largeBoilers.titaniumBoilerMaxTemperature,
-            ConfigHolder.INSTANCE.machines.largeBoilers.titaniumBoilerHeatSpeed);
+            ConfigHolder.INSTANCE.machines.largeBoilers.titaniumBoilerHeatSpeed,
+            SteamGrade.SUPERHEATED);
     public static final MultiblockMachineDefinition LARGE_BOILER_TUNGSTENSTEEL = registerLargeBoiler(REGISTRATE,
             "tungstensteel",
             CASING_TUNGSTENSTEEL_ROBUST, CASING_TUNGSTENSTEEL_PIPE, FIREBOX_TUNGSTENSTEEL,
             GTCEu.id("block/casings/solid/machine_casing_robust_tungstensteel"),
             BoilerFireboxType.TUNGSTENSTEEL_FIREBOX,
             ConfigHolder.INSTANCE.machines.largeBoilers.tungstensteelBoilerMaxTemperature,
-            ConfigHolder.INSTANCE.machines.largeBoilers.tungstensteelBoilerHeatSpeed);
+            ConfigHolder.INSTANCE.machines.largeBoilers.tungstensteelBoilerHeatSpeed,
+            SteamGrade.SUPERHEATED);
 
     public static final MultiblockMachineDefinition COKE_OVEN = REGISTRATE.multiblock("coke_oven", CokeOvenMachine::new)
             .rotationState(RotationState.ALL)
@@ -506,6 +516,7 @@ public class GTMultiMachines {
                     GTGuiTheme.BRONZE.getId())
             .recipeType(GTRecipeTypes.MACERATOR_RECIPES)
             .recipeModifier(SteamParallelMultiblockMachine::recipeModifier, true)
+            .regressWhenWaiting(false)
             .addOutputLimit(ItemRecipeCapability.CAP, 1)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice("XXX", "XXX", "XXX")
@@ -532,6 +543,7 @@ public class GTMultiMachines {
                     GTGuiTheme.BRONZE.getId())
             .recipeType(GTRecipeTypes.FURNACE_RECIPES)
             .recipeModifier(SteamParallelMultiblockMachine::recipeModifier, true)
+            .regressWhenWaiting(false)
             .addOutputLimit(ItemRecipeCapability.CAP, 1)
             .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
                     .slice("FFF", "XXX", " X ")
@@ -555,6 +567,66 @@ public class GTMultiMachines {
             .tooltipLang("Not to be confused with Multi-Smelter")
             .defaultTooltip()
             .register();
+
+    // spotless:off
+    public static final MultiblockMachineDefinition STEAM_HAMMER = REGISTRATE
+            .multiblock("steam_hammer", SteamHammerMachine::new)
+            .langValue("Steam Hammer")
+            .rotationState(RotationState.NON_Y_AXIS)
+            .allowExtendedFacing(false)
+            .appearanceBlock(() -> Blocks.STONE_BRICKS)
+            .themeId(GTGuiTheme.STEEL.getId())
+            .recipeType(GTRecipeTypes.STEAM_HAMMER_RECIPES)
+            .regressWhenWaiting(false)
+            .pattern(definition -> MultiblockPatternBuilder.start(FRONT, UP, RIGHT)
+                    .slice(" GGGGGGGGG  ", " RRRRRRRRR  ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ")
+                    .slice(" GGGGGGGGG  ", " RRRRRRRRR  ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "     B      ", "     B      ", "     B      ", "     P      ", "     S      ")
+                    .slice(" GGGGGGGGG  ", " RRRRRRRRR  ", " KK AAA KK  ", " KK ### KK  ", " KK ### KK  ", " KK XXX KK  ", " KK XXX KK  ", " KK     KK  ", " KK     KK  ", " KK     KK  ", " KK     KK  ", " KK     KK  ", " KK     KK  ", " SSSSSSSSS  ", " SSSSSSSSS  ", "    BBB     ", "    BBB     ", "    BBB     ", "    PPP     ", "    SSS     ")
+                    .slice(" GGGGGGGGG  ", " RRRRRRRRR  ", " KK AAA KK  ", " KK ### KK  ", " KK ### KK  ", " KK XXX KK  ", " KK XXX KK  ", " KK  F  KK  ", " KK  F  KK  ", " KK  F  KK  ", " KK  F  KK  ", " KK  F  KK  ", " KK  F  KK  ", " SSSSFSSSS  ", " SSSSFSSSS  ", "   BBBBB    ", "   BBBBB    ", "   BBBBB    ", "   PPPPP    ", "   SSSSS    ")
+                    .slice(" GGGGGGGGG  ", " RRRRRRRRR  ", " KK AAA KK  ", " KK ### KK  ", " KK ### KK  ", " KK XXX KK  ", " KK XXX KK  ", " KK     KK  ", " KK     KK  ", " KK     KK  ", " KK     KK  ", " KK     KK  ", " KK     KK  ", " SSSSSSSSS  ", " SSSSSSSSS  ", "    BBB     ", "    BBB     ", "    BBB     ", "    PPP     ", "    SSS     ")
+                    .slice(" GGGGGGGGG  ", " RRRRRRRRR  ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "     B      ", "     B      ", "     B      ", "     P      ", "     S      ")
+                    .slice(" GGGGGGGGG  ", " RRRRQRRRR  ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "     P      ", "            ")
+                    .slice("            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "     P      ", "            ")
+                    .slice("            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "     P      ", "            ")
+                    .slice("            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "     P      ", "            ")
+                    .slice("            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "     P      ", "            ")
+                    .slice("            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "     P      ", "            ")
+                    .slice("KKKKKKKKKKK ", "            ", "HBBBBBBBBBB ", "HBBBBBBBBBB ", "HBBBBBBBBBB ", "     P      ", "     P      ", "     P      ", "     P      ", "     P      ", "     P      ", "     P      ", "     P      ", "     P      ", "     P      ", "     P      ", "     P      ", "     P      ", "     P      ", "            ")
+                    .slice("KKKKKKKKKKK ", "HBBBBBBBBBKK", "HLLLLLLLLLKK", "HLLLLLLLLLKK", "HLLLLLLLLLKK", "HBBBBBBBBBKK", "          KK", "          KK", "          KK", "          KK", "          KK", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ")
+                    .slice("KKKKKKKKKKK ", "HBBBBBBBBBKK", "HLLLLLLLLLKK", "HLLLLLLLLLKK", "HLLLLLLLLLKK", "HBBBBBBBBBKK", "          KK", "          KK", "          KK", "          KK", "          KK", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ")
+                    .slice("KKKKKKKKKKK ", "HBBBBBBBBBKK", "HLLLLLLLLLKK", "HLLLLLLLLLKK", "HLLLLLLLLLKK", "HBBBBBBBBBKK", "          KK", "          KK", "          KK", "          KK", "          KK", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ")
+                    .slice("KKKKKKKKKKK ", "            ", "HBBBBBBBBBB ", "HBBBBBBBBBB ", "HBBBBBBBBBB ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ", "            ")
+                    .where('Q', Predicates.controller(blocks(definition.getBlock())))
+                    .where('R', blocks(Blocks.STONE_BRICKS)
+                            .and(Predicates.abilities(PartAbility.STEAM_IMPORT_ITEMS)
+                                    .setMinGlobalLimited(1, 1))
+                            .and(Predicates.abilities(PartAbility.STEAM_EXPORT_ITEMS)
+                                    .setMinGlobalLimited(1, 1)))
+                    .where('G', blocks(Blocks.STONE_BRICKS))
+                    .where('K', blocks(Blocks.BRICKS))
+                    .where('S', blocks(CASING_STEEL_SOLID.get()))
+                    .where('A', blocks(CASING_STEEL_SOLID.get()))
+                    .where('B', blocks(CASING_BRONZE_BRICKS.get()))
+                    .where('H', blocks(CASING_BRONZE_BRICKS.get())
+                            .and(blocks(GTMachines.HIGH_PRESSURE_STEAM_HATCH.getBlock())
+                                    .setMinGlobalLimited(1, 1).setMaxGlobalLimited(2)))
+                    .where('P', blocks(CASING_BRONZE_PIPE.get()))
+                    .where('F', Predicates.frames(GTMaterials.Steel))
+                    .where('X', blocks(STEAM_HAMMER_HEAD.get()))
+                    .where('L', Predicates.fluids(Fluids.WATER))
+                    .where('#', Predicates.air())
+                    .where(' ', Predicates.any())
+                    .build())
+            .modelProperty(GTMachineModelProperties.RECIPE_LOGIC_STATUS, RecipeLogic.Status.IDLE)
+            .model(createWorkableCasingMachineModel(ResourceLocation.withDefaultNamespace("block/stone_bricks"),
+                    GTCEu.id("block/multiblock/steam_grinder"))
+                    .andThen(b -> b.addDynamicRenderer(DynamicRenderHelper::createSteamHammerRender)))
+            .tooltips(Component.translatable("machine.gtceu.steam_hammer.tooltip.0"),
+                    Component.translatable("machine.gtceu.steam_hammer.tooltip.1"),
+                    Component.translatable("machine.gtceu.steam_hammer.tooltip.2").withStyle(ChatFormatting.RED),
+                    SteamGrade.HIGH.getTooltip())
+            .register();
+    // spotless:on
 
     public static final MultiblockMachineDefinition[] FUSION_REACTOR = registerTieredMultis(REGISTRATE,
             "fusion_reactor",
@@ -768,11 +840,12 @@ public class GTMultiMachines {
     public static final MultiblockMachineDefinition LARGE_STEAM_TURBINE = registerLargeTurbine(REGISTRATE,
             "steam_large_turbine", "Large Steam Turbine",
             HV,
-            GTRecipeTypes.STEAM_TURBINE_FUELS,
+            new GTRecipeType[] { GTRecipeTypes.STEAM_TURBINE_FUELS, GTRecipeTypes.STEAM_TURBINE_CASCADE_FUELS },
             CASING_STEEL_TURBINE, CASING_STEEL_GEARBOX,
             GTCEu.id("block/casings/mechanic/machine_casing_turbine_steel"),
             GTCEu.id("block/multiblock/generator/large_steam_turbine"),
-            false);
+            false,
+            Component.translatable("machine.gtceu.steam_large_turbine.cascade_tooltip"));
 
     public static final MultiblockMachineDefinition LARGE_GAS_TURBINE = registerLargeTurbine(REGISTRATE,
             "gas_large_turbine", "Large Gas Turbine",

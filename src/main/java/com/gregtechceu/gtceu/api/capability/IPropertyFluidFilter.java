@@ -1,9 +1,12 @@
 package com.gregtechceu.gtceu.api.capability;
 
 import com.gregtechceu.gtceu.api.fluids.FluidState;
+import com.gregtechceu.gtceu.api.fluids.GTFluid;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.fluids.attribute.FluidAttribute;
 import com.gregtechceu.gtceu.api.fluids.attribute.IAttributedFluid;
 import com.gregtechceu.gtceu.utils.GTUtil;
+import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 import com.gregtechceu.gtceu.utils.lang.GTCommonComponents;
 
 import net.minecraft.ChatFormatting;
@@ -28,6 +31,7 @@ public interface IPropertyFluidFilter extends Predicate<FluidStack> {
         Fluid fluid = stack.getFluid();
         FluidType fluidType = fluid.getFluidType();
         if (fluidType.getTemperature() < CRYOGENIC_FLUID_THRESHOLD && !isCryoProof()) return false;
+        if (GTFluid.getPressure(fluid) > getMaxPressure()) return false;
 
         if (fluid instanceof IAttributedFluid attributedFluid) {
             FluidState state = attributedFluid.getState();
@@ -78,6 +82,20 @@ public interface IPropertyFluidFilter extends Predicate<FluidStack> {
     Collection<@NotNull FluidAttribute> getContainedAttributes();
 
     /**
+     * @param maxPressure a pressure limit in bar
+     * @return the limit and the best steam which fits it
+     */
+    static Component getPressureTooltip(float maxPressure) {
+        SteamGrade grade = SteamGrade.highestWithin(maxPressure);
+        return Component.translatable("tooltip.gtceu.fluid_pipe.max_pressure",
+                Component.translatable("tooltip.gtceu.fluid_pipe.pressure",
+                        FormattingUtil.formatNumbers(maxPressure)).withStyle(ChatFormatting.WHITE),
+                grade == null ?
+                        Component.translatable("tooltip.gtceu.fluid_pipe.no_steam").withStyle(ChatFormatting.RED) :
+                        grade.getDisplayName().copy().withStyle(ChatFormatting.WHITE));
+    }
+
+    /**
      * Append tooltips about containment info
      *
      * @param tooltip             the tooltip to append to
@@ -89,6 +107,7 @@ public interface IPropertyFluidFilter extends Predicate<FluidStack> {
             if (showTemperatureInfo)
                 tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.max_temperature",
                         GTCommonComponents.temperature(getMaxFluidTemperature()).withStyle(ChatFormatting.WHITE)));
+            if (isGasProof()) tooltip.add(getPressureTooltip(getMaxPressure()));
             if (isGasProof()) tooltip
                     .add(Component.translatable("tooltip.gtceu.fluid_pipe.gas_proof").withStyle(ChatFormatting.GOLD));
             else tooltip.add(Component.translatable("tooltip.gtceu.fluid_pipe.not_gas_proof")
@@ -107,6 +126,13 @@ public interface IPropertyFluidFilter extends Predicate<FluidStack> {
                         .withStyle(ChatFormatting.GRAY));
             }
         }
+    }
+
+    /**
+     * @return the maximum allowed pressure of a fluid in bar
+     */
+    default float getMaxPressure() {
+        return SteamGrade.LOW.getPressure();
     }
 
     /**

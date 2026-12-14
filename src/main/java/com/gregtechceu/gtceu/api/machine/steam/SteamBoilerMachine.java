@@ -16,7 +16,9 @@ import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SyncToClient;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 import com.gregtechceu.gtceu.common.item.behavior.PortableScannerBehavior;
+import com.gregtechceu.gtceu.common.mui.GTBoilerWidgets;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
+import com.gregtechceu.gtceu.common.mui.GTGuiTheme;
 import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.utils.*;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
@@ -28,6 +30,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.Block;
@@ -35,16 +38,13 @@ import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.FluidUtil;
 import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 
-import brachy.modularui.api.drawable.Text;
 import brachy.modularui.drawable.UITexture;
-import brachy.modularui.drawable.progress.ProgressDrawable;
 import brachy.modularui.factory.PosGuiData;
 import brachy.modularui.screen.UISettings;
-import brachy.modularui.value.sync.DoubleSyncValue;
+import brachy.modularui.utils.Alignment;
 import brachy.modularui.value.sync.FluidSlotSyncHandler;
 import brachy.modularui.value.sync.PanelSyncManager;
 import brachy.modularui.widget.ParentWidget;
-import brachy.modularui.widgets.ProgressWidget;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.slot.FluidSlot;
 import lombok.Getter;
@@ -58,7 +58,13 @@ import java.util.List;
  * The base class for steam boilers
  */
 public abstract class SteamBoilerMachine extends SteamWorkableMachine
-                                         implements IMuiMachine, IDataInfoProvider {
+                                         implements IMuiMachine, IDataInfoProvider, IBoilerReadout {
+
+    private static final int STATUS_PANEL_WIDTH = 161;
+    private static final int STATUS_PANEL_HEIGHT = 46;
+    /** The player is warned if the water lasts for less than this */
+    private static final int LOW_WATER_SECONDS = 60;
+    private static final int VENTED_STEAM = 4 * FluidType.BUCKET_VOLUME;
 
     @SaveField
     public final NotifiableFluidTank waterTank;
@@ -71,6 +77,11 @@ public abstract class SteamBoilerMachine extends SteamWorkableMachine
     private int timeBeforeCoolingDown;
     @Getter
     private boolean hasNoWater;
+    /** If the boiler had to throw steam away and nobody took any since then */
+    private boolean venting;
+    /** Dense steam doesn't come out in whole mB, the rest waits here. Measured in mB of low pressure steam */
+    @SaveField
+    private int steamRemainder;
     @Nullable
     protected TickableSubscription temperatureSubs, autoOutputSubs;
     @Nullable
@@ -80,7 +91,8 @@ public abstract class SteamBoilerMachine extends SteamWorkableMachine
         super(info, isHighPressure, new RecipeLogic(),
                 new NotifiableFluidTank(1, 16 * FluidType.BUCKET_VOLUME, IO.OUT));
         this.waterTank = attachTrait(createWaterTank());
-        this.waterTank.setFilter(fluid -> fluid.getFluid().is(GTMaterials.Water.getFluidTag()));
+        this.waterTank.setFilter(fluid -> fluid.getFluid().is(GTMaterials.Water.getFluidTag()) ||
+                fluid.getFluid().is(GTMaterials.DistilledWater.getFluidTag()));
     }
 
     //////////////////////////////////////
@@ -178,13 +190,19 @@ public abstract class SteamBoilerMachine extends SteamWorkableMachine
 
         if (getOffsetTimer() % 10 == 0) {
             if (currentTemperature >= 100) {
-                int fillAmount = (int) getTotalSteamOutput();
                 boolean hasDrainedWater = !waterTank.drainInternal(1, FluidAction.EXECUTE).isEmpty();
                 var filledSteam = 0L;
                 if (hasDrainedWater) {
-                    filledSteam = steamTank.fillInternal(
-                            GTMaterials.Steam.getFluid(fillAmount),
-                            FluidAction.EXECUTE);
+                    int density = getSteamGrade().getDensity();
+                    int output = (int) getTotalSteamOutput() + steamRemainder;
+                    steamRemainder = output % density;
+                    if (output >= density) {
+                        filledSteam = steamTank.fillInternal(getSteamGrade().getFluid(output / density),
+                                FluidAction.EXECUTE);
+                    } else {
+                        // too little for a whole mB yet, that's not a full tank
+                        filledSteam = 1;
+                    }
                 }
                 if (this.hasNoWater && hasDrainedWater) {
                     GTUtil.doExplosion(getLevel(), getBlockPos(), 2.0f);
@@ -211,7 +229,10 @@ public abstract class SteamBoilerMachine extends SteamWorkableMachine
                     }
 
                     // bypass capability check for special case behavior
-                    steamTank.drainInternal(FluidType.BUCKET_VOLUME * 4, FluidAction.EXECUTE);
+                    steamTank.drainInternal(VENTED_STEAM, FluidAction.EXECUTE);
+                    venting = true;
+                } else if (steamTank.getFluidInTank(0).getAmount() < steamTank.getTankCapacity(0) - VENTED_STEAM) {
+                    venting = false;
                 }
             } else {
                 this.hasNoWater = false;
@@ -239,7 +260,7 @@ public abstract class SteamBoilerMachine extends SteamWorkableMachine
 
     protected abstract long getBaseSteamOutput();
 
-    /** Returns the current total steam output every 10 ticks. */
+    /** Returns the current total steam output every 10 ticks, measured in mB of low pressure steam. */
     public long getTotalSteamOutput() {
         if (currentTemperature < 100) return 0;
         return (long) (getBaseSteamOutput() * ((float) currentTemperature / getMaxTemperature()) / 2);
@@ -319,34 +340,104 @@ public abstract class SteamBoilerMachine extends SteamWorkableMachine
     @Override
     public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager,
                             UISettings settings) {
-        UITexture progressTexture = isHighPressure() ? GTGuiTextures.PROGRESS_BAR_BOILER_EMPTY_STEEL :
+        UITexture emptyGauge = isHighPressure() ? GTGuiTextures.PROGRESS_BAR_BOILER_EMPTY_STEEL :
                 GTGuiTextures.PROGRESS_BAR_BOILER_EMPTY_BRONZE;
+        UITexture dial = isHighPressure() ? GTGuiTextures.BOILER_DIAL_STEEL : GTGuiTextures.BOILER_DIAL_BRONZE;
 
-        DoubleSyncValue tempPercentage = syncManager.getOrCreateSyncHandler("tempPercentage", DoubleSyncValue.class,
-                () -> new DoubleSyncValue(this::getTemperaturePercent));
-
-        mainWidget.child(Flow.row()
-                .top(12)
-                .left(50)
+        Flow gauges = Flow.row()
                 .coverChildren()
-                .childPadding(10)
-                .child(new FluidSlot()
-                        .syncHandler(new FluidSlotSyncHandler(waterTank.getStorages()[0]))
-                        .size(14, 54)
-                        .alwaysShowFull(true))
+                .childPadding(6)
+                .crossAxisAlignment(Alignment.CrossAxis.CENTER);
+        addHeatSource(gauges, syncManager);
+        gauges.child(new FluidSlot()
+                .syncHandler(new FluidSlotSyncHandler(waterTank.getStorages()[0]))
+                .size(14, GTBoilerWidgets.GAUGE_HEIGHT)
+                .alwaysShowFull(false))
+                .child(GTBoilerWidgets.createThermometer(this, syncManager, emptyGauge))
+                .child(GTBoilerWidgets.createSteamDial(this, syncManager, dial,
+                        "gui.gtceu.machine.boiler.steam_tank", 100))
                 .child(new FluidSlot()
                         .syncHandler(new FluidSlotSyncHandler(steamTank.getStorages()[0])
                                 .canFillSlot(false).canDrainSlot(true))
                         .alwaysShowFull(true)
-                        .size(14, 54))
-                .child(new ProgressWidget()
-                        .texture(progressTexture,
-                                GTGuiTextures.PROGRESS_BAR_BOILER_HEAT, ProgressDrawable.Direction.UP)
-                        .size(14, 54)
-                        .value(tempPercentage)
-                        .tooltipAutoUpdate(true)
-                        .tooltipDynamic((r) -> r.addLine(Text
-                                .lang("material.gtceu.fluid_property.temperature", getCurrentTemperature())))));
+                        .size(18));
+
+        mainWidget.child(Flow.col()
+                .coverChildren()
+                .margin(4, 4)
+                .childPadding(4)
+                .child(gauges)
+                .child(new ParentWidget<>()
+                        .size(STATUS_PANEL_WIDTH, STATUS_PANEL_HEIGHT)
+                        .themeOverride(GTGuiTheme.MULTIBLOCK_DISPLAY.getId())
+                        .background(GTGuiTextures.DISPLAY.getSubArea(0f, 0f, 1f, 0.4f))
+                        .child(GTBoilerWidgets.createStatusLines(this, syncManager, STATUS_PANEL_WIDTH - 8)
+                                .left(4).top(4))));
+    }
+
+    /**
+     * Add the widgets of whatever heats this boiler to the start of the gauge row.
+     */
+    protected void addHeatSource(Flow gauges, PanelSyncManager syncManager) {}
+
+    //////////////////////////////////////
+    // ******** Readout *********//
+    //////////////////////////////////////
+
+    @Override
+    public BoilerStatus getBoilerStatus() {
+        boolean burning = recipeLogic.isWorking();
+        boolean hasWater = !waterTank.getFluidInTank(0).isEmpty();
+        if (currentTemperature < BOILING_TEMPERATURE) {
+            if (!burning) return BoilerStatus.IDLE;
+            return hasWater ? BoilerStatus.HEATING : BoilerStatus.HEATING_NO_WATER;
+        }
+        if (hasNoWater || !hasWater) return BoilerStatus.DRY;
+        if (getWaterSeconds() < LOW_WATER_SECONDS) return BoilerStatus.LOW_WATER;
+        if (venting) return BoilerStatus.FULL;
+        if (!burning) return BoilerStatus.COOLING;
+        return currentTemperature < getMaxTemperature() ? BoilerStatus.WARMING_UP : BoilerStatus.WORKING;
+    }
+
+    @Override
+    public int getBoilerStatusSeconds() {
+        return switch (getBoilerStatus()) {
+            case HEATING, HEATING_NO_WATER -> getHeatingSeconds(BOILING_TEMPERATURE);
+            case WARMING_UP -> getHeatingSeconds(getMaxTemperature());
+            case COOLING -> getCoolingSeconds();
+            case DRY -> recipeLogic.isWorking() ? 0 : Math.max(1, getCoolingSeconds());
+            case LOW_WATER -> getWaterSeconds();
+            case IDLE, PLUG_MELTED, WORKING, FULL, OVERPRESSURE, VALVE_OPEN, OUT_OF_WATER -> 0;
+        };
+    }
+
+    private int getHeatingSeconds(int temperature) {
+        return (temperature - currentTemperature) * (isHighPressure ? 12 : 24) / 20;
+    }
+
+    /**
+     * @return seconds until the boiler is colder than {@link #BOILING_TEMPERATURE}
+     */
+    private int getCoolingSeconds() {
+        int steps = Mth.positiveCeilDiv(currentTemperature - BOILING_TEMPERATURE + 1, getCoolDownRate());
+        return (timeBeforeCoolingDown + (steps - 1) * (getCooldownInterval() + 1)) / 20;
+    }
+
+    @Override
+    public int getSteamRateTenths() {
+        // the output is per 10 ticks already
+        return getBoilerStatus() == BoilerStatus.DRY ? 0 : (int) getTotalSteamOutput() / getSteamGrade().getDensity();
+    }
+
+    @Override
+    public int getWaterSeconds() {
+        // 1 mB every 10 ticks
+        return currentTemperature < BOILING_TEMPERATURE ? 0 : waterTank.getFluidInTank(0).getAmount() / 2;
+    }
+
+    @Override
+    public double getSteamFill() {
+        return (double) steamTank.getFluidInTank(0).getAmount() / steamTank.getTankCapacity(0);
     }
 
     //////////////////////////////////////

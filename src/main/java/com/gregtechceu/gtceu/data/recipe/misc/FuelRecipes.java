@@ -210,6 +210,35 @@ public class FuelRecipes {
                 .EUt(-V[LV])
                 .save(provider);
 
+        // the same energy in less steam, and 20% more from superheated steam
+        STEAM_TURBINE_FUELS.recipeBuilder("high_pressure_steam")
+                .inputFluids(HighPressureSteam.getFluid(160))
+                .outputFluids(DistilledWater.getFluid(4))
+                .duration(10)
+                .EUt(-V[LV])
+                .save(provider);
+        STEAM_TURBINE_FUELS.recipeBuilder("superheated_steam")
+                .inputFluids(SuperheatedSteam.getFluid(64))
+                .outputFluids(DistilledWater.getFluid(4))
+                .duration(12)
+                .EUt(-V[LV])
+                .save(provider);
+
+        // first stage of a cascade: half of the energy, and three quarters of the steam are left for the next stage.
+        // Both stages together give 25% more than a single turbine. The last quarter turns into water.
+        STEAM_TURBINE_CASCADE_FUELS.recipeBuilder("high_pressure_steam")
+                .inputFluids(HighPressureSteam.getFluid(160))
+                .outputFluids(Steam.getFluid(480), DistilledWater.getFluid(1))
+                .duration(5)
+                .EUt(-V[LV])
+                .save(provider);
+        STEAM_TURBINE_CASCADE_FUELS.recipeBuilder("superheated_steam")
+                .inputFluids(SuperheatedSteam.getFluid(64))
+                .outputFluids(HighPressureSteam.getFluid(120), DistilledWater.getFluid(1))
+                .duration(6)
+                .EUt(-V[LV])
+                .save(provider);
+
         // gas turbine fuels
         GAS_TURBINE_FUELS.recipeBuilder("natural_gas")
                 .inputFluids(NaturalGas.getFluid(8))

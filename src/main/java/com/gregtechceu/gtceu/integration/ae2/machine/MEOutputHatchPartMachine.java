@@ -2,6 +2,7 @@ package com.gregtechceu.gtceu.integration.ae2.machine;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
 import com.gregtechceu.gtceu.api.recipe.GTRecipe;
 import com.gregtechceu.gtceu.api.recipe.ingredient.FluidIngredient;
@@ -255,6 +256,7 @@ public class MEOutputHatchPartMachine extends MEHatchPartMachine {
 
         @Override
         public int fill(FluidStack resource, FluidAction action) {
+            if (SteamGrade.needsPressureVessel(resource.getFluid())) return 0;
             var key = AEFluidKey.of(resource.getFluid(), resource.getTag());
             int amount = resource.getAmount();
             int oldValue = GTMath.saturatedCast(internalBuffer.storage.getOrDefault(key, 0));

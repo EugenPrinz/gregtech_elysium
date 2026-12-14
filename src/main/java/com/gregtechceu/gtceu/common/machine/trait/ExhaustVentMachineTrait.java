@@ -1,12 +1,15 @@
 package com.gregtechceu.gtceu.common.machine.trait;
 
 import com.gregtechceu.gtceu.GTCEu;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.machine.trait.MachineTrait;
 import com.gregtechceu.gtceu.api.machine.trait.feature.IRecipeLogicModifierTrait;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.common.blockentity.FluidPipeBlockEntity;
 import com.gregtechceu.gtceu.common.data.GTDamageTypes;
 import com.gregtechceu.gtceu.common.recipe.condition.VentCondition;
 import com.gregtechceu.gtceu.config.ConfigHolder;
+import com.gregtechceu.gtceu.utils.GTTransferUtils;
 import com.gregtechceu.gtceu.utils.GTUtil;
 
 import net.minecraft.core.BlockPos;
@@ -20,9 +23,14 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidType;
+import net.minecraftforge.fluids.capability.IFluidHandler;
+import net.minecraftforge.fluids.capability.IFluidHandler.FluidAction;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Machine trait that adds an exhaust vent to a specific side of a machine.
@@ -42,6 +50,16 @@ public class ExhaustVentMachineTrait extends MachineTrait implements IRecipeLogi
     @Setter
     private float ventingDamageAmount;
 
+    private static final int EXHAUST_INTERVAL = 10;
+    private static final int MAX_PENDING_EXHAUST = 16 * FluidType.BUCKET_VOLUME;
+
+    /** Steam which a pipe or a machine at the vent can collect, {@code null} if the exhaust is of no use anymore */
+    @Setter
+    private @Nullable SteamGrade exhaustGrade = null;
+    @SaveField
+    private int pendingExhaust = 0;
+    private boolean collectedExhaust = false;
+
     public ExhaustVentMachineTrait() {
         super();
 
@@ -60,7 +78,50 @@ public class ExhaustVentMachineTrait extends MachineTrait implements IRecipeLogi
         checkVenting();
     }
 
+    /**
+     * Count used steam which is going to leave through the vent.
+     */
+    public void addExhaust(int amount) {
+        if (exhaustGrade == null) return;
+        pendingExhaust = Math.min(MAX_PENDING_EXHAUST, pendingExhaust + amount);
+        if (getMachine().getOffsetTimer() % EXHAUST_INTERVAL == 0) giveAwayExhaust();
+    }
+
+    private void giveAwayExhaust() {
+        IFluidHandler collector = getCollector();
+        if (collector == null || pendingExhaust <= 0) return;
+        int collected = collector.fill(exhaustGrade.getFluid(pendingExhaust), FluidAction.EXECUTE);
+        if (collected > 0) {
+            pendingExhaust -= collected;
+            collectedExhaust = true;
+        }
+    }
+
+    /**
+     * @return a tank or pipe in front of the vent which is made for this steam. It may be full, the surplus is lost then
+     *         and the machine keeps running.
+     */
+    private @Nullable IFluidHandler getCollector() {
+        if (exhaustGrade == null) return null;
+        BlockPos pos = getBlockPos().relative(getVentingDirection());
+        FluidStack steam = exhaustGrade.getFluid(1);
+        // a supply line may be empty for a moment, weak steam would block it for good
+        if (getLevel().getBlockEntity(pos) instanceof FluidPipeBlockEntity pipe &&
+                pipe.carriesOtherSteam(steam.getFluid())) {
+            return null;
+        }
+        IFluidHandler handler = GTTransferUtils.getAdjacentFluidHandler(getLevel(), getBlockPos(),
+                getVentingDirection()).resolve().orElse(null);
+        if (handler == null) return null;
+        for (int i = 0; i < handler.getTanks(); i++) {
+            if (handler.isFluidValid(i, steam)) return handler;
+        }
+        return null;
+    }
+
     public boolean isVentingBlocked() {
+        if (getCollector() != null) return false;
+
         BlockPos ventingBlockPos = getBlockPos().relative(getVentingDirection());
         BlockState state = getLevel().getBlockState(ventingBlockPos);
 
@@ -85,6 +146,15 @@ public class ExhaustVentMachineTrait extends MachineTrait implements IRecipeLogi
     }
 
     private void performVenting() {
+        giveAwayExhaust();
+        boolean quiet = collectedExhaust && pendingExhaust == 0;
+        collectedExhaust = false;
+        pendingExhaust = 0;
+        if (quiet) {
+            needsVenting = false;
+            return;
+        }
+
         doVentingDamage();
         createVentingParticles();
         if (ConfigHolder.INSTANCE.machines.machineSounds) {

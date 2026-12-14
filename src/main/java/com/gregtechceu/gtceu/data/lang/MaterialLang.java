@@ -33,6 +33,13 @@ public class MaterialLang {
         provider.add("material.gtceu.fluid_state.liquid", "State: Liquid");
         provider.add("material.gtceu.fluid_state.plasma", "State: Plasma");
         provider.add("material.gtceu.fluid_property.temperature", "Temperature: %s");
+        provider.add("material.gtceu.fluid_property.pressure", "Pressure: %s bar");
+        provider.add("gtceu.steam_grade.tooltip", "§6Steam: §f%s, %s bar");
+        provider.add("gtceu.steam_grade.exhaust",
+                "§6Exhaust: §f%s bar, can be collected with a pipe or a machine at the vent");
+        provider.add("gtceu.steam_grade.low", "low pressure steam");
+        provider.add("gtceu.steam_grade.high", "high pressure steam");
+        provider.add("gtceu.steam_grade.superheated", "superheated steam");
         provider.add("material.gtceu.fluid_property.cryogenic", "Cryogenic! Handle with care!");
         provider.add("material.gtceu.fluid_property.acid", "Acidic! Handle with care!");
         provider.add("material.gtceu.fluid_requires_metal_freezing", "Requires metal freezing");

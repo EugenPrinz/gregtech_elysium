@@ -3,6 +3,7 @@ package com.gregtechceu.gtceu.common.recipe.gui;
 import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.block.ICoilType;
 import com.gregtechceu.gtceu.api.recipe.gui.RecipeUIModifier;
+import com.gregtechceu.gtceu.common.machine.multiblock.steam.SteamHammerMachine;
 import com.gregtechceu.gtceu.common.recipe.condition.ResearchCondition;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
@@ -51,6 +52,11 @@ public class GTRecipeUIModifiers {
             widget.textComponents.child(coilRow);
         }
     };
+
+    public static final RecipeUIModifier STEAM_HAMMER_BLOWS = (recipe, widget) -> widget.textComponents
+            .child(new TextWidget<>(Text.lang("gtceu.steam_hammer.recipe",
+                    recipe.data.getInt(SteamHammerMachine.BLOWS),
+                    FormattingUtil.formatNumbers(recipe.data.getInt(SteamHammerMachine.STEAM_PER_BLOW)))));
 
     public static final RecipeUIModifier RESEARCH_INFO = (recipe, widget) -> {
         for (var condition : recipe.conditions) {

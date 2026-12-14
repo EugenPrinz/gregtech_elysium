@@ -56,6 +56,7 @@ public class SimpleSteamMachine extends SteamWorkableMachine {
         this.exhaustVentTrait = new ExhaustVentMachineTrait();
         attachPersistentTrait("exhaustVent", this.exhaustVentTrait);
         exhaustVentTrait.setVentingDamageAmount(isHighPressure() ? 12F : 6F);
+        exhaustVentTrait.setExhaustGrade(getSteamGrade().getLower());
         MachineRenderState renderState = getRenderState();
         if (renderState.hasProperty(GTMachineModelProperties.VENT_DIRECTION)) {
             // outputFacing will always be opposite the front facing on init
@@ -79,7 +80,10 @@ public class SimpleSteamMachine extends SteamWorkableMachine {
         super.onLoad();
         exhaustVentTrait.setVentingDirection(Objects.requireNonNull(getOutputFacing()));
         // Simulate an EU machine via a SteamEnergyHandler
-        this.addHandlerList(RecipeHandlerList.of(IO.IN, new SteamEnergyRecipeHandler(steamTank, getConversionRate())));
+        var steamEnergy = new SteamEnergyRecipeHandler(steamTank, getConversionRate(), getSteamGrade());
+        // as many mB come out as went in, only at a lower pressure
+        steamEnergy.setOnSteamUsed(exhaustVentTrait::addExhaust);
+        this.addHandlerList(RecipeHandlerList.of(IO.IN, steamEnergy));
     }
 
     //////////////////////////////////////
@@ -128,8 +132,12 @@ public class SimpleSteamMachine extends SteamWorkableMachine {
         }
     }
 
+    /**
+     * @return mB of this machine's steam per EU. The low pressure machine runs twice as long, so both of them use the
+     *         same energy for a recipe.
+     */
     public double getConversionRate() {
-        return isHighPressure() ? 2.0 : 1.0;
+        return (isHighPressure() ? 2.0 : 1.0) / getSteamGrade().getDensity();
     }
 
     //////////////////////////////////////

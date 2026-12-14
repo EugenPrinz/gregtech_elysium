@@ -314,6 +314,17 @@ public class GTBlocks {
             "Tungstensteel Turbine Casing");
 
     // Pipe casings
+    public static final BlockEntry<SteamHammerHeadBlock> STEAM_HAMMER_HEAD = REGISTRATE
+            .block("steam_hammer_head", SteamHammerHeadBlock::new)
+            .lang("Steam Hammer Head")
+            .initialProperties(() -> Blocks.IRON_BLOCK)
+            .properties(p -> p.noOcclusion().isValidSpawn((state, level, pos, ent) -> false))
+            .blockstate((ctx, prov) -> prov.simpleBlock(ctx.getEntry(),
+                    prov.models().cubeAll(ctx.getName(), GTCEu.id("block/multiblock/steam_hammer/head"))))
+            .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
+            .item(BlockItem::new)
+            .build()
+            .register();
     public static final BlockEntry<Block> CASING_BRONZE_PIPE = createCasingBlock("bronze_pipe_casing",
             GTCEu.id("block/casings/pipe/machine_casing_pipe_bronze"), "Bronze Pipe Casing");
     public static final BlockEntry<Block> CASING_STEEL_PIPE = createCasingBlock("steel_pipe_casing",

@@ -2,11 +2,13 @@ package com.gregtechceu.gtceu.common.machine.multiblock.part;
 
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
 import com.gregtechceu.gtceu.api.capability.recipe.IO;
+import com.gregtechceu.gtceu.api.fluids.SteamGrade;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
-import com.gregtechceu.gtceu.common.data.GTMaterials;
 
 import net.minecraft.MethodsReturnNonnullByDefault;
 import net.minecraftforge.fluids.FluidType;
+
+import lombok.Getter;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 
@@ -16,10 +18,18 @@ public class SteamHatchPartMachine extends FluidHatchPartMachine {
 
     public static final int INITIAL_TANK_CAPACITY = 64 * FluidType.BUCKET_VOLUME;
 
+    @Getter
+    private final SteamGrade steamGrade;
+
     public SteamHatchPartMachine(BlockEntityCreationInfo info) {
+        this(info, SteamGrade.LOW);
+    }
+
+    public SteamHatchPartMachine(BlockEntityCreationInfo info, SteamGrade steamGrade) {
         super(info, 0, IO.IN, new NotifiableFluidTank(1, INITIAL_TANK_CAPACITY, IO.IN));
 
-        tank.setFilter(fluidStack -> fluidStack.getFluid().is(GTMaterials.Steam.getFluidTag()));
+        this.steamGrade = steamGrade;
+        tank.setFilter(steamGrade::matches);
         circuitSlot.setEnabled(false);
     }
 

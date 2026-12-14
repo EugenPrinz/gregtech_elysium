@@ -126,6 +126,10 @@ public class TooltipsHandler {
             FluidState state = attributedFluid.getState();
             tooltips.accept(Component.translatable(state.getTranslationKey()).withStyle(ChatFormatting.GREEN));
             attributedFluid.getAttributes().forEach(a -> a.appendFluidTooltips(tooltips));
+            if (attributedFluid.getPressure() > 0) {
+                tooltips.accept(Component.translatable("material.gtceu.fluid_property.pressure",
+                        attributedFluid.getPressure()).withStyle(ChatFormatting.GOLD));
+            }
         } else {
             String key = "material.gtceu.fluid_state." + (fluidType.isLighterThanAir() ? "gas" : "liquid");
             tooltips.accept(Component.translatable(key));

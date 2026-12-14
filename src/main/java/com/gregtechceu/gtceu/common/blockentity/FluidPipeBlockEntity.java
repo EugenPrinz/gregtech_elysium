@@ -23,8 +23,11 @@ import com.gregtechceu.gtceu.common.cover.FluidFilterCover;
 import com.gregtechceu.gtceu.common.cover.PumpCover;
 import com.gregtechceu.gtceu.common.cover.data.ManualIOMode;
 import com.gregtechceu.gtceu.common.item.behavior.PortableScannerBehavior;
+import com.gregtechceu.gtceu.common.pipelike.fluidpipe.FluidPipeNet;
 import com.gregtechceu.gtceu.common.pipelike.fluidpipe.FluidPipeType;
+import com.gregtechceu.gtceu.common.pipelike.fluidpipe.LevelFluidPipeNet;
 import com.gregtechceu.gtceu.common.pipelike.fluidpipe.PipeTankList;
+import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.utils.*;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
 
@@ -55,6 +58,7 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import com.mojang.datafixers.util.Pair;
+import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -68,6 +72,14 @@ public class FluidPipeBlockEntity extends PipeBlockEntity<FluidPipeType, FluidPi
 
     public static final int FREQUENCY = 5;
 
+    /** Time until the pipe bursts if the limit is exceeded by at most {@link #HEAVY_OVERPRESSURE} */
+    public static final int BURST_TICKS = 20 * 20;
+    /** Time until the pipe bursts if the limit is exceeded by more than {@link #HEAVY_OVERPRESSURE} */
+    public static final int HEAVY_BURST_TICKS = 5 * 20;
+    /** Time until a fully stressed pipe recovers after the pressure is gone */
+    public static final int RECOVERY_TICKS = 3 * 20;
+    public static final float HEAVY_OVERPRESSURE = 1.5f;
+
     public byte lastReceivedFrom = 0, oldLastReceivedFrom = 0;
     private PipeTankList pipeTankList;
     private final EnumMap<Direction, PipeTankList> tankLists = new EnumMap<>(Direction.class);
@@ -75,6 +87,19 @@ public class FluidPipeBlockEntity extends PipeBlockEntity<FluidPipeType, FluidPi
     private CustomFluidTank[] fluidTanks;
     private long timer = 0L;
     private final int offset = GTValues.RNG.nextInt(20);
+
+    /** How close the pipe is to bursting because of too high pressure, from 0 to 1 */
+    @SaveField
+    @Getter
+    private float pressureStress = 0;
+    /** With a weak flow the pipe is empty every other moment, so the last dangerous fluid is kept for a while */
+    private static final int PRESSURE_MEMORY_TICKS = 20;
+    private @Nullable Fluid lastDangerousFluid = null;
+    private long lastDangerousTime = 0;
+    /** The last steam in this pipe, used to keep other steam out of a line which is empty for a moment */
+    private static final int STEAM_MEMORY_TICKS = 10 * 20;
+    private @Nullable Fluid lastSteam = null;
+    private long lastSteamTime = 0;
 
     private TickableSubscription updateSubs;
 
@@ -154,6 +179,8 @@ public class FluidPipeBlockEntity extends PipeBlockEntity<FluidPipeType, FluidPi
     public void update() {
         timer++;
         if (!level.isClientSide && getOffsetTimer() % FREQUENCY == 0) {
+            if (updatePressure()) return; // the pipe burst
+
             lastReceivedFrom &= 63;
             if (lastReceivedFrom == 63) {
                 lastReceivedFrom = 0;
@@ -179,6 +206,155 @@ public class FluidPipeBlockEntity extends PipeBlockEntity<FluidPipeType, FluidPi
             }
             oldLastReceivedFrom = lastReceivedFrom;
         }
+    }
+
+    /**
+     * Checks if the pipe can hold the pressure of its contents. An overloaded pipe hisses first, then leaks and bursts.
+     * Runs all the time and not only on filling: a full line with no flow is under pressure as well.
+     *
+     * @return if the pipe burst and doesn't exist anymore
+     */
+    private boolean updatePressure() {
+        // pipes which can't hold gases at all are handled in checkAndDestroy
+        if (!getNodeData().isGasProof()) return false;
+
+        CustomFluidTank tank = getMostPressurizedTank();
+        float maxPressure = getNodeData().getMaxPressure();
+        Fluid fluid = tank == null ? null : tank.getFluid().getFluid();
+        if (fluid != null) {
+            lastSteam = fluid;
+            lastSteamTime = timer;
+        }
+        if (fluid == null && timer - lastDangerousTime <= PRESSURE_MEMORY_TICKS) {
+            fluid = lastDangerousFluid;
+        }
+        int pressure = fluid == null ? 0 : GTFluid.getPressure(fluid);
+
+        if (pressure <= maxPressure ||
+                !ConfigHolder.INSTANCE.machines.pressureAccidents) {
+            if (pressureStress > 0) {
+                pressureStress = Math.max(0, pressureStress - (float) FREQUENCY / RECOVERY_TICKS);
+                setChanged();
+            }
+            return false;
+        }
+        if (tank != null) {
+            lastDangerousFluid = fluid;
+            lastDangerousTime = timer;
+        }
+
+        boolean heavy = pressure > maxPressure * HEAVY_OVERPRESSURE;
+        pressureStress += (float) FREQUENCY / (heavy ? HEAVY_BURST_TICKS : BURST_TICKS);
+        setChanged();
+
+        // the sum of the small steps may end up slightly below 1
+        if (pressureStress >= 0.999f) {
+            burst(fluid);
+            return true;
+        }
+
+        boolean leaking = pressureStress >= 0.5f;
+        if (getOffsetTimer() % 10 == 0) {
+            spawnParticles(level, worldPosition, GTUtil.DIRECTIONS[GTValues.RNG.nextInt(6)], ParticleTypes.CLOUD,
+                    leaking ? 5 : 1);
+            FluidPipeNet net = getFluidPipeNet();
+            if (net == null || net.tryHiss()) {
+                level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS,
+                        leaking ? 0.8f : 0.4f, leaking ? 1.2f : 1.8f);
+            }
+        }
+        if (leaking && tank != null && getOffsetTimer() % 20 == 0) {
+            tank.drain(Math.max(1, tank.getFluidAmount() / 10), IFluidHandler.FluidAction.EXECUTE);
+        }
+        return false;
+    }
+
+    /**
+     * @return if this pipe is used for steam of another pressure, even if it's empty right now
+     */
+    public boolean carriesOtherSteam(Fluid steam) {
+        // the channels of a multi pipe don't disturb each other
+        if (getFluidTanks().length > 1) return false;
+        CustomFluidTank tank = getMostPressurizedTank();
+        if (tank != null) return tank.getFluid().getFluid() != steam;
+        return lastSteam != null && lastSteam != steam && timer - lastSteamTime <= STEAM_MEMORY_TICKS;
+    }
+
+    /**
+     * @return pressure of the contents in percent of the limit, negative for pipes which can't hold any pressure
+     */
+    public float getPressurePercent() {
+        float maxPressure = getNodeData().getMaxPressure();
+        if (!getNodeData().isGasProof() || maxPressure <= 0) return -1;
+        CustomFluidTank tank = getMostPressurizedTank();
+        Fluid fluid = tank == null ? null : tank.getFluid().getFluid();
+        if (fluid == null && timer - lastDangerousTime <= PRESSURE_MEMORY_TICKS) fluid = lastDangerousFluid;
+        return fluid == null ? 0 : GTFluid.getPressure(fluid) * 100 / maxPressure;
+    }
+
+    private @Nullable CustomFluidTank getMostPressurizedTank() {
+        CustomFluidTank result = null;
+        int highest = 0;
+        for (CustomFluidTank tank : getFluidTanks()) {
+            if (tank.getFluidAmount() <= 0) continue;
+            int pressure = GTFluid.getPressure(tank.getFluid().getFluid());
+            if (pressure > highest) {
+                highest = pressure;
+                result = tank;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Destroys this pipe and burns everyone around. The rest of the line loses its steam, but stays in place.
+     */
+    private void burst(Fluid fluid) {
+        Level level = getLevel();
+        BlockPos pos = getBlockPos();
+        int temperature = fluid.getFluidType().getTemperature();
+
+        FluidPipeNet net = getFluidPipeNet();
+        if (net != null) net.ventFluid(fluid);
+
+        getCoverContainer().dropAllCovers();
+        level.removeBlock(pos, false);
+
+        spawnParticles(level, pos, Direction.UP, ParticleTypes.EXPLOSION, 1);
+        spawnParticles(level, pos, Direction.UP, ParticleTypes.CLOUD, 40);
+        level.playSound(null, pos, SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 1.0f, 1.4f);
+        for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(2))) {
+            EntityDamageUtil.applyTemperatureDamage(entity, temperature, 2.0F, 10);
+        }
+    }
+
+    /**
+     * Let all of the given fluid out of this pipe and take the stress off it.
+     *
+     * @return if there was any of the fluid
+     */
+    public boolean ventFluid(Fluid fluid) {
+        boolean vented = false;
+        for (CustomFluidTank tank : getFluidTanks()) {
+            if (tank.getFluidAmount() > 0 && tank.getFluid().getFluid() == fluid) {
+                tank.setFluid(FluidStack.EMPTY);
+                vented = true;
+            }
+        }
+        // steam moves in bursts, so a pipe of a stressed line may be empty right now and has to calm down as well
+        pressureStress = 0;
+        lastDangerousFluid = null;
+        lastSteam = null;
+        setChanged();
+        if (vented) {
+            spawnParticles(level, worldPosition, Direction.UP, ParticleTypes.CLOUD, 2);
+        }
+        return vented;
+    }
+
+    private @Nullable FluidPipeNet getFluidPipeNet() {
+        return level instanceof ServerLevel serverLevel ?
+                LevelFluidPipeNet.getOrCreate(serverLevel).getNetFromPos(worldPosition) : null;
     }
 
     private void distributeFluid(int channel, CustomFluidTank tank, FluidStack fluid) {
@@ -483,6 +659,13 @@ public class FluidPipeBlockEntity extends PipeBlockEntity<FluidPipeType, FluidPi
 
         if (toolType.contains(GTToolType.PLUNGER)) {
             boolean didEmpty = false;
+            // bleed steam from the whole line at once, doing it block by block is just a chore
+            CustomFluidTank pressurized = getMostPressurizedTank();
+            FluidPipeNet net = pressurized == null ? null : getFluidPipeNet();
+            if (net != null) {
+                didEmpty = net.ventFluid(pressurized.getFluid().getFluid());
+                level.playSound(null, worldPosition, SoundEvents.LAVA_EXTINGUISH, SoundSource.BLOCKS, 1.0f, 1.0f);
+            }
             for (CustomFluidTank pipeTank : getFluidTanks()) {
                 FluidStack drained = pipeTank.drain(pipeTank.getFluidAmount(), IFluidHandler.FluidAction.SIMULATE);
                 if (!drained.isEmpty()) {
@@ -549,6 +732,16 @@ public class FluidPipeBlockEntity extends PipeBlockEntity<FluidPipeType, FluidPi
                                 fluids[i].getDisplayName().copy()
                                         .withStyle(ChatFormatting.GOLD)));
                     }
+                }
+
+                CustomFluidTank pressurized = getMostPressurizedTank();
+                if (pressurized != null && getNodeData().isGasProof()) {
+                    int pressure = GTFluid.getPressure(pressurized.getFluid().getFluid());
+                    boolean danger = pressure > getNodeData().getMaxPressure();
+                    list.add(Component.translatable(
+                            "item.gtceu.behavior.portable_scanner.pipe_pressure" + (danger ? "_danger" : ""),
+                            pressure, FormattingUtil.formatNumbers(getNodeData().getMaxPressure()))
+                            .withStyle(danger ? ChatFormatting.RED : ChatFormatting.GREEN));
                 }
 
                 if (allTanksEmpty) {

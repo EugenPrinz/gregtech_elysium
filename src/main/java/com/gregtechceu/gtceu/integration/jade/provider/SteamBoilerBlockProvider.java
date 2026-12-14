@@ -27,7 +27,7 @@ public class SteamBoilerBlockProvider extends MachineInfoProvider<SteamBoilerMac
         CompoundTag data = new CompoundTag();
         data.putBoolean("isBurning", machine.getTraitOptional(RecipeLogic.class).orElseThrow().isWorking());
         data.putBoolean("hasWater", !machine.isHasNoWater());
-        data.putLong("steamProduction", machine.getTotalSteamOutput());
+        data.putInt("steamRate", machine.getSteamRateTenths());
         data.putInt("currentTemperature", machine.getCurrentTemperature());
         data.putInt("maxTemperature", machine.getMaxTemperature());
         return data;
@@ -38,7 +38,7 @@ public class SteamBoilerBlockProvider extends MachineInfoProvider<SteamBoilerMac
                               BlockEntity blockEntity, IPluginConfig config) {
         boolean isBurning = capData.getBoolean("isBurning");
         boolean hasWater = capData.getBoolean("hasWater");
-        long production = capData.getLong("steamProduction");
+        int steamRate = capData.getInt("steamRate");
         int temperature = capData.getInt("currentTemperature");
         int maxTemperature = capData.getInt("maxTemperature");
 
@@ -61,7 +61,7 @@ public class SteamBoilerBlockProvider extends MachineInfoProvider<SteamBoilerMac
         if (makingSteam) {
             // Producing some amount of steam
             extra = Component
-                    .translatable("gui.gtceu.machine.boiler.production", FormattingUtil.formatNumbers(production / 10))
+                    .translatable("gui.gtceu.machine.boiler.production", FormattingUtil.formatNumbers(steamRate / 10.0))
                     .withStyle(ChatFormatting.GREEN);
             if (root != null) {
                 // append some nice separation here to the root

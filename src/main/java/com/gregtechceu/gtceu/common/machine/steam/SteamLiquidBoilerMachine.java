@@ -6,6 +6,7 @@ import com.gregtechceu.gtceu.api.capability.recipe.IO;
 import com.gregtechceu.gtceu.api.machine.steam.SteamBoilerMachine;
 import com.gregtechceu.gtceu.api.machine.trait.notifiable.NotifiableFluidTank;
 import com.gregtechceu.gtceu.api.sync_system.annotations.SaveField;
+import com.gregtechceu.gtceu.common.mui.GTBoilerWidgets;
 import com.gregtechceu.gtceu.common.mui.GTGuiTextures;
 import com.gregtechceu.gtceu.config.ConfigHolder;
 import com.gregtechceu.gtceu.utils.ExtendedUseOnContext;
@@ -20,13 +21,9 @@ import net.minecraftforge.fluids.FluidUtil;
 
 import brachy.modularui.drawable.UITexture;
 import brachy.modularui.drawable.progress.ProgressDrawable;
-import brachy.modularui.factory.PosGuiData;
-import brachy.modularui.screen.UISettings;
-import brachy.modularui.utils.Alignment;
 import brachy.modularui.value.sync.DoubleSyncValue;
 import brachy.modularui.value.sync.FluidSlotSyncHandler;
 import brachy.modularui.value.sync.PanelSyncManager;
-import brachy.modularui.widget.ParentWidget;
 import brachy.modularui.widgets.ProgressWidget;
 import brachy.modularui.widgets.layout.Flow;
 import brachy.modularui.widgets.slot.FluidSlot;
@@ -75,33 +72,19 @@ public class SteamLiquidBoilerMachine extends SteamBoilerMachine {
     }
 
     @Override
-    public void buildMainUI(ParentWidget<?> mainWidget, PosGuiData guiData, PanelSyncManager syncManager,
-                            UISettings settings) {
-        super.buildMainUI(mainWidget, guiData, syncManager, settings);
-
+    protected void addHeatSource(Flow gauges, PanelSyncManager syncManager) {
         UITexture progressTexture = isHighPressure() ? GTGuiTextures.PROGRESS_BAR_BOILER_FUEL_STEEL :
                 GTGuiTextures.PROGRESS_BAR_BOILER_FUEL_BRONZE;
+        ProgressWidget flame = new ProgressWidget()
+                .size(18)
+                .texture(progressTexture, ProgressDrawable.Direction.UP)
+                .value(new DoubleSyncValue(recipeLogic::getProgressPercent));
 
-        DoubleSyncValue progressPercent = syncManager.getOrCreateSyncHandler("progressPercent", DoubleSyncValue.class,
-                () -> new DoubleSyncValue(() -> {
-                    if (recipeLogic == null) return -1f;
-                    return recipeLogic.getProgressPercent();
-                }));
-
-        mainWidget.child(Flow.row()
-                .coverChildren()
-                .right(12).top(12)
-                .childPadding(4)
-                .crossAxisAlignment(Alignment.CrossAxis.CENTER)
-                .child(new ProgressWidget()
-                        .size(18)
-                        .texture(progressTexture, ProgressDrawable.Direction.UP)
-                        .value(progressPercent)
-                        .setEnabledIf((w) -> progressPercent.getFloatValue() > -1f))
-                .child(new FluidSlot()
-                        .syncHandler(new FluidSlotSyncHandler(fuelTank.getStorages()[0])
-                                .canFillSlot(true).canDrainSlot(true))
-                        .size(14, 54)));
+        gauges.child(new FluidSlot()
+                .syncHandler(new FluidSlotSyncHandler(fuelTank.getStorages()[0])
+                        .canFillSlot(true).canDrainSlot(true))
+                .size(14, GTBoilerWidgets.GAUGE_HEIGHT))
+                .child(flame);
     }
 
     @Override

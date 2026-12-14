@@ -2,6 +2,7 @@ package com.gregtechceu.gtceu.common.machine.multiblock.generator;
 
 import com.gregtechceu.gtceu.api.GTValues;
 import com.gregtechceu.gtceu.api.blockentity.BlockEntityCreationInfo;
+import com.gregtechceu.gtceu.api.capability.recipe.FluidRecipeCapability;
 import com.gregtechceu.gtceu.api.capability.recipe.RecipeCapability;
 import com.gregtechceu.gtceu.api.machine.MetaMachine;
 import com.gregtechceu.gtceu.api.machine.feature.ITieredMachine;
@@ -13,6 +14,7 @@ import com.gregtechceu.gtceu.api.recipe.ingredient.EnergyStack;
 import com.gregtechceu.gtceu.api.recipe.modifier.ModifierFunction;
 import com.gregtechceu.gtceu.api.recipe.modifier.ParallelLogic;
 import com.gregtechceu.gtceu.api.recipe.modifier.RecipeModifier;
+import com.gregtechceu.gtceu.common.data.GTRecipeTypes;
 import com.gregtechceu.gtceu.common.machine.multiblock.part.RotorHolderPartMachine;
 import com.gregtechceu.gtceu.common.mui.GTMultiblockTextUtil;
 import com.gregtechceu.gtceu.utils.lang.FormattingUtil;
@@ -261,6 +263,7 @@ public class LargeTurbineMachine extends WorkableElectricMultiblockMachine imple
     @Override
     public boolean canVoidRecipeOutputs(RecipeCapability<?> capability) {
         // void both eu and fluid tick outputs
-        return true;
+        // but a cascade stops if nobody takes its steam, the energy in it would be lost silently otherwise
+        return getRecipeType() != GTRecipeTypes.STEAM_TURBINE_CASCADE_FUELS || capability != FluidRecipeCapability.CAP;
     }
 }
