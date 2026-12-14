@@ -99,6 +99,6 @@ public class RadiationLang {
         provider.add("gtceu.radiation.page.example", "At %s/h: %s");
         provider.add("gtceu.radiation.page.example.tooltip", "The more items are together, the slower it is. 64 items at %s/h: %s");
         provider.add("gtceu.top.cable_irradiated", "§6Insulation doesn't work: radiation");
-        provider.add("gtceu.button.radiation", "Show Radiation Zones");
+        provider.add("map.gtceu.button.radiation", "Show Radiation Zones");
     }
 }

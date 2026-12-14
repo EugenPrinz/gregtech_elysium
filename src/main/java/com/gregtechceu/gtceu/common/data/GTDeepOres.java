@@ -31,7 +31,7 @@ import static com.gregtechceu.gtceu.api.data.worldgen.GeoProvince.*;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 
 /**
- * Ore veins of the deep world type, see docs/design/ores.md and docs/design/deep-world.md.
+ * Ore veins of the deep world type.
  * <p>
  * The sea is at Y = 0, so a height is the depth below the sea. Depth is the tier gate:
  * <ul>

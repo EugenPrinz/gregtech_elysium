@@ -34,7 +34,7 @@ public class JourneymapEventListener {
         var display = event.getThemeButtonDisplay();
         var buttons = new ArrayList<IThemeButton>(ButtonState.getAllButtons().size());
         for (var state : ButtonState.getAllButtons()) {
-            buttons.add(display.addThemeToggleButton("gtceu.button." + state.name, state.name, state.enabled,
+            buttons.add(display.addThemeToggleButton("map.gtceu.button." + state.name, state.name, state.enabled,
                     b -> {
                         ButtonState.toggleButton(state);
                         buttons.stream().filter(btn -> btn.getToggled() || btn == b).forEach(IThemeButton::toggle);
@@ -56,7 +56,7 @@ public class JourneymapEventListener {
         var buttons = new IThemeButton[allButtons.size()];
         for (int i = 0; i < allButtons.size(); i++) {
             var state = allButtons.get(i);
-            buttons[i] = builder.getThemeToggleButton("gtceu.button." + state.name, state.name,
+            buttons[i] = builder.getThemeToggleButton("map.gtceu.button." + state.name, state.name,
                     b -> {
                         ButtonState.toggleButton(state);
                         Arrays.stream(buttons).filter(btn -> btn.getToggled() || btn == b)

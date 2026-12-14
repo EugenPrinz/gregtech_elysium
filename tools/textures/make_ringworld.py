@@ -2,7 +2,7 @@
 
     python tools/textures/make_ringworld.py    writes the textures into src/main/resources
 
-The ringworld is the goal of the PlV tier, see docs/design/ringworld.md.
+The ringworld is the goal of the PlV tier.
 """
 from math import atan2, hypot, pi
 from random import Random

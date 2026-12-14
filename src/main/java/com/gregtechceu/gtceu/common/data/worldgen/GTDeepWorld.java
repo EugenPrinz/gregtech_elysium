@@ -30,8 +30,7 @@ import java.util.Map;
 import java.util.OptionalLong;
 
 /**
- * The "deep" world type: an overworld with the sea at Y = {@value #SEA_LEVEL} that goes down to Y = {@value #MIN_Y},
- * see docs/design/deep-world.md.
+ * The "deep" world type: an overworld with the sea at Y = {@value #SEA_LEVEL} that goes down to Y = {@value #MIN_Y}.
  * <p>
  * Down to Y = {@value #UPPER_MIN_Y} the vanilla generator works with functions moved down to the lower sea. Below is
  * {@link com.gregtechceu.gtceu.common.worldgen.DeepTerrain}. The rocks come from {@link #strata()} and

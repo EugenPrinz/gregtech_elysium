@@ -3,8 +3,7 @@
     python tools/textures/make_textures.py            writes the textures and models into src/main/resources
     python tools/textures/make_textures.py sheet.png  also draws an enlarged sheet for a review
 
-Every texture is a pixel map, so a pixel is changed by changing a character. How GregTech icons look, and so how these
-should, is described in docs/design/textures.md.
+Every texture is a pixel map, so a pixel is changed by changing a character.
 """
 import json
 import sys

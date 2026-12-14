@@ -207,7 +207,7 @@ public class CustomTags {
     public static final TagKey<Block> ENDSTONE_ORE_REPLACEABLES = TagUtil.createBlockTag("end_stone_ore_replaceables");
     /** Loose sediments (sand, gravel) that placer deposits can form in. */
     public static final TagKey<Block> PLACER_ORE_REPLACEABLES = TagUtil.createModBlockTag("placer_ore_replaceables");
-    /** The rocks of each stratum of the deep world, see docs/design/deep-world.md. */
+    /** The rocks of each stratum of the deep world. */
     public static final TagKey<Block> CRUST_ORE_REPLACEABLES = TagUtil.createModBlockTag("crust_ore_replaceables");
     public static final TagKey<Block> GREENSTONE_ORE_REPLACEABLES = TagUtil
             .createModBlockTag("greenstone_ore_replaceables");

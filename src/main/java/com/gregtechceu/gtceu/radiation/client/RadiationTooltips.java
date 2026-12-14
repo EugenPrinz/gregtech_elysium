@@ -1,8 +1,10 @@
 package com.gregtechceu.gtceu.radiation.client;
 
+import com.gregtechceu.gtceu.common.data.GTMachines;
 import com.gregtechceu.gtceu.radiation.ItemConversions;
 import com.gregtechceu.gtceu.radiation.ItemRadiation;
 import com.gregtechceu.gtceu.radiation.RadiationArmor;
+import com.gregtechceu.gtceu.radiation.RadiationContent;
 import com.gregtechceu.gtceu.radiation.RadiationField;
 import com.gregtechceu.gtceu.radiation.RadiationModule;
 import com.gregtechceu.gtceu.radiation.RtgFuel;
@@ -31,8 +33,8 @@ public final class RadiationTooltips {
             tooltips.add(2, Component.translatable(key + ".1"));
         } else if (RadiationContent.RADIATION_SOURCE.isIn(stack) ||
                 stack.is(GTMachines.LEAD_CRATE.asStack().getItem())) {
-            tooltips.add(1, Component.translatable(key));
-        }
+                    tooltips.add(1, Component.translatable(key));
+                }
     }
 
     public static void append(ItemStack stack, List<Component> tooltips) {

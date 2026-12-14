@@ -41,7 +41,6 @@ import java.util.function.Function;
  * {@code run/gametest/server.properties}, and the probe exits before any test starts.
  * {@code GTCEU_WORLDGEN_PROBE_SIZE} is the side of the measured square in chunks (default 24).
  * {@code GTCEU_WORLDGEN_PROBE_CORNER} is its first chunk, for example {@code 100,-20} (default: a place on land).
- * See docs/design/deep-world.md for how to run it.
  */
 @Mod.EventBusSubscriber(modid = GTCEu.MOD_ID)
 public class WorldGenProbe {

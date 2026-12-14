@@ -8,7 +8,7 @@ import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Ore grade: how much metal a single ore block holds. Experimental, see docs/design/ore-grade.md.
+ * Ore grade: how much metal a single ore block holds. Experimental.
  * <p>
  * The grade is not stored anywhere: it is a smooth noise of the block position and the world seed, so a vein has
  * richer and poorer pockets. A grade multiplies the base raw ore drop of a GT ore block.
