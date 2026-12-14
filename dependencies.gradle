@@ -72,57 +72,63 @@ dependencies {
     modCompileOnly(forge.cc.tweaked.core.api)
     modCompileOnly(forge.cc.tweaked.forge.api)
 
+    // Only GregTech, AE2, JEI (with its config screen) and JourneyMap are loaded in dev. GuideME stays because AE2 requires it.
+    // Everything commented out below can be switched back on line by line.
+
     // Standard runtime mods //
-    modLocalRuntime(forge.jade)
+    //modLocalRuntime(forge.jade)
     modLocalRuntime(forge.ae2)
     modLocalRuntime(forge.guideme)
-    modLocalRuntime(forge.spark)
-    modLocalRuntime(forge.modernfix)
+    //modLocalRuntime(forge.spark)
+    //modLocalRuntime(forge.modernfix)
 
     // Runtime Recipe Viewers - uncomment whichever one you want to use //
-    modLocalRuntime(forge.emi)
-    //modLocalRuntime(forge.jei.forge.impl)
+    //modLocalRuntime(forge.emi)
+    modLocalRuntime(forge.jei.forge.impl)
+    modLocalRuntime(forge.mezzconfiggui) // config screen for JEI
+
+    // Map. JourneyMap 6 has a new API, which our integration does not support yet //
+    modLocalRuntime(forge.journeymap.forge)
 
     // Client-only runtime mods //
-    modClientLocalRuntime(forge.embeddium)
-    modClientLocalRuntime(forge.oculus)
+    //modClientLocalRuntime(forge.embeddium)
+    //modClientLocalRuntime(forge.oculus)
     renderNurseCfg(libs.renderNurse)
 
     //////////////////////////////////////////////////////
     // Runtime mods for dev testing with unclean client //
     //////////////////////////////////////////////////////
-    modExtraLocalRuntime(forge.javd)
-    modExtraLocalRuntime(forge.trenzalore)
-    modExtraLocalRuntime(forge.curios)
+    //modExtraLocalRuntime(forge.javd)
+    //modExtraLocalRuntime(forge.trenzalore)
+    //modExtraLocalRuntime(forge.curios)
 //    modExtraLocalRuntime(forge.worldstripper)
 //    modExtraLocalRuntime(forge.cc.tweaked.forge.impl) for some reason this breaks create
 
-    modExtraLocalRuntime(forge.bundles.kjs)
+    //modExtraLocalRuntime(forge.bundles.kjs)
 
-    modExtraLocalRuntime(forge.ftblibrary)
-    modExtraLocalRuntime(forge.ftbteams)
-    modExtraLocalRuntime(forge.ftbquests)
+    //modExtraLocalRuntime(forge.ftblibrary)
+    //modExtraLocalRuntime(forge.ftbteams)
+    //modExtraLocalRuntime(forge.ftbquests)
 
-    modExtraLocalRuntime(forge.heracles)
-    modExtraLocalRuntime(forge.resourcefullib)
+    //modExtraLocalRuntime(forge.heracles)
+    //modExtraLocalRuntime(forge.resourcefullib)
 
 //    modExtraLocalRuntime(forge.xaeroslib)
 //    modExtraLocalRuntime(forge.xaerosworldmap)
 //    modExtraLocalRuntime(forge.xaerosminimap)
-//    modExtraLocalRuntime(forge.journeymap.forge)
 //    modExtraLocalRuntime(forge.ftbchunks)
 
-    modExtraLocalRuntime(forge.gamestages)
-    modExtraLocalRuntime(forge.bookshelf)
+    //modExtraLocalRuntime(forge.gamestages)
+    //modExtraLocalRuntime(forge.bookshelf)
 
-    modExtraLocalRuntime(forge.kotlinforforge)
-    modExtraLocalRuntime(forge.observable)
+    //modExtraLocalRuntime(forge.kotlinforforge)
+    //modExtraLocalRuntime(forge.observable)
 
-    modExtraLocalRuntime(forge.ponder)
-    modExtraLocalRuntime(variantOf(forge.create) { classifier("slim") })
-    modExtraLocalRuntime(forge.flywheel.forge)
+    //modExtraLocalRuntime(forge.ponder)
+    //modExtraLocalRuntime(variantOf(forge.create) { classifier("slim") })
+    //modExtraLocalRuntime(forge.flywheel.forge)
 
-    modLocalRuntime(forge.curios)
+    //modLocalRuntime(forge.curios)
 
 
 }

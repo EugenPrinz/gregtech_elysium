@@ -3,7 +3,7 @@ registrate = "MC1.20-1.3.11"
 configuration = "3.1.0-forge"
 mixinExtras = "0.5.0-rc.3"
 
-jei = "15.20.0.115"
+jei = "15.74.0.234"
 rei = "12.1.785"
 emi = "1.1.24+1.20.1"
 ae2 = "15.4.10"
@@ -37,6 +37,7 @@ modernfix = "DdUByV9S" # 5.24.1+mc1.20.1
 
 ## cursemaven ##
 worldStripper = "4578579"
+mezzConfigGui = "9715338" # 0.7.2
 javd = "4803995"
 trenzalore = "4848244"
 journeyMap = "5789363"
@@ -95,6 +96,7 @@ cc-tweaked-core-api   = { module = "cc.tweaked:cc-tweaked-1.20.1-core-api", vers
 cc-tweaked-forge-api  = { module = "cc.tweaked:cc-tweaked-1.20.1-forge-api", version.ref = "ccTweaked" }
 cc-tweaked-forge-impl = { module = "cc.tweaked:cc-tweaked-1.20.1-forge", version.ref = "ccTweaked" }
 
+mezzconfiggui       = { module = "curse.maven:mezzconfiggui-1700987", version.ref = "mezzConfigGui" }
 worldstripper       = { module = "curse.maven:worldStripper-250603", version.ref = "worldStripper" }
 javd                = { module = "curse.maven:javd-370890", version.ref = "javd" }
 trenzalore          = { module = "curse.maven:trenzalore-870210", version.ref = "trenzalore" }
