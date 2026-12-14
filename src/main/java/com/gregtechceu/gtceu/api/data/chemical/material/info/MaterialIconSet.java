@@ -42,6 +42,8 @@ public class MaterialIconSet {
     public static final MaterialIconSet LAPIS = new MaterialIconSet(GTCEu.id("lapis"), QUARTZ);
     public static final MaterialIconSet FLUID = new MaterialIconSet(GTCEu.id("fluid"));
     public static final MaterialIconSet RADIOACTIVE = new MaterialIconSet(GTCEu.id("radioactive"), METALLIC);
+    /** For placeholder materials: the metallic icons with a question mark. */
+    public static final MaterialIconSet STUB = new MaterialIconSet(GTCEu.id("stub"), METALLIC);
 
     // Implementation -----------------------------------------------------------------------------------------------
 

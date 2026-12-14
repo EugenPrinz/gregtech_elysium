@@ -20,12 +20,18 @@ import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlag
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet.*;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 
+/**
+ * Elements with the {@code STUB} icon set are placeholders: they exist as items, but have no source, recipes or use yet.
+ * To put one to use, give it a real icon set and remove {@code DISABLE_MATERIAL_RECIPES}.
+ */
 public class ElementMaterials {
 
     public static void register() {
         Actinium = new Material.Builder(GTCEu.id("actinium"))
-                .color(0xC3D1FF).secondaryColor(0x397090).iconSet(METALLIC)
+                .ingot()
+                .color(0xC3D1FF).secondaryColor(0x397090).iconSet(STUB)
                 .element(GTElements.Ac)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Aluminium = new Material.Builder(GTCEu.id("aluminium"))
@@ -80,8 +86,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Astatine = new Material.Builder(GTCEu.id("astatine"))
-                .color(0x65204f).secondaryColor(0x17212b)
+                .dust()
+                .color(0x65204f).secondaryColor(0x17212b).iconSet(STUB)
                 .element(GTElements.At)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Barium = new Material.Builder(GTCEu.id("barium"))
@@ -91,8 +99,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Berkelium = new Material.Builder(GTCEu.id("berkelium"))
-                .color(0x645A88).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x645A88).iconSet(STUB)
                 .element(GTElements.Bk)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Beryllium = new Material.Builder(GTCEu.id("beryllium"))
@@ -112,8 +122,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Bohrium = new Material.Builder(GTCEu.id("bohrium"))
-                .color(0xde67ff).secondaryColor(0xDC57FF).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0xde67ff).secondaryColor(0xDC57FF).iconSet(STUB)
                 .element(GTElements.Bh)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Boron = new Material.Builder(GTCEu.id("boron"))
@@ -141,8 +153,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Californium = new Material.Builder(GTCEu.id("californium"))
-                .color(0xA85A12).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0xA85A12).iconSet(STUB)
                 .element(GTElements.Cf)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Carbon = new Material.Builder(GTCEu.id("carbon"))
@@ -197,8 +211,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Copernicium = new Material.Builder(GTCEu.id("copernicium"))
-                .color(0x565c5d).secondaryColor(0xffd34b).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x565c5d).secondaryColor(0xffd34b).iconSet(STUB)
                 .element(GTElements.Cn)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 // .radioactiveHazard(1)
                 .buildAndRegister();
 
@@ -216,8 +232,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Curium = new Material.Builder(GTCEu.id("curium"))
-                .color(0x7B544E).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x7B544E).iconSet(STUB)
                 .element(GTElements.Cm)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 // .radioactiveHazard(1)
                 .buildAndRegister();
 
@@ -234,25 +252,31 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Dubnium = new Material.Builder(GTCEu.id("dubnium"))
-                .color(0xc7ddde).secondaryColor(0x00f3ff).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0xc7ddde).secondaryColor(0x00f3ff).iconSet(STUB)
                 .element(GTElements.Db)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Dysprosium = new Material.Builder(GTCEu.id("dysprosium"))
-                .color(0x6a664b).secondaryColor(0x423307)
-                .iconSet(METALLIC)
+                .ingot()
+                .color(0x6a664b).secondaryColor(0x423307).iconSet(STUB)
                 .element(GTElements.Dy)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Einsteinium = new Material.Builder(GTCEu.id("einsteinium"))
-                .color(0xCE9F00).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0xCE9F00).iconSet(STUB)
                 .element(GTElements.Es)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Erbium = new Material.Builder(GTCEu.id("erbium"))
-                .color(0xeccbdb).secondaryColor(0x5d625a)
-                .iconSet(METALLIC)
+                .ingot()
+                .color(0xeccbdb).secondaryColor(0x5d625a).iconSet(STUB)
                 .element(GTElements.Er)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Europium = new Material.Builder(GTCEu.id("europium"))
@@ -271,15 +295,18 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Fermium = new Material.Builder(GTCEu.id("fermium"))
-                .color(0xc99fe7).secondaryColor(0x890085).iconSet(METALLIC)
+                .ingot()
+                .color(0xc99fe7).secondaryColor(0x890085).iconSet(STUB)
                 .element(GTElements.Fm)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 // .radioactiveHazard(1)
                 .buildAndRegister();
 
         Flerovium = new Material.Builder(GTCEu.id("flerovium"))
-                .color(0x2a384e).secondaryColor(0xd2ff00)
-                .iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x2a384e).secondaryColor(0xd2ff00).iconSet(STUB)
                 .element(GTElements.Fl)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Fluorine = new Material.Builder(GTCEu.id("fluorine"))
@@ -289,13 +316,17 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Francium = new Material.Builder(GTCEu.id("francium"))
-                .color(0xAAAAAA).secondaryColor(0x0000ff).iconSet(RADIOACTIVE)
+                .dust()
+                .color(0xAAAAAA).secondaryColor(0x0000ff).iconSet(STUB)
                 .element(GTElements.Fr)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Gadolinium = new Material.Builder(GTCEu.id("gadolinium"))
-                .color(0x828a7a).secondaryColor(0x363420).iconSet(METALLIC)
+                .ingot()
+                .color(0x828a7a).secondaryColor(0x363420).iconSet(STUB)
                 .element(GTElements.Gd)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Gallium = new Material.Builder(GTCEu.id("gallium"))
@@ -307,8 +338,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Germanium = new Material.Builder(GTCEu.id("germanium"))
-                .color(0x4a4a4a).secondaryColor(0x2d2612).iconSet(SHINY)
+                .ingot()
+                .color(0x4a4a4a).secondaryColor(0x2d2612).iconSet(STUB)
                 .element(GTElements.Ge)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Gold = new Material.Builder(GTCEu.id("gold"))
@@ -325,20 +358,24 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Hafnium = new Material.Builder(GTCEu.id("hafnium"))
-                .color(0x99999A).secondaryColor(0x2b4a3a).iconSet(SHINY)
+                .ingot()
+                .color(0x99999A).secondaryColor(0x2b4a3a).iconSet(STUB)
                 .element(GTElements.Hf)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Hassium = new Material.Builder(GTCEu.id("hassium"))
-                .color(0x738786).secondaryColor(0x62ffd5)
-                .iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x738786).secondaryColor(0x62ffd5).iconSet(STUB)
                 .element(GTElements.Hs)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Holmium = new Material.Builder(GTCEu.id("holmium"))
-                .color(0xf6fc9c).secondaryColor(0xa3a3a3)
-                .iconSet(METALLIC)
+                .ingot()
+                .color(0xf6fc9c).secondaryColor(0xa3a3a3).iconSet(STUB)
                 .element(GTElements.Ho)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Hydrogen = new Material.Builder(GTCEu.id("hydrogen"))
@@ -425,9 +462,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Lawrencium = new Material.Builder(GTCEu.id("lawrencium"))
-                .color(0x5D7575)
-                .iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x5D7575).iconSet(STUB)
                 .element(GTElements.Lr)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Lead = new Material.Builder(GTCEu.id("lead"))
@@ -453,8 +491,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Livermorium = new Material.Builder(GTCEu.id("livermorium"))
-                .color(0x939393).secondaryColor(0xff5e5e).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x939393).secondaryColor(0xff5e5e).iconSet(STUB)
                 .element(GTElements.Lv)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Lutetium = new Material.Builder(GTCEu.id("lutetium"))
@@ -472,8 +512,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Mendelevium = new Material.Builder(GTCEu.id("mendelevium"))
-                .color(0x1D4ACF).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x1D4ACF).iconSet(STUB)
                 .element(GTElements.Md)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Manganese = new Material.Builder(GTCEu.id("manganese"))
@@ -486,8 +528,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Meitnerium = new Material.Builder(GTCEu.id("meitnerium"))
-                .color(0x4f3c82).secondaryColor(0x6e90ff).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x4f3c82).secondaryColor(0x6e90ff).iconSet(STUB)
                 .element(GTElements.Mt)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Mercury = new Material.Builder(GTCEu.id("mercury"))
@@ -508,8 +552,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Moscovium = new Material.Builder(GTCEu.id("moscovium"))
-                .color(0x2a1b40).secondaryColor(0xbd91ff).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x2a1b40).secondaryColor(0xbd91ff).iconSet(STUB)
                 .element(GTElements.Mc)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Neodymium = new Material.Builder(GTCEu.id("neodymium"))
@@ -528,8 +574,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Neptunium = new Material.Builder(GTCEu.id("neptunium"))
-                .color(0x284D7B).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x284D7B).iconSet(STUB)
                 .element(GTElements.Np)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 // .radioactiveHazard(1)
                 .buildAndRegister();
 
@@ -546,8 +594,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Nihonium = new Material.Builder(GTCEu.id("nihonium"))
-                .color(0x323957).secondaryColor(0xbfabff).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x323957).secondaryColor(0xbfabff).iconSet(STUB)
                 .element(GTElements.Nh)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Niobium = new Material.Builder(GTCEu.id("niobium"))
@@ -565,14 +615,17 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Nobelium = new Material.Builder(GTCEu.id("nobelium"))
-                .color(0x3e4758).secondaryColor(0x43deff)
-                .iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x3e4758).secondaryColor(0x43deff).iconSet(STUB)
                 .element(GTElements.No)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Oganesson = new Material.Builder(GTCEu.id("oganesson"))
-                .color(0x443936).secondaryColor(0xff1dbd).iconSet(RADIOACTIVE)
+                .gas()
+                .color(0x443936).secondaryColor(0xff1dbd)
                 .element(GTElements.Og)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Osmium = new Material.Builder(GTCEu.id("osmium"))
@@ -619,9 +672,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Polonium = new Material.Builder(GTCEu.id("polonium"))
-                .color(0x163b27).secondaryColor(0x00ff78)
-                .iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x163b27).secondaryColor(0x00ff78).iconSet(STUB)
                 .element(GTElements.Po)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 // .radioactiveHazard(1)
                 .buildAndRegister();
 
@@ -663,20 +717,25 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Praseodymium = new Material.Builder(GTCEu.id("praseodymium"))
-                .color(0x718060).secondaryColor(0x3f3447).iconSet(METALLIC)
+                .ingot()
+                .color(0x718060).secondaryColor(0x3f3447).iconSet(STUB)
                 .element(GTElements.Pr)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Promethium = new Material.Builder(GTCEu.id("promethium"))
-                .color(0x814947).secondaryColor(0xd0ff71)
-                .iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x814947).secondaryColor(0xd0ff71).iconSet(STUB)
                 .element(GTElements.Pm)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 // .radioactiveHazard(1)
                 .buildAndRegister();
 
         Protactinium = new Material.Builder(GTCEu.id("protactinium"))
-                .color(0xA78B6D).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0xA78B6D).iconSet(STUB)
                 .element(GTElements.Pa)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 // .radioactiveHazard(1)
                 .buildAndRegister();
 
@@ -688,14 +747,18 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Radium = new Material.Builder(GTCEu.id("radium"))
-                .color(0x838361).secondaryColor(0x89ff21).iconSet(RADIOACTIVE)
+                .dust()
+                .color(0x838361).secondaryColor(0x89ff21).iconSet(STUB)
                 .element(GTElements.Ra)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 // .radioactiveHazard(1)
                 .buildAndRegister();
 
         Rhenium = new Material.Builder(GTCEu.id("rhenium"))
-                .color(0xcbcfd7).secondaryColor(0x37393d).iconSet(SHINY)
+                .ingot()
+                .color(0xcbcfd7).secondaryColor(0x37393d).iconSet(STUB)
                 .element(GTElements.Re)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Rhodium = new Material.Builder(GTCEu.id("rhodium"))
@@ -709,13 +772,17 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Roentgenium = new Material.Builder(GTCEu.id("roentgenium"))
-                .color(0x388c48).secondaryColor(0x198a92).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x388c48).secondaryColor(0x198a92).iconSet(STUB)
                 .element(GTElements.Rg)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Rubidium = new Material.Builder(GTCEu.id("rubidium"))
-                .color(0xde0f0f).secondaryColor(0x3a1f1f).iconSet(SHINY)
+                .dust()
+                .color(0xde0f0f).secondaryColor(0x3a1f1f).iconSet(STUB)
                 .element(GTElements.Rb)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Ruthenium = new Material.Builder(GTCEu.id("ruthenium"))
@@ -729,8 +796,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Rutherfordium = new Material.Builder(GTCEu.id("rutherfordium"))
-                .color(0x6b6157).secondaryColor(0xFFF6A1).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x6b6157).secondaryColor(0xFFF6A1).iconSet(STUB)
                 .element(GTElements.Rf)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Samarium = new Material.Builder(GTCEu.id("samarium"))
@@ -745,19 +814,24 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Scandium = new Material.Builder(GTCEu.id("scandium"))
-                .color(0xb1b2ac).secondaryColor(0x1c3433)
-                .iconSet(METALLIC)
+                .ingot()
+                .color(0xb1b2ac).secondaryColor(0x1c3433).iconSet(STUB)
                 .element(GTElements.Sc)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Seaborgium = new Material.Builder(GTCEu.id("seaborgium"))
-                .color(0x19C5FF).secondaryColor(0xff19b2).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x19C5FF).secondaryColor(0xff19b2).iconSet(STUB)
                 .element(GTElements.Sg)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Selenium = new Material.Builder(GTCEu.id("selenium"))
-                .color(0xffdf77).secondaryColor(0x055d28).iconSet(SHINY)
+                .dust()
+                .color(0xffdf77).secondaryColor(0x055d28).iconSet(STUB)
                 .element(GTElements.Se)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Silicon = new Material.Builder(GTCEu.id("silicon"))
@@ -785,6 +859,7 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Strontium = new Material.Builder(GTCEu.id("strontium"))
+                .dust()
                 .color(0x7a7953).secondaryColor(0x4c0b06).iconSet(METALLIC)
                 .element(GTElements.Sr)
                 .buildAndRegister();
@@ -805,26 +880,32 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Technetium = new Material.Builder(GTCEu.id("technetium"))
-                .color(0x7430e1).secondaryColor(0x7430e1).iconSet(RADIOACTIVE)
+                .ingot()
+                .color(0x7430e1).secondaryColor(0x7430e1).iconSet(STUB)
                 .element(GTElements.Tc)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 // .radioactiveHazard(1)
                 .buildAndRegister();
 
         Tellurium = new Material.Builder(GTCEu.id("tellurium"))
-                .color(0x8fea66).secondaryColor(0x00bfff)
-                .iconSet(RADIOACTIVE)
+                .dust()
+                .color(0x8fea66).secondaryColor(0x00bfff).iconSet(STUB)
                 .element(GTElements.Te)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Tennessine = new Material.Builder(GTCEu.id("tennessine"))
-                .color(0x785cc4).secondaryColor(0x7959d4).iconSet(RADIOACTIVE)
+                .dust()
+                .color(0x785cc4).secondaryColor(0x7959d4).iconSet(STUB)
                 .element(GTElements.Ts)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Terbium = new Material.Builder(GTCEu.id("terbium"))
-                .color(0xcedab4).secondaryColor(0x263640)
-                .iconSet(METALLIC)
+                .ingot()
+                .color(0xcedab4).secondaryColor(0x263640).iconSet(STUB)
                 .element(GTElements.Tb)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Thorium = new Material.Builder(GTCEu.id("thorium"))
@@ -837,15 +918,18 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Thallium = new Material.Builder(GTCEu.id("thallium"))
-                .color(0x5d6b8e).secondaryColor(0x815b63).iconSet(SHINY)
+                .ingot()
+                .color(0x5d6b8e).secondaryColor(0x815b63).iconSet(STUB)
                 .element(GTElements.Tl)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 // .poison(PoisonProperty.PoisonType.CONTACT)
                 .buildAndRegister();
 
         Thulium = new Material.Builder(GTCEu.id("thulium"))
-                .color(0x467681).secondaryColor(0x682c2c)
-                .iconSet(METALLIC)
+                .ingot()
+                .color(0x467681).secondaryColor(0x682c2c).iconSet(STUB)
                 .element(GTElements.Tm)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Tin = new Material.Builder(GTCEu.id("tin"))
@@ -934,8 +1018,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Ytterbium = new Material.Builder(GTCEu.id("ytterbium"))
-                .color(0xA7A7A7).iconSet(METALLIC)
+                .ingot()
+                .color(0xA7A7A7).iconSet(STUB)
                 .element(GTElements.Yb)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Yttrium = new Material.Builder(GTCEu.id("yttrium"))
@@ -954,8 +1040,10 @@ public class ElementMaterials {
                 .buildAndRegister();
 
         Zirconium = new Material.Builder(GTCEu.id("zirconium"))
-                .color(0xb99b7e).secondaryColor(0x271813).iconSet(METALLIC)
+                .ingot()
+                .color(0xb99b7e).secondaryColor(0x271813).iconSet(STUB)
                 .element(GTElements.Zr)
+                .flags(DISABLE_MATERIAL_RECIPES)
                 .buildAndRegister();
 
         Naquadah = new Material.Builder(GTCEu.id("naquadah"))
