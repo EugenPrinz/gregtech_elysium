@@ -107,6 +107,18 @@ public final class PlannedContent {
         item("punched_card", "Punched Card");
         item("pneumatic_circuit", "Steam Logic Circuit");
         item("difference_engine", "Difference Engine");
+        item("photonic_crystal_circuit_board", "Photonic Crystal Circuit Board");
+        item("photonic_crystal_printed_circuit_board", "Photonic Crystal Printed Circuit Board");
+        item("laser_diode", "Laser Diode");
+        item("hafnium_isomer_circuit_board", "Hafnium Isomer Circuit Board");
+        item("hafnium_isomer_printed_circuit_board", "Hafnium Isomer Printed Circuit Board");
+        item("ion_trap_chip", "Ion Trap Chip");
+        item("magnetar_iron_circuit_board", "Magnetar Iron Circuit Board");
+        item("magnetar_iron_printed_circuit_board", "Magnetar Iron Printed Circuit Board");
+        item("strangelet_capsule", "Strangelet Capsule");
+        item("white_dwarf_diamond_circuit_board", "White Dwarf Diamond Circuit Board");
+        item("white_dwarf_diamond_printed_circuit_board", "White Dwarf Diamond Printed Circuit Board");
+        item("hawking_emitter", "Hawking Emitter");
 
         machine("primitive_assembler", "Primitive Assembler", "side");
         machine("primitive_generator", "Primitive Generator", "side");
