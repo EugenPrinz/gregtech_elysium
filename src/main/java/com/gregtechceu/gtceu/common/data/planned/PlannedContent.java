@@ -82,6 +82,16 @@ public final class PlannedContent {
         item("opv_voltage_coil", "OpV Voltage Coil");
         item("max_voltage_coil", "MAX Voltage Coil");
         item("plv_voltage_coil", "PlV Voltage Coil");
+        item("fungal_spores", "Fungal Spores");
+        item("mycelium_culture", "Mycelium Culture");
+        item("mycelium_sheet", "Mycelium Sheet");
+        item("mycelium_circuit_board", "Mycelium Circuit Board");
+        item("mycelium_printed_circuit_board", "Grown Mycelium Circuit Board");
+        item("fungal_memristor", "Fungal Memristor");
+        item("fungal_processor", "Fungal Processor");
+        item("fungal_processor_assembly", "Fungal Processor Assembly");
+        item("fungal_processor_computer", "Fungal Processor Supercomputer");
+        item("fungal_processor_mainframe", "Fungal Processor Mainframe");
 
         machine("primitive_assembler", "Primitive Assembler", "side");
         machine("primitive_generator", "Primitive Generator", "side");
