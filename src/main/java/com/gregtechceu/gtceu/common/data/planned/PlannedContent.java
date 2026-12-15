@@ -102,6 +102,11 @@ public final class PlannedContent {
         item("pulsar_soc_wafer", "Pulsar SoC Wafer");
         item("horizon_soc", "Event Horizon SoC");
         item("horizon_soc_wafer", "Event Horizon SoC Wafer");
+        item("pneumatic_valve", "Pneumatic Logic Valve");
+        item("fluidic_plate", "Fluidic Plate");
+        item("punched_card", "Punched Card");
+        item("pneumatic_circuit", "Steam Logic Circuit");
+        item("difference_engine", "Difference Engine");
 
         machine("primitive_assembler", "Primitive Assembler", "side");
         machine("primitive_generator", "Primitive Generator", "side");
