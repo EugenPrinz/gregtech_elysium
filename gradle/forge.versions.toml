@@ -17,10 +17,14 @@ clothconfig = "11.1.136"
 curios = "5.9.1+1.20.1"
 kotlinforforge = "4.11.0"
 journeyMapApi = "1.20-1.9-SNAPSHOT"
-ftblibrary = "2001.2.4"
-ftbteams = "2001.3.0"
-ftbquests = "2001.4.11"
-ftbchunks = "2001.3.4"
+ftblibrary = "2001.2.13"
+ftbteams = "2001.3.2"
+ftbquests = "2001.4.22"
+ftbchunks = "2001.3.8" # 2001.3.9 ships without a mixin refmap and crashes in dev
+ftbessentials = "2001.2.4"
+ftbranks = "2001.1.7"
+ftbultimine = "2001.1.8"
+ftbxmodcompat = "2.1.3"
 ccTweaked = "1.114.3"
 create = "6.0.6-150"
 ponder = "1.0.80"
@@ -83,6 +87,10 @@ ftblibrary          = { module = "dev.ftb.mods:ftb-library-forge", version.ref =
 ftbteams            = { module = "dev.ftb.mods:ftb-teams-forge", version.ref = "ftbteams" }
 ftbquests           = { module = "dev.ftb.mods:ftb-quests-forge", version.ref = "ftbquests" }
 ftbchunks           = { module = "dev.ftb.mods:ftb-chunks-forge", version.ref = "ftbchunks" }
+ftbessentials       = { module = "dev.ftb.mods:ftb-essentials-forge", version.ref = "ftbessentials" }
+ftbranks            = { module = "dev.ftb.mods:ftb-ranks-forge", version.ref = "ftbranks" }
+ftbultimine         = { module = "dev.ftb.mods:ftb-ultimine-forge", version.ref = "ftbultimine" }
+ftbxmodcompat       = { module = "dev.ftb.mods:ftb-xmod-compat-forge", version.ref = "ftbxmodcompat" }
 jade                = { module = "maven.modrinth:jade", version.ref = "jade" }
 embeddium           = { module = "org.embeddedt:embeddium-1.20.1", version.ref = "embeddium" }
 oculus              = { module = "maven.modrinth:oculus", version.ref = "oculus" }
@@ -114,4 +122,5 @@ jei = ["jei-common-api", "jei-forge-api", "jei-forge-impl"]
 rei = ["rei-plugin", "rei-forge", "clothmath"]
 rei-runtime = ["rei-forge", "architectury", "clothconfig"]
 kjs = ["kubejs", "rhino", "architectury"]
+ftb = ["ftblibrary", "ftbteams", "ftbquests", "ftbchunks", "ftbessentials", "ftbranks", "ftbultimine", "ftbxmodcompat"]
 

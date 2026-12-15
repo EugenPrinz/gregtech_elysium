@@ -72,7 +72,7 @@ dependencies {
     modCompileOnly(forge.cc.tweaked.core.api)
     modCompileOnly(forge.cc.tweaked.forge.api)
 
-    // Only GregTech, AE2, JEI (with its config screen) and JourneyMap are loaded in dev. GuideME stays because AE2 requires it.
+    // Only GregTech, AE2, JEI (with its config screen), JourneyMap and the FTB mods (extra runs only) are loaded in dev. GuideME stays because AE2 requires it.
     // Everything commented out below can be switched back on line by line.
 
     // Standard runtime mods //
@@ -106,9 +106,10 @@ dependencies {
 
     //modExtraLocalRuntime(forge.bundles.kjs)
 
-    //modExtraLocalRuntime(forge.ftblibrary)
-    //modExtraLocalRuntime(forge.ftbteams)
-    //modExtraLocalRuntime(forge.ftbquests)
+    // FTB: quest book, teams, chunk claims, homes and teleports, ranks, vein mining.
+    // Not transitive: the compat mod would pull in REI, KubeJS and Waystones.
+    modExtraLocalRuntime(forge.architectury)
+    modExtraLocalRuntime(forge.bundles.ftb) { transitive = false }
 
     //modExtraLocalRuntime(forge.heracles)
     //modExtraLocalRuntime(forge.resourcefullib)
@@ -116,7 +117,6 @@ dependencies {
 //    modExtraLocalRuntime(forge.xaeroslib)
 //    modExtraLocalRuntime(forge.xaerosworldmap)
 //    modExtraLocalRuntime(forge.xaerosminimap)
-//    modExtraLocalRuntime(forge.ftbchunks)
 
     //modExtraLocalRuntime(forge.gamestages)
     //modExtraLocalRuntime(forge.bookshelf)
