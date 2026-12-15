@@ -136,6 +136,13 @@ public final class PlannedContent {
         item("holographic_memory_wafer", "Holographic Memory Wafer");
         item("monopole_memory_chip", "Monopole Memory Chip");
         item("monopole_memory_wafer", "Monopole Memory Wafer");
+        item("core_memory_plane", "Core Memory Plane");
+        item("mercury_delay_line", "Mercury Delay Line");
+        item("ring_resonator", "Ring Resonator");
+        item("majorana_wire", "Majorana Nanowire");
+        item("time_crystal_oscillator", "Time Crystal Oscillator");
+        item("entanglement_pair", "Entangled Pair");
+        item("metric_coil", "Metric Coil");
 
         machine("primitive_assembler", "Primitive Assembler", "side");
         machine("primitive_generator", "Primitive Generator", "side");
