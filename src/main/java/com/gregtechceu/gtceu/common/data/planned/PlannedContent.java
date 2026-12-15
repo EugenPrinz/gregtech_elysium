@@ -92,6 +92,16 @@ public final class PlannedContent {
         item("fungal_processor_assembly", "Fungal Processor Assembly");
         item("fungal_processor_computer", "Fungal Processor Supercomputer");
         item("fungal_processor_mainframe", "Fungal Processor Mainframe");
+        item("fungal_soc", "Fungal SoC");
+        item("bioware_soc", "Bioware SoC");
+        item("optical_soc", "Optical SoC");
+        item("optical_soc_wafer", "Optical SoC Wafer");
+        item("nucleonic_soc", "Nucleonic SoC");
+        item("nucleonic_soc_wafer", "Nucleonic SoC Wafer");
+        item("pulsar_soc", "Pulsar SoC");
+        item("pulsar_soc_wafer", "Pulsar SoC Wafer");
+        item("horizon_soc", "Event Horizon SoC");
+        item("horizon_soc_wafer", "Event Horizon SoC Wafer");
 
         machine("primitive_assembler", "Primitive Assembler", "side");
         machine("primitive_generator", "Primitive Generator", "side");
