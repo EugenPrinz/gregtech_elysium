@@ -72,7 +72,7 @@ dependencies {
     modCompileOnly(forge.cc.tweaked.core.api)
     modCompileOnly(forge.cc.tweaked.forge.api)
 
-    // Only GregTech, AE2, JEI (with its config screen), JourneyMap and the FTB mods (extra runs only) are loaded in dev. GuideME stays because AE2 requires it.
+    // Only GregTech, AE2, JEI (with its config screen), JourneyMap, the FTB mods and Sophisticated Backpacks (extra runs only) are loaded in dev. GuideME stays because AE2 requires it.
     // Everything commented out below can be switched back on line by line.
 
     // Standard runtime mods //
@@ -110,6 +110,9 @@ dependencies {
     // Not transitive: the compat mod would pull in REI, KubeJS and Waystones.
     modExtraLocalRuntime(forge.architectury)
     modExtraLocalRuntime(forge.bundles.ftb) { transitive = false }
+
+    // Backpacks. Recipes and upgrades are still the stock ones.
+    modExtraLocalRuntime(forge.bundles.backpacks) { transitive = false }
 
     //modExtraLocalRuntime(forge.heracles)
     //modExtraLocalRuntime(forge.resourcefullib)
