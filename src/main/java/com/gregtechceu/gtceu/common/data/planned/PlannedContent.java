@@ -119,6 +119,23 @@ public final class PlannedContent {
         item("white_dwarf_diamond_circuit_board", "White Dwarf Diamond Circuit Board");
         item("white_dwarf_diamond_printed_circuit_board", "White Dwarf Diamond Printed Circuit Board");
         item("hawking_emitter", "Hawking Emitter");
+        item("bioware_circuit_board", "Bioware Circuit Board");
+        item("bioware_printed_circuit_board", "Bioware Printed Circuit Board");
+        item("gene_processing_unit", "Gene Processing Unit");
+        item("optical_smd_resistor", "Optical SMD Resistor");
+        item("optical_smd_transistor", "Optical SMD Transistor");
+        item("optical_smd_capacitor", "Optical SMD Capacitor");
+        item("optical_smd_diode", "Optical SMD Diode");
+        item("optical_smd_inductor", "Optical SMD Inductor");
+        item("exotic_smd_resistor", "Exotic SMD Resistor");
+        item("exotic_smd_transistor", "Exotic SMD Transistor");
+        item("exotic_smd_capacitor", "Exotic SMD Capacitor");
+        item("exotic_smd_diode", "Exotic SMD Diode");
+        item("exotic_smd_inductor", "Exotic SMD Inductor");
+        item("holographic_memory_chip", "Holographic Memory Chip");
+        item("holographic_memory_wafer", "Holographic Memory Wafer");
+        item("monopole_memory_chip", "Monopole Memory Chip");
+        item("monopole_memory_wafer", "Monopole Memory Wafer");
 
         machine("primitive_assembler", "Primitive Assembler", "side");
         machine("primitive_generator", "Primitive Generator", "side");
