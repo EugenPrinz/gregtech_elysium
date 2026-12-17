@@ -1,4 +1,4 @@
-"""Two materials and two fluids for every tier from ULV to MAX. Needs Pillow.
+"""Two materials and two fluids for every tier from ULV to UV, four from UHV to PlV. Needs Pillow.
 
     python tools/textures/make_tiers.py            writes the textures and models into src/main/resources
     python tools/textures/make_tiers.py <folder>   draws the sheets into that folder, the mod stays as it is
@@ -20,7 +20,7 @@ from make_textures import ASSETS, write_json
 
 TAU = 2 * pi
 WHITE = (255, 255, 255)
-TIERS = ["ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV", "UEV", "UIV", "UXV", "OpV", "MAX"]
+TIERS = ["ULV", "LV", "MV", "HV", "EV", "IV", "LuV", "ZPM", "UV", "UHV", "UEV", "UIV", "UXV", "OpV", "MAX", "PlV"]
 
 
 def colors(*values):
@@ -284,31 +284,69 @@ MATERIALS = {
     "UHV": [("hafnium_isomer", "Изомер гафния", "хранит энергию в ядре", False,
              heartbeat(colors("0a1410", "24443a", "4c7c6c", "8cbcaa", "e0fff0"), (90, 255, 150))),
             ("flerovium_298", "Флеровий-298", "остров стабильности", False,
-             veins(colors("140a1c", "3a2450", "64488a", "9c84c4", "e0d4f8"), (255, 170, 60), 5.5, 3))],
+             veins(colors("140a1c", "3a2450", "64488a", "9c84c4", "e0d4f8"), (255, 170, 60), 5.5, 3)),
+            ("carbyne", "Карбин", "цепочки углерода, прочнее всего", False,
+             filaments(colors("0a0a0e", "26262e", "4a4a58", "8a8a9c", "dcdcec"),
+                       colors("10141c", "2c3848", "50688a", "8cb0d8", "e8f4ff"), 2)),
+            ("polymeric_nitrogen", "Полимерный азот", "азот под давлением, держит взрыв", True,
+             lattice(colors("06101c", "123050", "24608c", "5ca8d8", "d8f4ff"), (255, 240, 170), 3))],
     "UEV": [("magnetar_iron", "Железо магнетара", "видны силовые линии", False,
              field_lines(colors("08080e", "20222e", "40465c", "7480a0", "c0d0ec"), (120, 190, 255))),
             ("strange_matter", "Странная материя", "две фазы кварков", False,
              blobs(colors("061a10", "10503a", "1c9468", "64dca0", "d8ffe8"),
-                   colors("24061e", "681450", "b82c88", "f078c0", "ffd8f0"), (255, 255, 220)))],
+                   colors("24061e", "681450", "b82c88", "f078c0", "ffd8f0"), (255, 255, 220))),
+            ("degenerate_iron", "Вырожденное железо", "кора нейтронной звезды", False,
+             grain(colors("0c0c12", "2c2c3a", "56566c", "9090a8", "dcdcec"),
+                   colors("140c0c", "3a2424", "6c4848", "a88080", "ecd0d0"), 2.4, 9)),
+            ("coulomb_crystal", "Кулоновский кристалл", "голые ядра в решётке", True,
+             spangle(colors("10061c", "34145c", "6438a8", "a880e8", "f0e0ff"), 3.4, 11, 0.4))],
     "UIV": [("white_dwarf_diamond", "Алмаз белого карлика", "остывшая звезда", True,
              spangle(colors("203048", "5878a0", "94b8dc", "cce4fc", "ffffff"), 4, 2, 0.45)),
             ("monopolium", "Монополий", "полюса по отдельности", False,
              domains(colors("28060a", "7c1420", "cc3440", "f48480", "ffe0d8"),
-                     colors("060c2c", "142c84", "3060d4", "80a8f8", "dce8ff")))],
+                     colors("060c2c", "142c84", "3060d4", "80a8f8", "dce8ff"))),
+            ("hypernuclear_metal", "Гиперядерный металл", "в ядрах странные кварки", False,
+             veins(colors("0e0e06", "38361a", "6c6838", "aca670", "f0eccc"), (120, 255, 140), 4.8, 21, 2, 0.8)),
+            ("accretion_crystal", "Кристалл аккреции", "рос в диске чёрной дыры", True,
+             sheen(colors("1a0a04", "5c2a10", "a85a24", "e89c54", "fff0c8"),
+                   colors("ff8a3c", "ffd070", "ffffff", "ff8a3c"), 0.5, 11, 1))],
     "UXV": [("cosmic_string", "Космическая струна", "трещина в пространстве", False,
              strings(colors("040408", "0e0e1a", "1c1c30", "343450", "6c6c94"), (150, 220, 255))),
             ("axion_crystal", "Аксионный кристалл", "ловит тёмную материю", True,
-             veins(colors("02080a", "081c1e", "123638", "2c6460", "80b8a8"), (60, 255, 190), 4.5, 12, 2, 0.8))],
+             veins(colors("02080a", "081c1e", "123638", "2c6460", "80b8a8"), (60, 255, 190), 4.5, 12, 2, 0.8)),
+            ("brane_metal", "Металл браны", "пришёл с соседней браны", False,
+             layers(colors("06040e", "1c1438", "3c2c70", "7462b0", "d0c8f4"),
+                    colors("04100e", "0c3430", "1c6a60", "50b0a0", "c8f4ec"), 2.6, 0.5, 1)),
+            ("mirror_matter", "Зеркальная материя", "видна только по тяжести", False,
+             sheen(colors("1c1c22", "56565e", "9a9aa4", "d6d6de", "ffffff"),
+                   colors("ffffff", "b0b0c0", "f0f0ff", "9090a0", "ffffff"), 0.7, 9, 1, -0.8))],
     "OpV": [("holographite", "Голографит", "всё записано на поверхности", False,
              code(colors("060a14", "101c3a", "1c3468", "3c64a8", "a8d0ff"), (110, 240, 255))),
             ("vacuum_shard", "Осколок вакуума", "внутри другие законы физики", True,
              blobs(colors("8c84b8", "b4acdc", "d8d0f4", "f0ecff", "ffffff"),
-                   colors("04020a", "140a2c", "2c1458", "5c30a0", "b890f8"), (255, 120, 220), 2))],
+                   colors("04020a", "140a2c", "2c1458", "5c30a0", "b890f8"), (255, 120, 220), 2)),
+            ("computronium", "Компьютроний", "вещество, которое считает", False,
+             code(colors("04100a", "0c2c1c", "1c5838", "3c9c68", "b0ffd0"), (140, 255, 180))),
+            ("exotic_matter", "Экзотическая материя", "отрицательная масса, держит червоточины", True,
+             blobs(colors("040410", "10103c", "24247c", "5050c8", "c0c0ff"),
+                   colors("1c0410", "4c0c34", "901c64", "e060a8", "ffd0ec"), (255, 255, 255), 5))],
     "MAX": [("ylem", "Илем", "первичная материя", False,
              primeval(colors("1c0604", "8c240c", "f07020", "ffd078", "ffffff"),
                       colors("0a0420", "381c90", "8060e8", "d0c0ff", "ffffff"))),
             ("singularite", "Сингулярит", "свет ходит вокруг пустоты", False,
-             lens(colors("020206", "0a0a14", "181828", "3c3858", "908cb4"), (255, 190, 90)))],
+             lens(colors("020206", "0a0a14", "181828", "3c3858", "908cb4"), (255, 190, 90))),
+            ("unified_metal", "Металл единой силы", "все силы ещё одна", False,
+             primeval(colors("180c00", "6c3c08", "d08c1c", "ffd878", "ffffff"),
+                      colors("001018", "084058", "1c90b0", "80e0f0", "ffffff"))),
+            ("primordial_crystal", "Первичный кристалл", "застывшая первая секунда", True,
+             spangle(colors("2c0c04", "7c2c0c", "d06c1c", "ffc060", "fff8e0"), 4, 31, 0.5,
+                     colors("0c0c2c", "2c2c7c", "6060d0", "b0b0ff", "ffffff")))],
+    "PlV": [("planckium", "Планкий", "мельче уже нельзя", False,
+             tiles([colors("10101c", "34345c", "64649c", "a8a8dc", "f4f4ff"),
+                    colors("1c1010", "5c3434", "9c6464", "dca8a8", "fff4f4")], 1, 41)),
+            ("causality_crystal", "Кристалл причинности", "причина всегда раньше следствия", True,
+             spangle(colors("0c0c24", "24245c", "4848a0", "9090e0", "f0f0ff"), 3, 53, 0.5,
+                     colors("2c1c04", "7c5410", "d0a030", "ffe090", "fffbe8")))],
 }
 
 
@@ -526,30 +564,67 @@ FLUIDS = {
                     colors("ffffff", "ffe890"), 10, 13)),
             ("antiproton_plasma", "Антипротонная плазма", "стенок не касается",
              sparks(liquid(colors("0c0410", "240c34", "481c68", "7838a0", "c080e8"), 0.5, kind=2),
-                    colors("ff60d0", "ffffff"), 9, 17))],
+                    colors("ff60d0", "ffffff"), 9, 17)),
+            ("ultracold_neutrons", "Ультрахолодные нейтроны", "текут, как газ, живут в бутылке",
+             liquid(colors("1c2c3c", "3c5c7c", "6c94b8", "a8cce8", "f0faff"), 0.3, 0.5, kind=3)),
+            ("positronium", "Позитроний", "атом из электрона и позитрона",
+             pairs(liquid(colors("040a14", "0c1c34", "1c345c", "34588c"), 0.5, kind=1), (255, 120, 90), (90, 170, 255)))],
     "UEV": [("neutron_superfluid", "Нейтронная жидкость", "сверхтекучие вихри рядами",
              vortices(colors("04061c", "14246c", "3c64c8", "94bcf8", "ffffff"))),
             ("pulsar_wind", "Пульсарный ветер", "почти скорость света",
              sparks(liquid(colors("140424", "300c58", "5c2498", "9854d8", "dcb0ff"), 0.5, kind=1),
-                    colors("ffffff", "ff9cf0", "a0e0ff"), 9, 19, 9, (2, 0)))],
+                    colors("ffffff", "ff9cf0", "a0e0ff"), 9, 19, 9, (2, 0))),
+            ("magnetar_flare", "Вспышка магнетара", "плазма гигантской вспышки",
+             sparks(liquid(colors("2c0838", "6c1070", "b02c9c", "f070c8", "ffd0f0"), 0.7, 0.5, 2, kind=2),
+                    colors("ffffff", "fff0a0"), 10, 23)),
+            ("neutrino_fog", "Нейтринный туман", "проходит сквозь всё",
+             liquid(colors("8890a0", "a8b0c0", "c8d0dc", "e4e8f0", "ffffff"), 0.25, 0.6, kind=1))],
     "UIV": [("hawking_radiation", "Излучение Хокинга", "чёрная дыра испаряется",
              pairs(liquid(colors("020204", "0a0810", "181020", "281c30"), 0.5, kind=3), (255, 170, 70), (110, 170, 255))),
             ("dark_energy", "Тёмная энергия", "расталкивает всё",
-             decay(colors("08041c", "180c3c", "2c1860"), colors("1c0c48", "34187c", "5430b0"), (150, 110, 255)))],
+             decay(colors("08041c", "180c3c", "2c1860"), colors("1c0c48", "34187c", "5430b0"), (150, 110, 255))),
+            ("accretion_plasma", "Плазма диска", "кружит у чёрной дыры",
+             vortices(colors("1c0600", "6c1c04", "c8500c", "ffa040", "fff0c0"))),
+            ("spaghettified_matter", "Спагеттифицированная материя", "растянута приливом",
+             liquid(colors("3c0c0c", "7c2018", "c04c2c", "f09060", "ffe0c8"), 0.8, 0.5, 3))],
     "UXV": [("dark_matter", "Тёмная материя", "нити, где висят галактики",
              web(colors("020206", "0c0a1a"), (64, 50, 112))),
             ("casimir_vacuum", "Вакуум Казимира", "отрицательная энергия",
              interference(colors("04140c", "0c3c28", "1c7c50", "60d090", "e0fff0"),
-                          colors("14041c", "3c0c50", "7c1ca0", "c860e8", "fce0ff")))],
+                          colors("14041c", "3c0c50", "7c1ca0", "c860e8", "fce0ff"))),
+            ("dark_photons", "Тёмные фотоны", "свет тёмного сектора",
+             sparks(liquid(colors("06020e", "120626", "220c44", "3c1870", "6c34a8"), 0.4, kind=3),
+                    colors("c890ff", "ffffff"), 9, 61, 7, (1, 1))),
+            ("inflaton_field", "Поле инфлатона", "раздуло Вселенную",
+             foamy(liquid(colors("140828", "38145c", "6c2c98", "b070d8", "f4d8ff"), 0.5),
+                   (255, 240, 200), 5, 47, 2.2))],
     "OpV": [("false_vacuum", "Ложный вакуум", "растут пузыри нового мира",
              decay(colors("0c1c3c", "18407c", "2c70c0"), colors("5c1c08", "b84c14", "f8a03c"), (255, 250, 225))),
             ("negentropy", "Негэнтропия", "время течёт назад",
-             inward(colors("d8d0bc", "ffffff"), colors("1c1830", "4c4478")))],
+             inward(colors("d8d0bc", "ffffff"), colors("1c1830", "4c4478"))),
+            ("tachyon_condensate", "Тахионный конденсат", "быстрее света",
+             sparks(liquid(colors("041418", "0c3c44", "1c7c88", "5cc8d0", "d8ffff"), 0.5, kind=1),
+                    colors("ffffff"), 12, 29, 12, (-3, 0))),
+            ("liquid_information", "Жидкая информация", "чистые биты",
+             sparks(liquid(colors("020a04", "062010", "0c4020", "1c7040", "60c890"), 0.4, kind=3),
+                    colors("b0ffd0", "ffffff"), 14, 31, 6, (0, 2)))],
     "MAX": [("relic_light", "Реликтовый свет", "самый старый во Вселенной",
              relic(colors("0c1c8c", "1c6cdc", "4cc8c8", "94e07c", "ffd44c", "f07828", "a81c14"))),
             ("dirac_sea", "Море Дирака", "из него рождаются частицы",
              pairs(liquid(colors("020a2c", "082060", "1848a0", "3c80d8", "90c8ff"), 0.7, kind=2),
-                   (255, 240, 170), (255, 120, 200)))],
+                   (255, 240, 170), (255, 120, 200))),
+            ("higgs_condensate", "Хиггсов конденсат", "даёт всему массу",
+             interference(colors("100800", "382000", "7c4c08", "d0961c", "fff0b0"),
+                          colors("0c0c0c", "303030", "646464", "a8a8a8", "f0f0f0"))),
+            ("primordial_soup", "Первичный бульон", "первые три минуты",
+             foamy(liquid(colors("4c0c04", "a02c08", "e8701c", "ffc060", "fff4d8"), 0.6, 0.5, 2, kind=2),
+                   (255, 255, 240), 10, 37, 1.4))],
+    "PlV": [("liquid_time", "Жидкое время", "течёт только вперёд",
+             sparks(liquid(colors("2c1404", "8a420c", "e08c20", "ffd066", "fff4c8"), 0.5, 0.5, 1, kind=1),
+                    colors("62e0dc", "d0fff8"), 8, 43, 6, (0, 1))),
+            ("zero_point_energy", "Нулевые колебания", "энергия пустоты",
+             sparks(liquid(colors("02020a", "06061a", "0c0c30", "181850", "3030a0"), 0.3, kind=3),
+                    colors("ffffff", "a0a0ff"), 16, 59))],
 }
 
 
@@ -608,7 +683,10 @@ def sheet(tiers, materials, fluids, frame):
     def font(size):
         return ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", size)
 
-    image = Image.new("RGBA", (1560, 12 + 148 * len(tiers)), (198, 198, 198, 255))
+    columns = max(len(MATERIALS[tier]) for tier in tiers)
+    fluid_left = 84 + columns * 440
+    width = fluid_left + max(len(FLUIDS[tier]) for tier in tiers) * 292
+    image = Image.new("RGBA", (width, 12 + 148 * len(tiers)), (198, 198, 198, 255))
     draw = ImageDraw.Draw(image)
     for row, tier in enumerate(tiers):
         y = 10 + row * 148
@@ -626,7 +704,7 @@ def sheet(tiers, materials, fluids, frame):
                 picture = frames[shape][frame % len(frames[shape])]
                 image.alpha_composite(picture.resize((48, 48), Image.Resampling.NEAREST), (left + 5, y + 67))
         for column, (name, title, what, _) in enumerate(FLUIDS[tier]):
-            x = 970 + column * 292
+            x = fluid_left + column * 292
             draw.text((x, y), title, font=font(17), fill="black")
             draw.text((x, y + 22), what, font=font(13), fill=(80, 80, 80))
             still = fluids[name][frame % FLUID_FRAMES]

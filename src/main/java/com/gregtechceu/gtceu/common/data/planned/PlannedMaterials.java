@@ -17,7 +17,8 @@ import java.util.Set;
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.*;
 
 /**
- * Materials that are only drawn so far: two solid ones and two fluids for every tier. They have no recipes and no use.
+ * Materials that are only drawn so far: two solid ones and two fluids for every tier up to UV, four from UHV to
+ * PlV. They have no recipes and no use.
  * <p>
  * Every one has an icon set of its own with the colors in the textures, so the materials themselves are white. The
  * textures are drawn by {@code tools/textures/make_tiers.py} and {@code make_planck.py}.
@@ -36,10 +37,13 @@ public final class PlannedMaterials {
             "Reactor Graphite", "Inconel 718", "Niobium-Tin", "BSCCO", "Metallic Glass", "Programmable Matter",
             "Hafnium Isomer", "Flerovium-298", "Magnetar Iron", "Strange Matter", "Monopolium", "Cosmic String",
             "Holographite", "Ylem", "Singularite", "Nuclear Pasta",
+            "Carbyne", "Degenerate Iron", "Hypernuclear Metal", "Brane Metal", "Mirror Matter", "Computronium", "Unified Metal",
+            "Planckium",
     };
     private static final String[] CRYSTALS = {
             "Silicon Carbide", "Gallium Nitride", "Aerogel", "Lanthanum Hydride", "Photonic Crystal",
             "White Dwarf Diamond", "Axion Crystal", "Vacuum Shard", "Time Crystal",
+            "Polymeric Nitrogen", "Coulomb Crystal", "Accretion Crystal", "Exotic Matter", "Primordial Crystal", "Causality Crystal",
     };
     private static final String[] FLUID_NAMES = {
             "Blue Vitriol", "Shellac", "Transformer Oil", "Water Glass", "Flotation Pulp", "Oleum", "Liquid Sodium",
@@ -48,6 +52,9 @@ public final class PlannedMaterials {
             "Antiproton Plasma", "Neutron Superfluid", "Pulsar Wind", "Hawking Radiation", "Dark Energy",
             "Dark Matter", "Casimir Vacuum", "False Vacuum", "Negentropy", "Relic Light", "Dirac Sea",
             "Quark-Gluon Plasma", "Quantum Foam",
+            "Ultracold Neutrons", "Positronium", "Magnetar Flare", "Neutrino Fog", "Accretion Plasma", "Spaghettified Matter",
+            "Dark Photons", "Inflaton Field", "Tachyon Condensate", "Liquid Information", "Higgs Condensate", "Primordial Soup",
+            "Liquid Time", "Zero-Point Energy",
     };
 
     private static final List<MaterialIconSet> ICON_SETS = new ArrayList<>();

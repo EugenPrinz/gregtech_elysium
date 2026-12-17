@@ -143,6 +143,48 @@ public final class PlannedContent {
         item("time_crystal_oscillator", "Time Crystal Oscillator");
         item("entanglement_pair", "Entangled Pair");
         item("metric_coil", "Metric Coil");
+        item("antiproton_trap", "Antiproton Trap");
+        item("polymeric_nitrogen_focus", "Polymeric Nitrogen Focus");
+        item("carbyne_field_coil", "Carbyne Field Coil");
+        item("neutron_flask", "Neutron Superfluid Flask");
+        item("coulomb_crystal_focus", "Coulomb Crystal Focus");
+        item("magnetar_iron_field_coil", "Magnetar Field Coil");
+        item("accretion_trap", "Accretion Plasma Trap");
+        item("white_dwarf_diamond_focus", "White Dwarf Focus");
+        item("monopolium_field_coil", "Monopole Field Coil");
+        item("dark_matter_jar", "Dark Matter Jar");
+        item("axion_crystal_focus", "Axion Focus");
+        item("cosmic_string_field_coil", "String Field Coil");
+        item("false_vacuum_bubble", "False Vacuum Bubble");
+        item("exotic_matter_focus", "Exotic Matter Focus");
+        item("computronium_field_coil", "Computronium Field Coil");
+        item("dirac_sea_cell", "Dirac Sea Cell");
+        item("primordial_crystal_focus", "Primordial Focus");
+        item("unified_metal_field_coil", "Unified Field Coil");
+        item("liquid_time_capsule", "Liquid Time Capsule");
+        item("causality_crystal_focus", "Causality Focus");
+        item("planckium_field_coil", "Planckium Field Coil");
+        item("raw_hafnon", "Raw Hafnon");
+        item("raw_flerovite", "Raw Flerovite");
+        item("raw_oganessite", "Raw Oganessite");
+        item("raw_star_magnetite", "Raw Star Magnetite");
+        item("raw_strangelet", "Raw Strangelets");
+        item("raw_coulomb_vein", "Raw Coulomb Crystal");
+        item("raw_dwarf_kimberlite", "Raw Dwarf Kimberlite");
+        item("raw_monopole", "Raw Monopoles");
+        item("raw_hypernuclear", "Raw Hypernuclei");
+        item("raw_axionite", "Raw Axionite");
+        item("raw_string_vein", "Raw String");
+        item("raw_brane", "Raw Brane");
+        item("raw_holographite_vein", "Raw Holographite");
+        item("raw_vacuum_shard", "Raw Vacuum Shards");
+        item("raw_computronium", "Raw Computronium");
+        item("raw_ylem_vein", "Raw Ylem");
+        item("raw_singularite", "Raw Singularite");
+        item("raw_primordial", "Raw Primordial Crystal");
+        item("raw_pasta_vein", "Raw Nuclear Pasta");
+        item("raw_chronite", "Raw Chronite");
+        item("raw_planckium", "Raw Planckium");
 
         machine("primitive_assembler", "Primitive Assembler", "side");
         machine("primitive_generator", "Primitive Generator", "side");
@@ -161,6 +203,29 @@ public final class PlannedContent {
         coil("ylem", "Ylem");
         coil("nuclear_pasta", "Nuclear Pasta");
 
+        // ores of the tiers from UHV to PlV, each in the rock of its tier
+        ore("hafnon_ore", "Hafnon Ore");
+        ore("flerovite_ore", "Flerovite Ore");
+        ore("oganessite_ore", "Oganessite Ore");
+        ore("star_magnetite_ore", "Star Magnetite Ore");
+        ore("strangelet_ore", "Strangelet Ore");
+        ore("coulomb_vein_ore", "Coulomb Vein");
+        ore("dwarf_kimberlite_ore", "Dwarf Kimberlite");
+        ore("monopole_ore", "Monopole Ore");
+        ore("hypernuclear_ore", "Hypernuclear Ore");
+        ore("axionite_ore", "Axionite Ore");
+        ore("string_vein_ore", "String Vein");
+        ore("brane_ore", "Brane Ore");
+        ore("holographite_vein_ore", "Holographite Vein");
+        ore("vacuum_shard_ore", "Vacuum Shard Ore");
+        ore("computronium_ore", "Computronium Ore");
+        ore("ylem_vein_ore", "Ylem Vein");
+        ore("singularite_ore", "Singularite Ore");
+        ore("primordial_ore", "Primordial Ore");
+        ore("pasta_vein_ore", "Nuclear Pasta Vein");
+        ore("chronite_ore", "Chronite Ore");
+        ore("planckium_ore", "Planckium Ore");
+
         casing("plv_machine_casing", "PlV Machine Casing", GTModels.createMachineCasingModel("plv"));
         ResourceLocation ringworld = GTCEu.id("block/casings/solid/machine_casing_ringworld");
         casing("ringworld_casing", "Ringworld Casing",
@@ -171,6 +236,12 @@ public final class PlannedContent {
                 .texture("overlay_front", GTCEu.id("block/multiblock/ringworld/overlay_front" + getSuffix(name)))
                 .texture("overlay_front_emissive", name.endsWith("_active") ?
                         GTCEu.id("block/multiblock/ringworld/overlay_front_active_emissive") : GTModels.BLANK_TEXTURE));
+    }
+
+    private static void ore(String id, String name) {
+        ResourceLocation texture = GTCEu.id("block/ores/" + id);
+        casing(id, name,
+                (ctx, prov) -> prov.simpleBlock(ctx.getEntry(), prov.models().cubeAll(ctx.getName(), texture)));
     }
 
     private static void item(String id, String name) {
