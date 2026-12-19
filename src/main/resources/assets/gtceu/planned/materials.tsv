@@ -1,0 +1,810 @@
+siderite	Siderite	dust	dull	a6835a	FeCO₃
+marcasite	Marcasite	dust	metallic	c8c4a0	FeS₂
+pyrrhotite	Pyrrhotite	dust	metallic	b49050	Fe₁₋ₓS
+titanomagnetite	Titanomagnetite	dust	dull	2a2a2c	Fe²⁺(Fe³⁺,Ti)₂O₄
+covellite	Covellite	dust	metallic	283c78	CuS
+cuprite	Cuprite	dust	dull	7a1a1a	Cu₂O
+azurite	Azurite	dust	dull	1e3c96	Cu₃(CO₃)₂(OH)₂
+chrysocolla	Chrysocolla	dust	dull	30a8a0	(Cu,Al)₂H₂Si₂O₅(OH)₄·nH₂O
+atacamite	Atacamite	dust	dull	2e7d4a	Cu₂Cl(OH)₃
+tennantite	Tennantite	dust	metallic	505058	Cu₁₂As₄S₁₃
+enargite	Enargite	dust	metallic	3c3c42	Cu₃AsS₄
+porphyry_copper_ore	Porphyry Copper Ore	dust	rough	8a7a60	
+stannite	Stannite	dust	metallic	6e6e60	Cu₂FeSnS₄
+anglesite	Anglesite	dust	dull	e0e0d0	PbSO₄
+pyromorphite	Pyromorphite	dust	dull	7cb342	Pb₅(PO₄)₃Cl
+crocoite	Crocoite	dust	dull	e0501a	PbCrO₄
+hemimorphite	Hemimorphite	dust	dull	c8e0e8	Zn₄Si₂O₇(OH)₂·H₂O
+willemite	Willemite	dust	dull	8ab080	Zn₂SiO₄
+franklinite	Franklinite	dust	dull	2a2a2a	ZnFe₂O₄
+greenockite	Greenockite	dust	metallic	e8c030	CdS
+millerite	Millerite	dust	metallic	c8b860	NiS
+nickeline	Nickeline	dust	metallic	d4a084	NiAs
+skutterudite	Skutterudite	dust	metallic	a8a8b0	CoAs₃
+erythrite	Erythrite	dust	dull	b03a80	Co₃(AsO₄)₂·8H₂O
+carrollite	Carrollite	dust	metallic	9090a0	CuCo₂S₄
+heterogenite	Heterogenite	dust	dull	2a2028	CoO(OH)
+ferromanganese_nodule	Ferromanganese Nodules	dust	rough	3a2e26	
+romanechite	Romanèchite	dust	dull	1e1e22	(Ba,H₂O)₂(Mn⁴⁺,Mn³⁺)₅O₁₀
+manganite	Manganite	dust	dull	3a3638	MnO(OH)
+hausmannite	Hausmannite	dust	dull	3a2a28	Mn₃O₄
+braunite	Braunite	dust	dull	3a3a3a	Mn²⁺Mn³⁺₆SiO₁₂
+rhodochrosite	Rhodochrosite	dust	dull	e07090	MnCO₃
+rhodonite	Rhodonite	gem	quartz	c85a70	MnSiO₃
+gibbsite	Gibbsite	dust	dull	e8e0d0	Al(OH)₃
+boehmite	Boehmite	dust	dull	e0d8c8	γ-AlO(OH)
+diaspore	Diaspore	dust	dull	d8d0c0	α-AlO(OH)
+corundum	Corundum	dust	dull	7a7068	Al₂O₃
+cryolite	Cryolite	dust	metallic	f0f0f0	Na₃AlF₆
+nepheline	Nepheline	dust	dull	c8c0b0	(Na,K)AlSiO₄
+andalusite	Andalusite	dust	dull	a07060	Al₂SiO₅
+sillimanite	Sillimanite	dust	dull	d0c8b0	Al₂SiO₅
+anatase	Anatase	dust	dull	3a3a5a	TiO₂
+leucoxene	Leucoxene	dust	dull	c8a878	
+perovskite	Perovskite	dust	dull	3a2a20	CaTiO₃
+titanite	Titanite	dust	dull	b0a040	CaTiSiO₅
+wolframite	Wolframite	dust	dull	2e2826	(Fe,Mn)WO₄
+vanadinite	Vanadinite	dust	dull	c0301a	Pb₅(VO₄)₃Cl
+carnotite	Carnotite	dust	dull	e8d040	K₂(UO₂)₂(VO₄)₂·3H₂O
+patronite	Patronite	dust	metallic	2a2a28	VS₄
+roscoelite	Roscoelite	dust	dull	6a6a3a	K(V,Al,Mg)₂AlSi₃O₁₀(OH)₂
+columbite	Columbite	dust	dull	2a2420	(Fe,Mn)Nb₂O₆
+loparite	Loparite-	dust	dull	2a2a2a	(Ce,Na,Ca)(Ti,Nb)O₃
+microlite	Microlite	dust	dull	c8a060	(Na,Ca)₂Ta₂O₆(O,OH,F)
+zircon	Zircon	dust	dull	b06a30	ZrSiO₄
+baddeleyite	Baddeleyite	dust	dull	4a3a30	ZrO₂
+eudialyte	Eudialyte	dust	dull	b03050	Na₁₅Ca₆Fe₃Zr₃Si(Si₂₅O₇₃)(O,OH,H₂O)₃(Cl,OH)₂
+petalite	Petalite	dust	dull	e8e0d8	LiAlSi₄O₁₀
+amblygonite	Amblygonite	dust	dull	e8e0c0	LiAl(PO₄)F
+zinnwaldite	Zinnwaldite	dust	dull	8a7050	KLiFeAl(AlSi₃)O₁₀(F,OH)₂
+jadarite	Jadarite	dust	dull	f0f0f0	LiNaSiB₃O₇(OH)
+hectorite	Hectorite	dust	dull	e8e0d0	Na₀.₃(Mg,Li)₃Si₄O₁₀(OH)₂
+beryl	Beryl	dust	dull	9ac8a0	Be₃Al₂Si₆O₁₈
+bertrandite	Bertrandite	dust	dull	e8e8e0	Be₄Si₂O₇(OH)₂
+phenakite	Phenakite	dust	dull	f0f0e8	Be₂SiO₄
+kernite	Kernite	dust	dull	e8e8e8	Na₂B₄O₇·4H₂O
+colemanite	Colemanite	dust	dull	f0ece0	CaB₃O₄(OH)₃·H₂O
+ulexite	Ulexite	dust	dull	f4f4f0	NaCaB₅O₆(OH)₆·5H₂O
+sassolite	Sassolite	dust	dull	f0f0ec	B(OH)₃
+datolite	Datolite	dust	dull	e0e8d0	CaBSiO₄(OH)
+ludwigite	Ludwigite	dust	dull	1e2a1e	Mg₂FeBO₅
+szaibelyite	Szaibelyite	dust	dull	f0ece0	MgBO₂(OH)
+xenotime	Xenotime	dust	dull	a07040	YPO₄
+allanite	Allanite	dust	dull	3a2a20	(Ce,Ca,Y)₂(Al,Fe)₃(SiO₄)₃(OH)
+gadolinite	Gadolinite	dust	dull	2a2a20	(Ce,La,Nd,Y)₂FeBe₂Si₂O₁₀
+euxenite	Euxenite	dust	dull	3a2a1a	(Y,Ca,Ce,U,Th)(Nb,Ta,Ti)₂O₆
+samarskite	Samarskite	dust	dull	2a2018	(Y,Fe,U)(Nb,Ta)O₄
+thortveitite	Thortveitite	dust	dull	a0a080	(Sc,Y)₂Si₂O₇
+ion_adsorption_clay	Ion-adsorption Clay	dust	rough	d8b890	
+coffinite	Coffinite	dust	dull	1e1e1a	U(SiO₄)₁₋ₓ(OH)₄ₓ
+brannerite	Brannerite	dust	dull	2a2620	(U,Ca,Ce)(Ti,Fe)₂O₆
+autunite	Autunite	dust	dull	d8e040	Ca(UO₂)₂(PO₄)₂·10–12H₂O
+torbernite	Torbernite	dust	dull	3a9a40	Cu(UO₂)₂(PO₄)₂·12H₂O
+thorianite	Thorianite	dust	dull	2a2a2a	ThO₂
+thorite	Thorite	dust	dull	6a4a2a	ThSiO₄
+sperrylite	Sperrylite	dust	metallic	c0c0c0	PtAs₂
+braggite	Braggite	dust	metallic	a8a8a8	(Pt,Pd,Ni)S
+laurite	Laurite	dust	metallic	3a3a3a	RuS₂
+calaverite	Calaverite	dust	metallic	d8d0a0	AuTe₂
+sylvanite	Sylvanite	dust	metallic	c8c8b8	AgAuTe₄
+acanthite	Acanthite	dust	metallic	3a3a3c	Ag₂S
+proustite	Proustite	dust	metallic	b02020	Ag₃AsS₃
+pyrargyrite	Pyrargyrite	dust	metallic	6a1a1a	Ag₃SbS₃
+chlorargyrite	Chlorargyrite	dust	metallic	c8c0a0	AgCl
+bismuthinite	Bismuthinite	dust	metallic	9a9aa0	Bi₂S₃
+arsenopyrite	Arsenopyrite	dust	metallic	b8b8b0	FeAsS
+orpiment	Orpiment	dust	metallic	e8b030	As₂S₃
+germanite	Germanite	dust	metallic	8a5a6a	Cu₁₃Fe₂Ge₂S₁₆
+argyrodite	Argyrodite	dust	metallic	3a3a40	Ag₈GeS₆
+renierite	Renierite	dust	metallic	b08040	(Cu,Zn)₁₁Fe₄(Ge,As)₂S₁₆
+gallite	Gallite	dust	metallic	8a8a90	CuGaS₂
+roquesite	Roquesite	dust	metallic	8a8a90	CuInS₂
+tellurobismuthite	Tellurobismuthite	dust	metallic	b0b0b0	Bi₂Te₃
+clausthalite	Clausthalite	dust	metallic	8a8a95	PbSe
+rheniite	Rheniite	dust	metallic	5a5a5a	ReS₂
+lorandite	Lorandite	dust	metallic	b02030	TlAsS₂
+celestine	Celestine	dust	dull	b0cce8	SrSO₄
+strontianite	Strontianite	dust	dull	e8e8d8	SrCO₃
+witherite	Witherite	dust	dull	e8e8e0	BaCO₃
+sylvite	Sylvite	dust	metallic	e8c8b8	KCl
+sylvinite	Sylvinite	dust	rough	d89880	KCl + NaCl
+carnallite	Carnallite	dust	dull	e8a090	KMgCl₃·6H₂O
+kainite	Kainite	dust	dull	e8d8c8	KMg(SO₄)Cl·3H₂O
+langbeinite	Langbeinite	dust	dull	e8e0d0	K₂Mg₂(SO₄)₃
+polyhalite	Polyhalite	dust	dull	e0a080	K₂Ca₂Mg(SO₄)₄·2H₂O
+kieserite	Kieserite	dust	dull	f0f0e8	MgSO₄·H₂O
+epsomite	Epsomite	dust	dull	f4f4f4	MgSO₄·7H₂O
+bischofite	Bischofite	dust	dull	f4f4f4	MgCl₂·6H₂O
+natron	Natron	dust	dull	f4f4f4	Na₂CO₃·10H₂O
+thenardite	Thenardite	dust	dull	ece8e0	Na₂SO₄
+nitratine	Nitratine	dust	dull	ece8e0	NaNO₃
+lautarite	Lautarite	dust	dull	f0e8c0	Ca(IO₃)₂
+anhydrite	Anhydrite	dust	dull	d8d0e0	CaSO₄
+aragonite	Aragonite	dust	dull	e8dcc8	CaCO₃
+dolomite	Dolomite	dust	dull	e8dcd0	CaMg(CO₃)₂
+brucite	Brucite	dust	dull	e0e8e0	Mg(OH)₂
+fluorite	Fluorite	dust	metallic	8a4ab0	CaF₂
+phosphorite	Phosphorite	dust	rough	4a4038	
+kaolinite	Kaolinite	dust	dull	f0ece4	Al₂Si₂O₅(OH)₄
+montmorillonite	Montmorillonite	dust	dull	e0d8c0	(Na,Ca)₀.₃₃(Al,Mg)₂Si₄O₁₀(OH)₂·nH₂O
+illite	Illite	dust	dull	c8c0b0	(K,H₃O)(Al,Mg,Fe)₂(Si,Al)₄O₁₀(OH)₂
+palygorskite	Palygorskite	dust	dull	e8e0c8	(Mg,Al)₂Si₄O₁₀(OH)·4H₂O
+vermiculite	Vermiculite	dust	dull	a08040	(Mg,Fe,Al)₃(Al,Si)₄O₁₀(OH)₂·4H₂O
+pyrophyllite	Pyrophyllite	dust	dull	e0e0c8	Al₂Si₄O₁₀(OH)₂
+phlogopite	Phlogopite	dust	dull	8a6a3a	KMg₃(AlSi₃O₁₀)(OH)₂
+albite	Albite	dust	dull	f0f0ec	NaAlSi₃O₈
+leucite	Leucite	dust	dull	e8e4dc	KAlSi₂O₆
+wollastonite	Wollastonite	dust	dull	f0f0ec	CaSiO₃
+schorl	Schorl	dust	dull	1a1a1a	NaFe₃Al₆(BO₃)₃Si₆O₁₈(OH)₄
+aquamarine	Aquamarine	gem	gem_vertical	7ac8d8	Be₃Al₂Si₆O₁₈ (Fe)
+chrysoberyl	Chrysoberyl	gem	ruby	c8c050	BeAl₂O₄
+alexandrite	Alexandrite	gem	gem_horizontal	3a7a6a	BeAl₂O₄ (Cr)
+spinel	Spinel	gem	emerald	c02050	MgAl₂O₄
+demantoid	Demantoid	gem	gem_horizontal	6ab030	Ca₃Fe₂(SiO₄)₃
+tourmaline	Elbaite	gem	gem_vertical	d04a7a	Na(Li,Al)₃Al₆(BO₃)₃Si₆O₁₈(OH)₄
+tanzanite	Tanzanite	gem	ruby	4a3ab0	Ca₂Al₃(SiO₄)(Si₂O₇)O(OH)
+agate	Agate	gem	quartz	b07050	SiO₂
+jadeite	Jadeite	gem	quartz	3a9a5a	NaAlSi₂O₆
+nephrite	Nephrite	gem	quartz	4a7a3a	Ca₂(Mg,Fe)₅Si₈O₂₂(OH)₂
+turquoise	Turquoise	gem	quartz	40b4a8	CuAl₆(PO₄)₄(OH)₈·4H₂O
+dioptase	Dioptase	gem	gem_horizontal	12907a	CuSiO₃·H₂O
+charoite	Charoite	gem	quartz	8a4ab0	(K,Sr)₁₅₋₁₆(Ca,Na)₃₂[Si₇₀(O,OH)₁₈₀](OH,F)₄·nH₂O
+labradorite	Labradorite	gem	quartz	4a5a6a	(Ca,Na)(Al,Si)₄O₈
+amber	Amber	gem	quartz	d08a20	
+gabbro	Gabbro	dust	rough	3a3a38	
+pumice	Pumice	dust	rough	d8d4c8	
+dunite	Dunite	dust	rough	7a8a4a	
+komatiite	Komatiite	dust	rough	4a5a40	
+serpentinite	Serpentinite	dust	rough	3a5a3a	
+kimberlite	Kimberlite	dust	rough	4a5a5a	
+lamproite	Lamproite	dust	rough	4a4a3a	
+carbonatite	Carbonatite	dust	rough	c8b8a0	
+nepheline_syenite	Nepheline Syenite	dust	rough	8a8a7a	
+pegmatite	Pegmatite	dust	rough	d8c8b8	
+greisen	Greisen	dust	rough	9a9a8a	
+skarn	Skarn	dust	rough	6a5a3a	
+gossan	Gossan	dust	rough	8a4a20	
+laterite	Laterite	dust	rough	a04a2a	
+banded_iron_formation	Banded Iron Formation	dust	rough	5a3a35	Fe₂O₃/Fe₃O₄ + SiO₂
+black_sand	Black Sand	dust	rough	2a2a2a	
+chalk	Chalk	dust	rough	f4f2ec	CaCO₃
+travertine	Travertine	dust	rough	e0d0b0	CaCO₃
+oil_shale	Oil Shale	dust	rough	4a3e30	
+slate	Slate	dust	rough	4a4e56	
+peat	Peat	dust	rough	5a4030	
+lignite	Lignite	dust	rough	4a3a28	C 60–70 %
+anthracite	Anthracite	dust	rough	1a1a1e	C > 90 %
+iron_meteorite	Iron Meteorite	dust	metallic	7a7a7e	
+pallasite	Pallasite	dust	metallic	8a7a4a	
+chondrite	Chondrite	dust	metallic	6a5e50	
+carbonaceous_chondrite	Carbonaceous Chondrite	dust	metallic	2a2622	
+kamacite	Kamacite	dust	metallic	9a9a9e	α-(Fe,Ni)
+taenite	Taenite	dust	metallic	b0aeaa	γ-(Fe,Ni)
+tetrataenite	Tetrataenite	dust	metallic	a8a8a8	FeNi
+schreibersite	Schreibersite	dust	metallic	c8b890	(Fe,Ni)₃P
+troilite	Troilite	dust	metallic	b09060	FeS
+cohenite	Cohenite	dust	metallic	c0b8a8	(Fe,Ni,Co)₃C
+daubreelite	Daubréelite	dust	metallic	2a2a2a	FeCr₂S₄
+osbornite	Osbornite	dust	metallic	c8a830	TiN
+moissanite	Moissanite	dust	metallic	2a4a3a	SiC
+coesite	Coesite	dust	dull	e8e8e8	SiO₂
+stishovite	Stishovite	dust	dull	e8e8e8	SiO₂
+tektite	Tektite	dust	dull	2e5a2a	
+armco_iron	Armco Iron	ingot	metallic	8c8c90	Fe ≥99.8%
+carbonyl_iron	Carbonyl Iron	ingot	metallic	3c3c3e	
+etp_copper	Electrolytic Tough Pitch Copper	ingot	metallic	c87533	Cu ≥99.9%, O 0.02-0.04%
+ofhc_copper	Oxygen-free High-conductivity Copper	ingot	metallic	cc7a3a	Cu ≥99.95%, O ≤0.001%
+high_purity_aluminium	High-purity Aluminium	ingot	metallic	d4d7da	Al ≥99.99%
+thoriated_tungsten	Thoriated Tungsten	ingot	metallic	8e8e8a	W, 1-2% ThO₂
+lanthanated_tungsten	Lanthanated Tungsten	ingot	metallic	8c8c88	W, 1-2% La₂O₃
+doped_tungsten	Non-sag Doped Tungsten	ingot	metallic	909090	W, 30-100 ppm K
+zr1nb_e110	E110 Zirconium-niobium Alloy	ingot	shiny	a6a7a2	Zr, 1% Nb
+pig_iron	Pig Iron	ingot	dull	5a5a5e	Fe, 3.5-4.5% C, Si, Mn, P, S
+grey_cast_iron	Grey Cast Iron	ingot	dull	55565a	
+white_cast_iron	White Cast Iron	ingot	dull	8a8a8e	
+ductile_iron	Ductile Iron	ingot	dull	5c5d61	Fe, 3.2-3.6% C, 2.2-2.8% Si, 0.03-0.05% Mg
+malleable_iron	Malleable Iron	ingot	dull	606165	Fe, 2.2-2.9% C, 0.9-1.9% Si
+compacted_graphite_iron	Compacted Graphite Iron	ingot	dull	5a5b5f	
+ni_hard	Ni-Hard	ingot	dull	7c7d80	Fe, 3.0-3.6% C, 3.3-4.8% Ni, 1.5-2.6% Cr
+high_chromium_iron	High-chromium White Iron	ingot	dull	86878a	Fe, 2-3.5% C, 12-28% Cr
+ni_resist	Ni-Resist	ingot	dull	76777a	
+mild_steel_st3	Mild Steel	ingot	metallic	8a8d91	Fe, 0.14-0.22% C, 0.4-0.65% Mn
+steel_45	Medium Carbon Steel C45	ingot	metallic	878a8e	Fe, 0.42-0.50% C, 0.5-0.8% Mn
+carbon_tool_steel_u8	Carbon Tool Steel U8	ingot	metallic	83868a	Fe, 0.75-0.84% C
+spring_steel_65g	Spring Steel 65G	ingot	metallic	85888c	Fe, 0.62-0.70% C, 0.9-1.2% Mn
+bearing_steel_shkh15	Bearing Steel 52100	ingot	metallic	8e9195	Fe, 0.95-1.05% C, 1.3-1.65% Cr
+chromoly_4130	Chromoly Steel 4130	ingot	metallic	8b8e92	Fe, 0.28-0.33% C, 0.8-1.1% Cr, 0.15-0.25% Mo, 0.4-0.6% Mn
+chromansil_30khgsa	Chromansil Steel 30KhGSA	ingot	metallic	898c90	Fe, 0.28-0.34% C, 0.8-1.1% Cr, 0.8-1.1% Mn, 0.9-1.2% Si
+steel_40kh	Chromium Steel 40Kh	ingot	metallic	888b8f	Fe, 0.36-0.44% C, 0.8-1.1% Cr
+steel_4340	Steel 4340	ingot	metallic	86898d	Fe, 0.38-0.43% C, 1.65-2.0% Ni, 0.7-0.9% Cr, 0.2-0.3% Mo
+chrome_vanadium_steel	Chrome-vanadium Steel	ingot	metallic	9a9da2	Fe, 0.46-0.54% C, 0.8-1.1% Cr, 0.1-0.2% V
+hss_r6m5	High-speed Steel M2	ingot	metallic	7f8287	Fe, 0.85% C, 6% W, 5% Mo, 4% Cr, 2% V
+hss_r18	High-speed Steel T1	ingot	metallic	7d8085	Fe, 0.75% C, 18% W, 4% Cr, 1% V
+tool_steel_d2	Tool Steel D2	ingot	metallic	8c8f94	Fe, 1.5% C, 12% Cr, 1% Mo, 1% V
+tool_steel_h13	Tool Steel H13	ingot	metallic	8a8d92	Fe, 0.4% C, 5.2% Cr, 1.3% Mo, 1% V, 1% Si
+tool_steel_khvg	Tool Steel KhVG	ingot	metallic	878a8f	Fe, 0.9-1.05% C, 0.9-1.2% Cr, 1.2-1.6% W, 0.8-1.1% Mn
+stainless_steel_316	Stainless Steel 316	ingot	metallic	b2b6bb	Fe, 16-18% Cr, 10-14% Ni, 2-3% Mo, ≤0.08% C
+stainless_steel_321	Stainless Steel 321	ingot	metallic	b3b7bb	
+stainless_steel_430	Stainless Steel 430	ingot	metallic	adb1b5	Fe, 16-18% Cr, ≤0.12% C
+stainless_steel_410	Stainless Steel 410	ingot	metallic	aaaeb2	Fe, 11.5-13.5% Cr, 0.08-0.15% C
+stainless_steel_420	Stainless Steel 420	ingot	metallic	a9adb2	Fe, 12-14% Cr, 0.36-0.45% C
+stainless_steel_440c	Stainless Steel 440C	ingot	metallic	a8acb1	Fe, 16-18% Cr, 0.95-1.2% C, ≤0.75% Mo
+stainless_steel_201	Stainless Steel 201	ingot	metallic	b1b5b9	Fe, 16-18% Cr, 3.5-5.5% Ni, 5.5-7.5% Mn, ≤0.25% N
+stainless_steel_310s	Stainless Steel 310S	ingot	metallic	adb0b3	Fe, 24-26% Cr, 19-22% Ni, ≤0.08% C
+stainless_steel_904l	Stainless Steel 904L	ingot	metallic	b5b9bd	Fe, 19-23% Cr, 23-28% Ni, 4-5% Mo, 1-2% Cu
+duplex_steel_2205	Duplex Stainless Steel 2205	ingot	metallic	b0b4b8	Fe, 22% Cr, 5-6% Ni, 3% Mo, 0.15% N
+stainless_steel_17_4ph	17-4 PH Stainless Steel	ingot	metallic	abafb3	Fe, 15-17.5% Cr, 3-5% Ni, 3-5% Cu, 0.15-0.45% Nb
+maraging_steel_250	Maraging Steel 250	ingot	metallic	8f9297	Fe, 18% Ni, 7.5% Co, 4.8% Mo, 0.4% Ti, ≤0.03% C
+electrical_steel_ngo	Non-oriented Electrical Steel	ingot	metallic	8a8c91	Fe, 0.5-3.2% Si
+pattern_welded_damascus	Pattern-welded Damascus Steel	ingot	metallic	7a7d82	
+tamahagane	Tamahagane	ingot	metallic	707378	Fe, 0.5-1.5% C
+p91_steel	P91 Creep-resistant Steel	ingot	metallic	84878c	Fe, 8-9.5% Cr, 0.85-1.05% Mo, 0.18-0.25% V, 0.06-0.1% Nb, 0.03-0.07% N, 0.08-0.12% C
+steel_12kh1mf	Boiler Steel 12Kh1MF	ingot	metallic	85888d	Fe, 0.1-0.15% C, 0.9-1.2% Cr, 0.25-0.35% Mo, 0.15-0.3% V
+reactor_steel_15kh2nmfa	Reactor Vessel Steel 15Kh2NMFA	ingot	metallic	83868b	Fe, 0.13-0.18% C, 1.8-2.3% Cr, 1.0-1.5% Ni, 0.5-0.7% Mo, 0.1-0.12% V
+weathering_steel_corten	Weathering Steel	ingot	metallic	8b4a2b	Fe, ≤0.12% C, 0.25-0.55% Cu, 0.5-1.25% Cr, ≤0.65% Ni, 0.07-0.15% P
+rail_steel	Rail Steel	ingot	metallic	7d8085	Fe, 0.71-0.82% C, 0.75-1.05% Mn, 0.25-0.45% Si
+valve_steel_silchrome	Silchrome Valve Steel	ingot	metallic	9a9da1	Fe, 0.35-0.45% C, 8-10% Cr, 2-3% Si
+nitriding_steel_38kh2myua	Nitriding Steel 38Kh2MYuA	ingot	metallic	888b90	Fe, 0.35-0.42% C, 1.35-1.65% Cr, 0.15-0.25% Mo, 0.7-1.1% Al
+case_hardening_18khgt	Case-hardening Steel 18KhGT	ingot	metallic	878a8f	Fe, 0.17-0.23% C, 1-1.3% Cr, 0.8-1.1% Mn, 0.03-0.09% Ti
+free_cutting_steel_a12	Free-cutting Steel A12	ingot	metallic	8a8d91	Fe, 0.08-0.16% C, 0.08-0.2% S, 0.08-0.15% P
+cryogenic_steel_9ni	9% Nickel Cryogenic Steel	ingot	metallic	8f9296	Fe, 8.5-10% Ni, ≤0.13% C
+dual_phase_steel	Dual-phase Steel DP600	ingot	metallic	8c8f93	Fe, ~0.1% C, ~1.5% Mn, Si, Cr
+rolled_homogeneous_armour	Rolled Homogeneous Armour	ingot	metallic	5f6266	Fe, 0.25-0.32% C, 1-3.5% Ni, 1-2% Cr, 0.3-0.6% Mo
+a286_iron_superalloy	A-286 Iron-based Superalloy	ingot	shiny	a6a7a9	Fe, 24-27% Ni, 13.5-16% Cr, 1.9-2.35% Ti, 1-1.5% Mo, V, Al, B
+galvanized_steel	Galvanized Steel	ingot	metallic	aeb4b8	
+tinplate	Tinplate	ingot	metallic	c8ccd0	
+cartridge_brass	Cartridge Brass	ingot	shiny	d4af5a	Cu 70%, Zn 30%
+brass_l63	Brass L63	ingot	shiny	c9a94a	
+muntz_metal	Muntz Metal	ingot	shiny	c6a040	Cu 60%, Zn 40%
+leaded_brass	Free-cutting Leaded Brass	ingot	shiny	c4a245	
+naval_brass	Naval Brass	ingot	shiny	c8a54a	
+admiralty_brass	Admiralty Brass	ingot	shiny	cfab55	
+tombac	Tombac	ingot	shiny	c98a4a	
+nordic_gold	Nordic Gold	ingot	shiny	d6b04c	Cu 89%, Al 5%, Zn 5%, Sn 1%
+arsenical_bronze	Arsenical Bronze	ingot	shiny	a5704a	Cu, 1-5% As
+bell_metal	Bell Metal	ingot	shiny	a88050	Cu 78%, Sn 22%
+speculum_metal	Speculum Metal	ingot	shiny	c0bab0	Cu ~67%, Sn ~33%
+gunmetal	Gunmetal	ingot	shiny	a5754a	Cu 88%, Sn 10%, Zn 2%
+leaded_red_brass	Leaded Red Brass	ingot	shiny	a96d45	Cu 85%, Sn 5%, Zn 5%, Pb 5%
+silicon_bronze	Silicon Bronze	ingot	shiny	b47a48	Cu, 2.75-3.5% Si, 1-1.5% Mn
+aluminium_bronze	Aluminium Bronze	ingot	shiny	c09a50	Cu, 8-10% Al, 2-4% Fe
+nickel_aluminium_bronze	Nickel Aluminium Bronze	ingot	shiny	b89a5c	Cu, 9.5-11% Al, 3.5-5.5% Fe, 3.5-5.5% Ni
+chromium_zirconium_copper	Copper-chromium-zirconium	ingot	shiny	c27a42	Cu, 0.5-1.2% Cr, 0.03-0.3% Zr
+glidcop	Glidcop	ingot	shiny	c47b40	Cu, 0.15-1.1% Al₂O₃
+cupronickel_90_10	Cupronickel 90/10	ingot	shiny	c8a88a	Cu 88.6%, Ni 10%, Fe 1.4%
+cupronickel_70_30	Cupronickel 70/30	ingot	shiny	c4beb6	Cu 70%, Ni 30%, Fe, Mn
+nickel_silver	Nickel Silver	ingot	shiny	c9c6b8	Cu ~65%, Ni 15%, Zn 20%
+shakudo	Shakudo	ingot	shiny	2e2a30	Cu, 4-10% Au
+shibuichi	Shibuichi	ingot	shiny	8c8a80	Cu 75%, Ag 25%
+aluminium_6061	Aluminium Alloy 6061	ingot	shiny	c4c8cc	Al, 0.8-1.2% Mg, 0.4-0.8% Si, 0.15-0.4% Cu, 0.04-0.35% Cr
+aluminium_6063	Aluminium Alloy 6063	ingot	shiny	c6cacd	Al, 0.45-0.9% Mg, 0.2-0.6% Si
+aluminium_7075	Aluminium Alloy 7075	ingot	shiny	bdc1c5	Al, 5.1-6.1% Zn, 2.1-2.9% Mg, 1.2-2.0% Cu, 0.18-0.28% Cr
+aluminium_5083	Aluminium Alloy 5083	ingot	shiny	c2c6ca	Al, 4.0-4.9% Mg, 0.4-1.0% Mn
+aluminium_3003	Aluminium Alloy 3003	ingot	shiny	c8cbce	Al, 1.0-1.5% Mn, 0.05-0.2% Cu
+silumin	Silumin	ingot	shiny	b8bcbf	Al, 10-13% Si
+aluminium_a356	Aluminium Alloy A356	ingot	shiny	bcc0c3	Al, 6.5-7.5% Si, 0.25-0.45% Mg
+aluminium_2219	Aluminium Alloy 2219	ingot	shiny	bec2c6	Al, 5.8-6.8% Cu, 0.2-0.4% Mn
+aluminium_lithium_2195	Aluminium-lithium Alloy 2195	ingot	shiny	c0c4c8	Al, 3.7-4.3% Cu, 0.8-1.2% Li, 0.25-0.8% Mg, 0.25-0.6% Ag
+aluminium_lithium_1420	Aluminium-lithium Alloy 1420	ingot	shiny	c1c5c9	Al, 5-6% Mg, 1.9-2.3% Li, 0.09-0.15% Zr
+y_alloy	Y Alloy	ingot	shiny	babec2	Al, 4% Cu, 2% Ni, 1.5% Mg
+scalmalloy	Scalmalloy	ingot	shiny	c3c7cb	Al, 4.0-4.9% Mg, 0.6-0.8% Sc, 0.2-0.5% Zr
+magnesium_az91	Magnesium Alloy AZ91	ingot	shiny	b0b2b0	Mg, 9% Al, 0.7% Zn, 0.2% Mn
+magnesium_az31	Magnesium Alloy AZ31	ingot	shiny	b4b6b4	Mg, 3% Al, 1% Zn
+magnesium_we43	Magnesium Alloy WE43	ingot	shiny	aeb0ae	
+zamak_3	Zamak 3	ingot	shiny	a8acb0	Zn, 3.5-4.3% Al, 0.02-0.06% Mg
+type_metal	Type Metal	ingot	shiny	8a8f96	Pb 84%, Sb 12%, Sn 4%
+antimonial_lead	Antimonial Lead	ingot	shiny	80858c	Pb, 1-6% Sb
+pewter	Pewter	ingot	shiny	bcbcb6	Sn ~92%, Sb ~6%, Cu ~2%
+titanium_grade_2	Commercially Pure Titanium Grade 2	ingot	metallic	8b8d91	Ti ≥99%, O ≤0.25%
+ti_3al_2_5v	Ti-3Al-2.5V	ingot	shiny	8c8e92	Ti, 3% Al, 2.5% V
+ti_6242	Ti-6Al-2Sn-4Zr-2Mo	ingot	shiny	88898d	Ti, 6% Al, 2% Sn, 4% Zr, 2% Mo
+ti_5553	Ti-5Al-5V-5Mo-3Cr	ingot	shiny	87898d	Ti, 5% Al, 5% V, 5% Mo, 3% Cr
+ti_pd_grade_7	Ti-Pd Grade 7	ingot	shiny	8b8d91	Ti, 0.12-0.25% Pd
+gamma_titanium_aluminide	Gamma Titanium Aluminide	ingot	shiny	9a9b9c	
+inconel_600	Inconel 600	ingot	shiny	a9a8a0	Ni ≥72%, 14-17% Cr, 6-10% Fe
+inconel_625	Inconel 625	ingot	shiny	a7a69e	Ni ≥58%, 20-23% Cr, 8-10% Mo, 3.15-4.15% Nb
+inconel_x750	Inconel X-750	ingot	shiny	a6a59d	Ni ≥70%, 14-17% Cr, 5-9% Fe, 2.25-2.75% Ti, 0.7-1.2% Nb, 0.4-1% Al
+incoloy_800	Incoloy 800	ingot	shiny	a8a8a2	Fe ≥39.5%, 30-35% Ni, 19-23% Cr, Al, Ti
+hastelloy_b2	Hastelloy B-2	ingot	shiny	a2a19b	Ni, 26-30% Mo, ≤2% Fe, ≤1% Cr
+monel_k500	Monel K-500	ingot	shiny	a6a094	Ni ~63%, 27-33% Cu, 2.3-3.15% Al, 0.35-0.85% Ti
+nimonic_80a	Nimonic 80A	ingot	shiny	a7a69f	
+nimonic_90	Nimonic 90	ingot	shiny	a5a49e	
+waspaloy	Waspaloy	ingot	shiny	a4a39c	
+rene_41	René 41	ingot	shiny	a3a29b	Ni, 19% Cr, 11% Co, 10% Mo, 3.1% Ti, 1.5% Al
+rene_n5	René N5	ingot	shiny	a09f99	Ni, 7% Cr, 7.5% Co, 1.5% Mo, 5% W, 6.5% Ta, 6.2% Al, 3% Re, 0.15% Hf
+cmsx_4	CMSX-4	ingot	shiny	9f9e98	Ni, 6.5% Cr, 9.6% Co, 0.6% Mo, 6.4% W, 6.5% Ta, 3% Re, 5.6% Al, 1% Ti, 0.1% Hf
+mar_m247	MAR-M247	ingot	shiny	a19f99	Ni, 8.25% Cr, 10% Co, 10% W, 0.7% Mo, 5.5% Al, 1% Ti, 3% Ta, 1.5% Hf
+zhs6u	ZhS6U Cast Superalloy	ingot	shiny	a09e98	Ni, 8-9.5% Cr, 9-10.5% Co, 9.5-11% W, 1.2-2.4% Mo, 5.1-6% Al, 2-2.9% Ti, 0.8-1.2% Nb
+haynes_230	Haynes 230	ingot	shiny	a4a39e	Ni, 22% Cr, 14% W, 2% Mo, 0.3% Al, 0.02% La
+mp35n	MP35N	ingot	shiny	a6a6a4	Ni 35%, Co 35%, Cr 20%, Mo 10%
+vitallium	Vitallium	ingot	shiny	a2a4aa	
+haynes_25	Haynes 25	ingot	shiny	9c9ea4	
+elgiloy	Elgiloy	ingot	shiny	a0a2a8	
+tzm_molybdenum	TZM Molybdenum Alloy	ingot	shiny	9fa2a5	Mo, 0.4-0.55% Ti, 0.06-0.12% Zr, 0.01-0.04% C
+tantalum_10w	Ta-10W	ingot	shiny	8a8f99	Ta, 10% W
+niobium_c103	C-103 Niobium Alloy	ingot	shiny	8f949c	Nb, 10% Hf, 1% Ti
+niobium_1zr	Nb-1Zr	ingot	shiny	90959c	Nb, 1% Zr
+tungsten_heavy_alloy	Tungsten Heavy Alloy	ingot	shiny	80817e	
+tungsten_copper	Tungsten-copper	ingot	shiny	8c7a6a	W 70-90%, Cu 10-30%
+silver_cadmium_oxide	Silver-cadmium Oxide	plate	dull	cfcfcc	Ag, 10-15% CdO
+wood_metal	Wood's Metal	ingot	shiny	b4b4b0	Bi 50%, Pb 26.7%, Sn 13.3%, Cd 10%
+field_metal	Field's Metal	ingot	shiny	bcbcba	Bi 32.5%, In 51%, Sn 16.5%
+cerrolow_117	Cerrolow 117	ingot	shiny	b6b6b2	Bi 44.7%, Pb 22.6%, In 19.1%, Sn 8.3%, Cd 5.3%
+galinstan	Galinstan	liquid	dull	c0c4c8	Ga 68.5%, In 21.5%, Sn 10%
+solder_sac305	SAC305 Lead-free Solder	ingot	shiny	c0c2c4	Sn 96.5%, Ag 3%, Cu 0.5%
+solder_bi58sn42	Bismuth-tin Solder	ingot	shiny	bcbcb8	Bi 58%, Sn 42%
+solder_au80sn20	Gold-tin Solder	ingot	shiny	d8b860	Au 80%, Sn 20%
+silver_brazing_alloy	Silver Brazing Alloy	ingot	shiny	d0ccc0	Ag 45%, Cu 30%, Zn 25%
+copper_phosphorus_brazing	Copper-phosphorus Brazing Alloy	ingot	shiny	b8885a	Cu, ~7% P
+babbitt_b16	Lead Babbitt B16	ingot	shiny	9a9ea2	
+gold_585	14K Gold	ingot	shiny	d9b25a	Au 58.5%, Ag ~20%, Cu ~21.5%
+white_gold	18K White Gold	ingot	shiny	e8e6dc	
+purple_gold	Purple Gold	ingot	shiny	9a5aa8	AuAl₂ (Au 79%, Al 21%)
+tumbaga	Tumbaga	ingot	shiny	c88a50	
+platinum_iridium	Platinum-iridium 90/10	ingot	shiny	cfd0cc	Pt 90%, Ir 10%
+platinum_rhodium_gauze	Platinum-rhodium Gauze Alloy	ingot	shiny	cccdc9	Pt 90-95%, Rh 5-10%
+palladium_silver	Palladium-silver Alloy	ingot	shiny	cfcfca	Pd 77%, Ag 23%
+dental_amalgam	Dental Amalgam	ingot	shiny	a8aaac	Hg ~50%, Ag 22-32%, Sn ~14%, Cu ~8%
+barium_ferrite	Barium Ferrite	ingot	metallic	2b2b2b	BaFe₁₂O₁₉
+strontium_ferrite	Strontium Ferrite	ingot	metallic	2e2e2e	SrFe₁₂O₁₉
+mnzn_ferrite	Manganese-zinc Ferrite	ingot	metallic	262628	(Mn,Zn)Fe₂O₄
+yttrium_iron_garnet	Yttrium Iron Garnet	ingot	metallic	4a3a2a	Y₃Fe₅O₁₂
+permalloy	Permalloy	ingot	metallic	b0b0ac	Ni ~80%, Fe ~20% (+Mo)
+sendust	Sendust	ingot	metallic	8a8a88	Fe 85%, Si 9.5%, Al 5.5%
+permendur	Permendur	ingot	metallic	9a9b9d	Fe 49%, Co 49%, V 2%
+metglas	Amorphous Fe-Si-B	ingot	metallic	9a9c9e	
+finemet	Finemet Nanocrystalline Alloy	ingot	metallic	9c9ea0	
+terfenol_d	Terfenol-D	ingot	metallic	6e6e70	Tb₀.₃Dy₀.₇Fe₁.₉₂
+kovar	Kovar	ingot	shiny	9e9fa0	Fe 54%, Ni 29%, Co 17%
+elinvar	Elinvar	ingot	shiny	a1a2a3	Fe 59%, Ni 36%, Cr 5%
+cu_al_ni_sma	Cu-Al-Ni Shape Memory Alloy	ingot	shiny	c09a5a	Cu, 11-14% Al, 3-4% Ni
+refractory_hea_nbmotaw	NbMoTaW Refractory High-entropy Alloy	ingot	shiny	8e9094	
+rebco_tape	REBCO Coated Conductor	ingot	metallic	7a6a50	
+copel	Copel	ingot	shiny	b8a890	Cu 56.5%, Ni 43%, Mn 0.5%
+constantan	Constantan	ingot	shiny	bcae98	Cu 55%, Ni 45%
+manganin	Manganin	ingot	shiny	b89a78	Cu 86%, Mn 12%, Ni 2%
+nicrosil	Nicrosil	ingot	shiny	a8a8a4	Ni, 14.2% Cr, 1.4% Si
+nisil	Nisil	ingot	shiny	a6a6a2	Ni, 4.4% Si, 0.1% Mg
+platinum_rhodium_10	Platinum-rhodium 10%	ingot	shiny	cdcecb	Pt 90%, Rh 10%
+tungsten_rhenium	Tungsten-rhenium	ingot	shiny	8e8e8c	
+alumina	Alumina Ceramic	plate	dull	f2f0ea	Al₂O₃ 94-99.8%
+zirconia	Zirconia	plate	dull	f5f5f0	ZrO₂
+ysz	Yttria-stabilized Zirconia	plate	dull	f0ede4	
+cubic_zirconia	Cubic Zirconia	plate	dull	f2f4f6	
+silicon_nitride	Silicon Nitride	plate	dull	4a4a50	Si₃N₄
+sialon	SiAlON	plate	dull	5a5a60	Si₆₋zAlzOzN₈₋z
+hexagonal_boron_nitride	Hexagonal Boron Nitride	plate	dull	f8f8f8	h-BN
+cubic_boron_nitride	Cubic Boron Nitride	plate	dull	8a6a3a	c-BN
+cemented_carbide_vk8	Cemented Carbide WC-Co	plate	dull	6e7075	WC 92%, Co 8%
+cemented_carbide_t15k6	Cemented Carbide WC-TiC-Co	plate	dull	6c6e74	WC 79%, TiC 15%, Co 6%
+titanium_nitride	Titanium Nitride	plate	dull	d4b05a	TiN
+titanium_aluminium_nitride	Titanium Aluminium Nitride	plate	dull	4b3b5a	(Ti,Al)N
+hafnium_carbide	Hafnium Carbide	plate	dull	6a6a6e	HfC
+tantalum_hafnium_carbide	Tantalum Hafnium Carbide	plate	dull	7a7468	Ta₄HfC₅
+zirconium_diboride	Zirconium Diboride	plate	dull	7a7a80	ZrB₂
+lanthanum_hexaboride	Lanthanum Hexaboride	plate	dull	6a4c8c	LaB₆
+max_phase_ti3sic2	Ti3SiC2 MAX Phase	plate	dull	8a8a8e	Ti₃SiC₂
+max_phase_ti2alc	Ti2AlC MAX Phase	plate	dull	8e8c88	Ti₂AlC
+beryllia	Beryllia	plate	dull	f4f4f0	BeO
+aluminium_nitride	Aluminium Nitride	plate	dull	c8c6be	AlN
+aluminium_oxynitride	Aluminium Oxynitride	plate	dull	e8eef0	Al₂₃O₂₇N₅
+thoria	Thoria	plate	dull	f0eee6	ThO₂
+uranium_dioxide	Uranium Dioxide	plate	dull	1e1e1e	UO₂
+pzt	Lead Zirconate Titanate	plate	dull	e8dcb0	Pb(Zr,Ti)O₃
+barium_titanate	Barium Titanate	plate	dull	f0f0e8	BaTiO₃
+hydroxyapatite	Hydroxyapatite	plate	dull	f2efe4	Ca₁₀(PO₄)₆(OH)₂
+cermet_ticn_ni	TiC/TiCN-Ni Cermet	plate	dull	6c6e74	
+steatite	Steatite Ceramic	plate	dull	efece2	
+cordierite	Cordierite	plate	dull	e8dcc8	2MgO·2Al₂O₃·5SiO₂
+mullite	Mullite	plate	dull	e6dccb	3Al₂O₃·2SiO₂
+silica_brick	Silica Brick	plate	dull	e2d3b4	SiO₂ ≥93%
+magnesia_brick	Magnesia Brick	plate	dull	c8b49a	MgO ≥90%
+magnesia_carbon_brick	Magnesia-carbon Brick	plate	dull	3a3a3a	
+chrome_magnesia_brick	Magnesia-chrome Brick	plate	dull	6b4a3a	MgO 55-80%, Cr₂O₃ 8-20%
+azs_refractory	AZS Fused-cast Refractory	plate	dull	e8e4d8	Al₂O₃ ~50%, ZrO₂ 33-41%, SiO₂ 12-15%
+portland_cement	Portland Cement	dust	dull	a9a9a0	CaO 60-67%, SiO₂ 17-25%, Al₂O₃ 3-8%, Fe₂O₃ 0.5-6%
+fused_silica	Fused Silica	plate	glass	eef4f6	SiO₂ ≥99.9%
+lead_crystal	Lead Crystal	plate	glass	f2f6f8	SiO₂ ~55%, PbO 24-35%, K₂O
+crown_glass_bk7	Borosilicate Crown BK7	plate	glass	eef3f2	SiO₂ ~69%, B₂O₃ ~11%, Na₂O ~10%, K₂O ~6%, BaO ~3%
+radiation_shielding_glass	Radiation Shielding Lead Glass	plate	glass	f0eccc	SiO₂, PbO 55-75%
+aluminosilicate_glass	Chemically Strengthened Aluminosilicate Glass	plate	glass	e8eeee	SiO₂ ~60%, Al₂O₃ ~15%, Na₂O ~13%, MgO, K₂O
+chalcogenide_glass	Chalcogenide Glass	plate	glass	b84a1e	As₂S₃, As₂Se₃, Ge-As-Se
+fluoride_glass_zblan	ZBLAN Fluoride Glass	plate	glass	eef2f4	ZrF₄-BaF₂-LaF₃-AlF₃-NaF
+optical_fibre_silica	Silica Optical Fibre	plate	glass	eef4f6	
+zerodur	Zerodur Glass-ceramic	plate	glass	d9b86c	
+uranium_glass	Uranium Glass	plate	glass	c6e04a	
+cobalt_blue_glass	Cobalt Blue Glass	plate	glass	1f3fa8	
+e_glass_fibre	E-glass Fibre	fibre	dull	f0f0ec	SiO₂ 52-56%, CaO 16-25%, Al₂O₃ 12-16%, B₂O₃ 5-10%
+s_glass_fibre	S-glass Fibre	fibre	dull	f0f2ee	SiO₂ 65%, Al₂O₃ 25%, MgO 10%
+basalt_fibre	Basalt Fibre	fibre	dull	3a2e28	
+bioglass_45s5	Bioglass 45S5	plate	glass	f2f2ec	SiO₂ 45%, CaO 24.5%, Na₂O 24.5%, P₂O₅ 6%
+nd_phosphate_glass	Nd-doped Phosphate Laser Glass	plate	glass	b4a0d0	
+polysilicon	Polysilicon	plate	metallic	4a5a78	Si (6N-9N)
+amorphous_silicon	Hydrogenated Amorphous Silicon	plate	metallic	6a4a3a	a-Si:H
+gallium_phosphide	Gallium Phosphide	plate	metallic	e88a2a	GaP
+indium_antimonide	Indium Antimonide	plate	metallic	6a6c70	InSb
+mercury_cadmium_telluride	Mercury Cadmium Telluride	plate	metallic	4a4c52	Hg₁₋ₓCdₓTe
+gallium_oxide	Gallium Oxide	plate	metallic	f0f0ea	β-Ga₂O₃
+cadmium_telluride	Cadmium Telluride	plate	metallic	3c3c40	CdTe
+cigs	Copper Indium Gallium Selenide	plate	metallic	2c2c30	Cu(In,Ga)Se₂
+perovskite_mapbi3	Methylammonium Lead Iodide Perovskite	plate	metallic	2a2220	CH₃NH₃PbI₃
+bismuth_telluride	Bismuth Telluride	plate	metallic	8e9098	Bi₂Te₃
+lead_telluride	Lead Telluride	plate	metallic	7a7c80	PbTe
+zinc_selenide	Zinc Selenide	plate	metallic	e8c040	ZnSe
+indium_tin_oxide	Indium Tin Oxide	plate	metallic	c8c890	In₂O₃ 90% + SnO₂ 10%
+pyrolytic_graphite	Pyrolytic Graphite	plate	dull	2e2e30	
+flexible_graphite	Flexible Graphite	plate	dull	4a4a4e	
+glassy_carbon	Glassy Carbon	plate	dull	151517	
+fullerite	Fullerite C60	plate	dull	2a1e18	C₆₀
+polycrystalline_diamond	Polycrystalline Diamond	plate	dull	5a5c60	
+diamond_like_carbon	Diamond-like Carbon	plate	dull	2a2a30	a-C:H
+carbon_black	Carbon Black	plate	dull	0e0e0e	
+carbon_aerogel	Carbon Aerogel	plate	dull	101010	
+fibreglass_gfrp	Glass-fibre Reinforced Plastic	plate	dull	e8e4c8	
+cfrp	Carbon-fibre Reinforced Plastic	plate	dull	222226	
+aramid_composite	Aramid Fibre Composite	plate	dull	d8b840	
+boron_fibre_composite	Boron Fibre Composite	plate	dull	5a5a50	
+textolite	Textolite	plate	dull	a88a5a	
+getinax	Getinax	plate	dull	8a5a2e	
+fr4	FR-4 Laminate	plate	dull	d0c890	
+glare	GLARE Fibre Metal Laminate	plate	dull	c4c8cc	
+al_sic_mmc	Al-SiC Metal Matrix Composite	plate	dull	8a8c8e	Al + 10-70% SiC
+sic_sic_cmc	SiC/SiC Ceramic Matrix Composite	plate	dull	3a3a3c	
+c_sic_composite	C/SiC Composite	plate	dull	2e2e30	
+boral	Boral	plate	dull	707278	
+reinforced_concrete	Reinforced Concrete	plate	dull	9e9e98	
+prestressed_concrete	Prestressed Concrete	plate	dull	a4a49e	
+ferrocement	Ferrocement	plate	dull	8c8c86	
+asphalt_concrete	Asphalt Concrete	plate	dull	2c2c2c	
+plywood	Plywood	plate	dull	d8b886	
+delta_wood	Delta Wood	plate	dull	8a5a2a	
+thermostatic_bimetal	Thermostatic Bimetal	plate	dull	a0a0a4	
+pykrete	Pykrete	plate	dull	d8d0c0	
+hydrogen_chloride	Hydrogen Chloride	gas	dull	eef4ee	HCl
+hydrogen_fluoride	Hydrogen Fluoride	gas	dull	f0f4f0	HF
+ethylene_oxide	Ethylene Oxide	gas	dull	eef0f0	C₂H₄O
+associated_petroleum_gas	Associated Petroleum Gas	gas	dull	eceee8	CH₄–C₅H₁₂
+producer_gas	Producer Gas	gas	dull	e8e4dc	CO + N₂ + H₂
+blast_furnace_gas	Blast Furnace Gas	gas	dull	dcd8d0	N₂ + CO + CO₂
+biogas	Biogas	gas	dull	e4e8dc	CH₄ + CO₂
+flue_gas	Flue Gas	gas	dull	c8c4c0	N₂ + CO₂ + H₂O + SO₂
+arsine	Arsine	gas	dull	f0f0e8	AsH₃
+phosphine	Phosphine	gas	dull	f0f0e4	PH₃
+diborane	Diborane	gas	dull	f0f0f0	B₂H₆
+phosgene	Phosgene	gas	dull	f0f2e8	COCl₂
+silane	Silane	gas	dull	f0f0f4	SiH₄
+dichlorosilane	Dichlorosilane	gas	dull	f0f2ee	SiH₂Cl₂
+silicon_tetrachloride	Silicon Tetrachloride	liquid	dull	f2f2ee	SiCl₄
+carbon_tetrafluoride	Carbon Tetrafluoride	gas	dull	f0f0f4	CF₄
+sulfur_hexafluoride	Sulfur Hexafluoride	gas	dull	f0f0f2	SF₆
+iron_pentacarbonyl	Iron Pentacarbonyl	liquid	dull	e0c050	Fe(CO)₅
+boron_trifluoride	Boron Trifluoride	gas	dull	f0f0f2	BF₃
+chlorine_trifluoride	Chlorine Trifluoride	gas	dull	f0f0c8	ClF₃
+chlorine_dioxide	Chlorine Dioxide	gas	dull	d8c850	ClO₂
+trimethylgallium	Trimethylgallium	liquid	dull	f0f0ec	Ga(CH₃)₃
+freon_12	Dichlorodifluoromethane	gas	dull	eef0f4	CCl₂F₂
+r134a	1,1,1,2-Tetrafluoroethane	gas	dull	eef0f4	CH₂FCF₃
+r32	Difluoromethane	gas	dull	eef0f4	CH₂F₂
+r410a	R-410A	gas	dull	eef0f4	CH₂F₂ + CHF₂CF₃
+liquid_nitrogen	Liquid Nitrogen	liquid	dull	e8f0ff	N₂
+liquid_argon	Liquid Argon	liquid	dull	e8e8f8	Ar
+liquid_hydrogen	Liquid Hydrogen	liquid	dull	e8f0ff	H₂
+supercritical_helium	Supercritical Helium	liquid	dull	f4f0ff	He
+liquid_neon	Liquid Neon	liquid	dull	fff0ec	Ne
+lng	Liquefied Natural Gas	liquid	dull	eef2f0	CH₄
+red_fuming_nitric_acid	Red Fuming Nitric Acid	liquid	dull	b84a1a	HNO₃ + 13–27 % N₂O₄
+perchloric_acid	Perchloric Acid	liquid	dull	f2f2f0	HClO₄
+piranha_solution	Piranha Solution	liquid	dull	f2f0e0	H₂SO₄ + H₂O₂
+chlorosulfonic_acid	Chlorosulfonic Acid	liquid	dull	f0ece0	HSO₃Cl
+chromic_acid	Chromic Acid	liquid	dull	a02810	CrO₃ + H₂O
+sodium_hydroxide_solution	Sodium Hydroxide Solution	liquid	dull	f0f2f4	NaOH + H₂O
+potassium_hydroxide_solution	Potassium Hydroxide Solution	liquid	dull	f0f2f4	KOH + H₂O
+ammonia_water	Ammonia Solution	liquid	dull	eef2f6	NH₃ + H₂O
+lime_milk	Milk of Lime	liquid	dull	f0f0ea	Ca(OH)₂ + H₂O
+tmah	Tetramethylammonium Hydroxide	liquid	dull	f0f2f4	N(CH₃)₄OH + H₂O
+bittern	Bittern	liquid	dull	e0e4d8	
+lithium_brine	Lithium Brine	liquid	dull	d8e8e0	LiCl + NaCl + KCl + H₂O
+pregnant_leach_solution	Pregnant Leach Solution	liquid	dull	4a9a80	CuSO₄ + H₂SO₄ + Fe
+zinc_sulfate_solution	Zinc Sulfate Solution	liquid	dull	f0f2f0	ZnSO₄ + H₂O
+nickel_sulfate_solution	Nickel Sulfate Solution	liquid	dull	3aa060	NiSO₄ + H₂O
+ferric_chloride_solution	Ferric Chloride Solution	liquid	dull	6a3810	FeCl₃ + H₂O
+spent_pickle_liquor	Spent Pickle Liquor	liquid	dull	9ab880	FeCl₂ + HCl + H₂O
+sodium_hypochlorite_solution	Sodium Hypochlorite Solution	liquid	dull	eef4c8	NaOCl + H₂O
+sodium_aluminate_solution	Sodium Aluminate Solution	liquid	dull	e8e0c8	Na[Al(OH)₄] + NaOH
+gold_cyanide_solution	Gold Cyanide Solution	liquid	dull	eef0e8	Na[Au(CN)₂] + NaCN
+formalin	Formalin	liquid	dull	f0f2f0	HCHO 37 % + CH₃OH + H₂O
+li_ion_electrolyte	Lithium-ion Electrolyte	liquid	dull	f2f2ea	LiPF₆ + EC/DMC
+viscose	Viscose	liquid	dull	e0a050	
+photoresist	Photoresist	liquid	dull	d8a040	
+ultrapure_water	Ultrapure Water	liquid	dull	d8ecff	H₂O
+isopropanol	Isopropyl Alcohol	liquid	dull	f2f4f2	C₃H₇OH
+hexane	Hexane	liquid	dull	f4f4f0	C₆H₁₄
+dichloromethane	Dichloromethane	liquid	dull	f2f2f4	CH₂Cl₂
+carbon_tetrachloride	Carbon Tetrachloride	liquid	dull	f2f2f4	CCl₄
+tetrachloroethylene	Tetrachloroethylene	liquid	dull	f2f2f4	C₂Cl₄
+carbon_disulfide	Carbon Disulfide	liquid	dull	f4f2dc	CS₂
+diethyl_ether	Diethyl Ether	liquid	dull	f4f4f4	(C₂H₅)₂O
+tetrahydrofuran	Tetrahydrofuran	liquid	dull	f4f4f4	C₄H₈O
+acetonitrile	Acetonitrile	liquid	dull	f4f4f4	CH₃CN
+dmso	Dimethyl Sulfoxide	liquid	dull	f4f4f4	(CH₃)₂SO
+ethylene_glycol	Ethylene Glycol	liquid	dull	f2f4f2	C₂H₄(OH)₂
+turpentine	Turpentine	liquid	dull	f4eccc	
+white_spirit	White Spirit	liquid	dull	f4f2e8	
+aniline	Aniline	liquid	dull	c8a060	C₆H₅NH₂
+gas_condensate	Natural Gas Condensate	liquid	dull	f0e090	
+kerosene	Kerosene	liquid	dull	f4f0d0	
+rp_1	Rocket Propellant 1	liquid	dull	f4f0d4	
+birch_tar	Birch Tar	liquid	dull	2a1408	
+shale_oil	Shale Oil	liquid	dull	2a2014	
+synthetic_fuel	Fischer–Tropsch Fuel	liquid	dull	f0e8b8	
+dimethyl_ether	Dimethyl Ether	gas	dull	f0f0ec	(CH₃)₂O
+hydrazine	Hydrazine	liquid	dull	f2f4f2	N₂H₄
+high_test_peroxide	High-test Peroxide	liquid	dull	eaf2ff	H₂O₂ 85–98 %
+tetraethyllead	Tetraethyllead	liquid	dull	f0eee0	Pb(C₂H₅)₄
+mineral_oil	Mineral Oil	liquid	dull	f4f2e4	
+hydraulic_oil	Hydraulic Oil	liquid	dull	d8a840	
+silicone_oil	Silicone Oil	liquid	dull	f2f2f4	[–Si(CH₃)₂O–]ₙ
+cutting_fluid	Cutting Fluid	liquid	dull	f0ece0	
+pfpe_oil	Perfluoropolyether Oil	liquid	dull	f4f4f4	(–CF₂–CF₂–O–)ₙ
+dowtherm	Dowtherm A	liquid	dull	f0e8c0	
+fluorinert	Fluorinert	liquid	dull	f4f4f8	
+castor_oil	Castor Oil	liquid	dull	f0e4a8	
+sunflower_oil	Sunflower Oil	liquid	dull	f0d040	
+whale_oil	Whale Oil	liquid	dull	e0c070	
+tall_oil	Tall Oil	liquid	dull	6a4a20	
+molten_pig_iron	Molten Pig Iron	liquid	dull	ff7a1a	Fe + ~4 % C
+molten_slag	Molten Slag	liquid	dull	ff6a20	CaO + SiO₂ + Al₂O₃ + FeO
+flinak	FLiNaK	liquid	dull	ecece4	LiF + NaF + KF
+solar_salt	Solar Salt	liquid	dull	f4eac8	60 % NaNO₃ + 40 % KNO₃
+molten_magnesium_chloride	Molten Magnesium Chloride	liquid	dull	ff9850	MgCl₂ + KCl + NaCl
+molten_sulfur	Molten Sulfur	liquid	dull	e0a020	S
+black_liquor	Black Liquor	liquid	dull	1a1208	
+white_liquor	White Liquor	liquid	dull	e8e8dc	NaOH + Na₂S
+green_liquor	Green Liquor	liquid	dull	5a7a50	Na₂CO₃ + Na₂S
+paper_pulp	Paper Pulp	liquid	dull	e8dcc0	
+cement_slurry	Cement Slurry	liquid	dull	a0a0a0	
+ceramic_slip	Ceramic Slip	liquid	dull	e0d8c8	
+coal_water_slurry	Coal–water Slurry	liquid	dull	1e1e1e	
+heavy_medium	Dense Medium	liquid	dull	4a4a4a	
+cmp_slurry	CMP Slurry	liquid	dull	f0f0ec	
+blood	Blood	liquid	dull	8a0a0a	
+whey	Whey	liquid	dull	e8e8c0	
+birch_sap	Birch Sap	liquid	dull	f0f4ec	
+honey	Honey	liquid	dull	e0a020	
+molasses	Molasses	liquid	dull	2a1408	
+urine	Urine	liquid	dull	e8d860	
+manure_slurry	Liquid Manure	liquid	dull	4a3a20	
+pine_resin	Pine Resin	liquid	dull	d8a030	
+algae_suspension	Microalgae Suspension	liquid	dull	3a8a3a	
+supercritical_co2	Supercritical Carbon Dioxide	liquid	dull	eef2f2	CO₂
+magnetorheological_fluid	Magnetorheological Fluid	liquid	dull	3a3a3a	
+oobleck	Oobleck	liquid	dull	f0f0e8	
+fermionic_condensate	Fermionic Condensate	liquid	dull	d0c8ff	⁴⁰K, ⁶Li
+superfluid_helium_3	Superfluid Helium-3	liquid	dull	fff0f8	³He
+hydrogen_plasma	Hydrogen Plasma	gas	dull	ff80c0	H⁺ + e⁻
+deuterium_tritium_plasma	Deuterium–tritium Plasma	gas	dull	ffc0e0	D⁺ + T⁺ + e⁻
+copper_i_oxide	Copper(I) Oxide	dust	dull	a82a1a	Cu₂O
+lead_dioxide	Lead Dioxide	dust	dull	3a2a20	PbO₂
+cerium_dioxide	Cerium(IV) Oxide	dust	dull	f2e8c8	CeO₂
+neodymium_oxide	Neodymium(III) Oxide	dust	dull	b0a8c8	Nd₂O₃
+niobium_pentoxide	Niobium Pentoxide	dust	dull	fafafa	Nb₂O₅
+silica_gel	Silica Gel	dust	dull	eef2f5	SiO₂·nH₂O
+calcium_carbide	Calcium Carbide	dust	dull	5a5a5a	CaC₂
+lithium_hydroxide	Lithium Hydroxide	dust	dull	f8f8f8	LiOH
+lithium_carbonate	Lithium Carbonate	dust	dull	f8f8f8	Li₂CO₃
+zinc_chloride	Zinc Chloride	dust	dull	f6f6f6	ZnCl₂
+aluminium_chloride	Aluminium Chloride	dust	dull	f2eccc	AlCl₃
+mercury_ii_chloride	Mercury(II) Chloride	dust	dull	fafafa	HgCl₂
+silver_chloride	Silver Chloride	dust	dull	f4f4f4	AgCl
+silver_bromide	Silver Bromide	dust	dull	f2ecc8	AgBr
+zirconium_tetrachloride	Zirconium Tetrachloride	dust	dull	f6f6f6	ZrCl₄
+copper_sulfate	Copper(II) Sulfate Pentahydrate	dust	dull	1f6fd1	CuSO₄·5H₂O
+iron_ii_sulfate	Iron(II) Sulfate Heptahydrate	dust	dull	8fc79a	FeSO₄·7H₂O
+aluminium_sulfate	Aluminium Sulfate	dust	dull	f6f6f6	Al₂(SO₄)₃
+potassium_alum	Potassium Alum	dust	dull	f4f6f8	KAl(SO₄)₂·12H₂O
+sodium_sulfate	Sodium Sulfate Decahydrate	dust	dull	f8f8f8	Na₂SO₄·10H₂O
+calcium_sulfate_hemihydrate	Plaster of Paris	dust	dull	f0ede6	CaSO₄·½H₂O
+ammonium_sulfate	Ammonium Sulfate	dust	dull	f5f5f2	(NH₄)₂SO₄
+sodium_nitrate	Sodium Nitrate	dust	dull	f8f8f8	NaNO₃
+silver_nitrate	Silver Nitrate	dust	dull	f7f7f7	AgNO₃
+superphosphate	Superphosphate	dust	dull	e8e0c8	Ca(H₂PO₄)₂·H₂O
+diammonium_phosphate	Diammonium Phosphate	dust	dull	f0f0ea	(NH₄)₂HPO₄
+trisodium_phosphate	Trisodium Phosphate	dust	dull	fafafa	Na₃PO₄
+calcium_cyanamide	Calcium Cyanamide	dust	dull	3a3a3a	CaCN₂
+sodium_cyanide	Sodium Cyanide	dust	dull	f5f5f5	NaCN
+potassium_ferricyanide	Potassium Ferricyanide	dust	dull	c8361e	K₃[Fe(CN)₆]
+potassium_permanganate	Potassium Permanganate	dust	dull	4b0f4f	KMnO₄
+potassium_chromate	Potassium Chromate	dust	dull	f2d91e	K₂CrO₄
+sodium_fluoride	Sodium Fluoride	dust	dull	f8f8f8	NaF
+boric_acid	Boric Acid	dust	dull	fafafa	H₃BO₃
+lithium_aluminium_hydride	Lithium Aluminium Hydride	dust	dull	f4f4f4	LiAlH₄
+sodium_borohydride	Sodium Borohydride	dust	dull	fafafa	NaBH₄
+sodium_azide	Sodium Azide	dust	dull	fafafa	NaN₃
+ammonium_paratungstate	Ammonium Paratungstate	dust	dull	fafafa	(NH₄)₁₀[H₂W₁₂O₄₂]·4H₂O
+ammonium_molybdate	Ammonium Heptamolybdate	dust	dull	f4f6f2	(NH₄)₆Mo₇O₂₄·4H₂O
+lithium_cobalt_oxide	Lithium Cobalt Oxide	dust	dull	2a2a30	LiCoO₂
+lithium_iron_phosphate	Lithium Iron Phosphate	dust	dull	3a3a3a	LiFePO₄
+nickel_hydroxide	Nickel(II) Hydroxide	dust	dull	7ab06a	Ni(OH)₂
+calcium_hypochlorite	Calcium Hypochlorite	dust	dull	f2f2ea	Ca(ClO)₂
+raney_nickel	Raney Nickel	dust	dull	3a3a3a	Ni (Al)
+platinum_on_carbon	Platinum on Carbon	dust	dull	1a1a1a	Pt/C
+palladium_on_carbon	Palladium on Carbon	dust	dull	1a1a1a	Pd/C
+ammonia_iron_catalyst	Promoted Iron Catalyst	dust	dull	2a2a2c	Fe₃O₄ + K₂O + Al₂O₃
+vanadium_pentoxide	Vanadium Pentoxide	dust	dull	d9a21b	V₂O₅
+zsm5_zeolite	ZSM-5 Zeolite	dust	dull	f4f4f0	NaₙAlₙSi₉₆₋ₙO₁₉₂·16H₂O
+molecular_sieve_4a	Molecular Sieve 4A	dust	dull	f2f0ea	Na₁₂[(AlO₂)₁₂(SiO₂)₁₂]·27H₂O
+ziegler_natta_catalyst	Ziegler-Natta Catalyst	dust	dull	c8b030	TiCl₄/MgCl₂ + Al(C₂H₅)₃
+phillips_catalyst	Phillips Catalyst	dust	dull	e08a2a	CrO₃/SiO₂
+methanol_catalyst	Copper-zinc Oxide Catalyst	dust	dull	3a3028	Cu/ZnO/Al₂O₃
+reforming_nickel_catalyst	Nickel Reforming Catalyst	dust	dull	5a6a5a	Ni/Al₂O₃
+como_catalyst	Cobalt-molybdenum Catalyst	dust	dull	3a4a8a	CoMo/Al₂O₃
+silver_ethylene_oxide_catalyst	Silver Catalyst	dust	dull	d0d0cc	Ag/α-Al₂O₃
+platinum_reforming_catalyst	Platinum Reforming Catalyst	dust	dull	dcdcd8	Pt-Re/Al₂O₃
+ultramarine	Synthetic Ultramarine	dust	fine	1f3fa8	Na₇Al₆Si₆O₂₄S₃
+white_lead	White Lead	dust	fine	f6f4ee	2PbCO₃·Pb(OH)₂
+red_lead	Red Lead	dust	fine	e04a1c	Pb₃O₄
+cadmium_yellow	Cadmium Yellow	dust	fine	f5c400	CdS
+cadmium_red	Cadmium Red	dust	fine	c4221c	CdS·CdSe
+chrome_yellow	Chrome Yellow	dust	fine	f2c20f	PbCrO₄
+chrome_green	Chrome Green	dust	fine	2f6b35	PbCrO₄ + Fe₄[Fe(CN)₆]₃
+chromium_oxide_green	Chromium Oxide Green	dust	fine	4a6b30	Cr₂O₃
+viridian	Viridian	dust	fine	2f8a6a	Cr₂O₃·2H₂O
+cobalt_blue	Cobalt Blue	dust	fine	0047ab	CoAl₂O₄
+scheele_green	Scheele's Green	dust	fine	4cae4c	CuHAsO₃
+paris_green	Paris Green	dust	fine	39a85a	Cu(C₂H₃O₂)₂·3Cu(AsO₂)₂
+naples_yellow	Naples Yellow	dust	fine	f2d47a	Pb₂Sb₂O₇
+lithopone	Lithopone	dust	fine	f8f8f6	ZnS + BaSO₄
+egyptian_blue	Egyptian Blue	dust	fine	1a6aa8	CaCuSi₄O₁₀
+han_purple	Han Purple	dust	fine	5a3a8a	BaCuSi₂O₆
+yinmn_blue	YInMn Blue	dust	fine	2a4ac8	YIn₁₋ₓMnₓO₃
+bone_black	Bone Black	dust	fine	1a1816	C + Ca₃(PO₄)₂
+phthalocyanine_blue	Phthalocyanine Blue	dust	fine	0f3a8c	C₃₂H₁₆CuN₈
+indigo	Indigo	dust	fine	2a2a6a	C₁₆H₁₀N₂O₂
+alizarin	Alizarin	dust	fine	d24a1a	C₁₄H₈O₄
+tyrian_purple	Tyrian Purple	dust	fine	66023c	C₁₆H₈Br₂N₂O₂
+mauveine	Mauveine	dust	fine	8a3a9a	C₂₆H₂₃N₄⁺X⁻
+carmine	Carmine	dust	fine	960018	
+strontium_aluminate_phosphor	Strontium Aluminate Phosphor	dust	fine	e0ecc0	SrAl₂O₄:Eu,Dy
+zinc_sulfide_phosphor	Zinc Sulfide Phosphor	dust	fine	e8f0e0	ZnS:Cu
+smokeless_powder	Smokeless Powder	dust	sand	4a4a40	
+nitrocellulose	Nitrocellulose	dust	sand	f2efe6	[C₆H₇O₂(ONO₂)₃]ₙ
+tnt	Trinitrotoluene	dust	sand	f2e6a8	C₇H₅N₃O₆
+rdx	RDX	dust	sand	f8f8f8	C₃H₆N₆O₆
+hmx	HMX	dust	sand	f8f8f8	C₄H₈N₈O₈
+petn	PETN	dust	sand	f8f8f8	C₅H₈N₄O₁₂
+picric_acid	Picric Acid	dust	sand	f2e030	C₆H₃N₃O₇
+tetryl	Tetryl	dust	sand	f2e88a	C₇H₅N₅O₈
+tatb	TATB	dust	sand	f2e03a	C₆H₆N₆O₆
+cl20	CL-20	dust	sand	f8f8f8	C₆H₆N₁₂O₁₂
+lead_azide	Lead Azide	dust	sand	f4f4f0	Pb(N₃)₂
+mercury_fulminate	Mercury Fulminate	dust	sand	d8d0c0	Hg(CNO)₂
+lead_styphnate	Lead Styphnate	dust	sand	d8a03a	C₆HN₃O₈Pb
+ammonium_nitrate	Ammonium Nitrate	dust	sand	f5f5f0	NH₄NO₃
+anfo	ANFO	dust	sand	f0e4c8	
+amatol	Amatol	dust	sand	e8dca0	TNT + NH₄NO₃
+composition_c4	Composition C-4	dust	sand	f0ece0	
+thermite	Thermite	dust	sand	6a4a3a	Fe₂O₃ + Al
+potassium_chlorate	Potassium Chlorate	dust	sand	f8f8f8	KClO₃
+sodium_chlorate	Sodium Chlorate	dust	sand	f8f8f8	NaClO₃
+potassium_perchlorate	Potassium Perchlorate	dust	sand	f8f8f8	KClO₄
+ammonium_perchlorate	Ammonium Perchlorate	dust	sand	f8f8f8	NH₄ClO₄
+uranium_tetrafluoride	Uranium Tetrafluoride	dust	radioactive	4f8a3a	UF₄
+yellowcake	Yellowcake	dust	radioactive	d8b43a	U₃O₈
+enriched_uranium_fuel	Low-enriched Uranium Fuel	dust	radioactive	2e2c2a	²³⁵UO₂ 3-5%
+highly_enriched_uranium	Highly Enriched Uranium	dust	radioactive	6b6e70	²³⁵U ≥20%
+mox_fuel	MOX Fuel	dust	radioactive	3a3633	(U,Pu)O₂
+uranium_nitride	Uranium Nitride	dust	radioactive	5b5b5b	UN
+triso_particle	TRISO Fuel Particle	dust	radioactive	1e1e1e	UCO + PyC + SiC
+plutonium_238_dioxide	Plutonium-238 Dioxide	dust	radioactive	8a3a1c	²³⁸PuO₂
+strontium_90_titanate	Strontium-90 Titanate	dust	radioactive	f0ede0	⁹⁰SrTiO₃
+caesium_137_chloride	Caesium-137 Chloride	dust	radioactive	f2f2f2	¹³⁷CsCl
+cobalt_60	Cobalt-60	dust	radioactive	a8acb0	⁶⁰Co
+iridium_192	Iridium-192	dust	radioactive	c8c8cc	¹⁹²Ir
+titanium_tritide	Titanium Tritide	dust	radioactive	6c6c6c	TiT₂
+lithium_6_deuteride	Lithium-6 Deuteride	dust	radioactive	f0f0f0	⁶LiD
+gadolinium_oxide	Gadolinium(III) Oxide	dust	radioactive	f6f6f2	Gd₂O₃
+zirconium_hydride	Zirconium Hydride	dust	radioactive	5c5c5e	ZrH₁.₆
+glucose	Glucose	dust	fine	fafafa	C₆H₁₂O₆
+urea	Urea	dust	fine	fafafa	CO(NH₂)₂
+anthracene	Anthracene	dust	fine	f0f0e0	C₁₄H₁₀
+stearic_acid	Stearic Acid	dust	fine	f4f2ea	C₁₈H₃₆O₂
+soap	Soap	dust	fine	f2ecd8	C₁₇H₃₅COONa
+citric_acid	Citric Acid	dust	fine	fafafa	C₆H₈O₇
+oxalic_acid	Oxalic Acid	dust	fine	fafafa	C₂H₂O₄·2H₂O
+benzoic_acid	Benzoic Acid	dust	fine	fafafa	C₇H₆O₂
+terephthalic_acid	Terephthalic Acid	dust	fine	fafafa	C₈H₆O₄
+phthalic_anhydride	Phthalic Anhydride	dust	fine	f8f8f8	C₈H₄O₃
+adipic_acid	Adipic Acid	dust	fine	fafafa	C₆H₁₀O₄
+melamine	Melamine	dust	fine	fafafa	C₃H₆N₆
+camphor	Camphor	dust	fine	f4f4ee	C₁₀H₁₆O
+paraformaldehyde	Paraformaldehyde	dust	fine	fafafa	(CH₂O)ₙ
+lignin	Lignin	dust	rough	6a4a2a	
+tannin	Tannin	dust	rough	c8945a	C₇₆H₅₂O₄₆
+hexamine	Hexamine	dust	lignite	f8f8f8	C₆H₁₂N₄
+metaldehyde	Metaldehyde	dust	lignite	fafafa	(C₂H₄O)₄
+apcp	APCP	dust	lignite	6a6a66	
+petroleum_coke	Petroleum Coke	dust	lignite	2a2a2a	C
+coal_tar_pitch	Coal Tar Pitch	dust	lignite	111111	
+wood_pellets	Wood Pellets	dust	lignite	c8a060	
+polyethylene_hd	High-density Polyethylene	polymer	dull	f4f4f2	(C₂H₄)ₙ
+uhmwpe	UHMWPE	polymer	dull	f8f8f8	(C₂H₄)ₙ
+polypropylene	Polypropylene	polymer	dull	f2f2ee	(C₃H₆)ₙ
+polystyrene	Polystyrene	polymer	dull	f8f8f8	(C₈H₈)ₙ
+expanded_polystyrene	Expanded Polystyrene	polymer	dull	fafafa	
+abs_plastic	ABS	polymer	dull	f0e8d8	(C₈H₈·C₄H₆·C₃H₃N)ₙ
+polyvinylidene_fluoride	Polyvinylidene Fluoride	polymer	dull	f4f4f0	(C₂H₂F₂)ₙ
+polyethylene_terephthalate	Polyethylene Terephthalate	polymer	dull	f4f6f6	(C₁₀H₈O₄)ₙ
+nylon_6_6	Nylon 6,6	polymer	dull	f0ece2	(C₁₂H₂₂N₂O₂)ₙ
+kevlar	Kevlar	fibre	dull	e8c84a	(C₁₄H₁₀N₂O₂)ₙ
+nomex	Nomex	fibre	dull	f0e6c8	
+peek	PEEK	polymer	dull	c8a878	(C₁₉H₁₂O₃)ₙ
+polyimide	Polyimide	polymer	dull	c8821c	(C₂₂H₁₀N₂O₅)ₙ
+zylon	Zylon	fibre	dull	e8b040	(C₁₄H₆N₂O₂)ₙ
+vectran	Vectran	fibre	dull	e8d8b0	
+polyacrylonitrile	Polyacrylonitrile	fibre	dull	f6f4f0	(C₃H₃N)ₙ
+elastane	Elastane	fibre	dull	f6f6f6	
+bakelite	Bakelite	polymer	dull	6a3a1a	
+urea_formaldehyde	Urea-formaldehyde Resin	polymer	dull	f8f6ec	(C₂H₄N₂O)ₙ
+melamine_formaldehyde	Melamine-formaldehyde Resin	polymer	dull	f8f8f4	(C₄H₆N₆)ₙ
+polyester_resin	Unsaturated Polyester Resin	polymer	dull	e0d0a0	
+polyurethane_foam	Polyurethane Foam	polymer	dull	f0e2a8	(C₃H₅NO₂)ₙ
+polymethyl_methacrylate	Polymethyl Methacrylate	polymer	dull	f4f8fa	(C₅H₈O₂)ₙ
+polycarbonate	Polycarbonate	polymer	dull	f0f4f6	(C₁₆H₁₄O₃)ₙ
+polyoxymethylene	Polyoxymethylene	polymer	dull	f6f6f2	(CH₂O)ₙ
+polylactic_acid	Polylactic Acid	polymer	dull	f4f0e8	(C₃H₄O₂)ₙ
+polyvinylidene_chloride	Polyvinylidene Chloride	polymer	dull	f4f6f6	(C₂H₂Cl₂)ₙ
+nafion	Nafion	polymer	dull	f0f0e8	
+celluloid	Celluloid	polymer	dull	f0e6d0	
+cellophane	Cellophane	polymer	dull	f4f8f8	(C₆H₁₀O₅)ₙ
+cellulose_acetate	Cellulose Acetate	polymer	dull	f2f2ec	[C₆H₇O₂(OCOCH₃)₃]ₙ
+galalith	Galalith	polymer	dull	f0e8d0	
+ebonite	Ebonite	polymer	dull	1a1a1a	(C₅H₈)ₙ + 30-40% S
+gutta_percha	Gutta-percha	polymer	dull	8a5a3a	
+synthetic_polyisoprene	Synthetic Polyisoprene	polymer	dull	e0d0a0	(C₅H₈)ₙ
+polybutadiene_rubber	Polybutadiene Rubber	polymer	dull	e0d8c0	(C₄H₆)ₙ
+neoprene	Neoprene	polymer	dull	1c1c1c	(C₄H₅Cl)ₙ
+butyl_rubber	Butyl Rubber	polymer	dull	2a2a2a	
+nitrile_rubber	Nitrile Rubber	polymer	dull	1c1c1c	(C₄H₆·C₃H₃N)ₙ
+epdm_rubber	EPDM Rubber	polymer	dull	1c1c1e	
+fluoroelastomer	Fluoroelastomer	polymer	dull	2a2622	(C₂H₂F₂·C₃F₆)ₙ
+cotton	Cotton	fibre	dull	f8f6ee	(C₆H₁₀O₅)ₙ
+linen	Linen	fibre	dull	d8ccaa	(C₆H₁₀O₅)ₙ
+hemp_fibre	Hemp Fibre	fibre	dull	c8b088	
+jute	Jute	fibre	dull	b89868	
+coir	Coir	fibre	dull	8a5a2a	
+silk	Silk	fibre	dull	f4efe2	
+spider_silk	Spider Silk	fibre	dull	f0f0e8	
+parchment	Parchment	dust	rough	ece0c0	
+bone_ash	Bone Ash	dust	rough	f4f0e8	Ca₃(PO₄)₂
+ivory	Ivory	dust	rough	fffff0	
+horn	Horn	dust	rough	4a3a2a	
+tortoiseshell	Tortoiseshell	dust	rough	8a4a1a	
+nacre	Nacre	dust	rough	f2eee6	
+chitin	Chitin	dust	rough	e8dcc0	(C₈H₁₃O₅N)ₙ
+cellulose	Cellulose	dust	rough	f8f8f6	(C₆H₁₀O₅)ₙ
+cork	Cork	dust	rough	b88a5a	
+copal	Copal	dust	rough	e8c060	
+rosin	Rosin	dust	rough	c88a2a	
+beeswax	Beeswax	dust	rough	e8c04a	
+carnauba_wax	Carnauba Wax	dust	rough	d8c070	
+tallow	Tallow	dust	rough	f0e8c8	
+starch	Starch	dust	rough	f8f6ee	(C₆H₁₀O₅)ₙ
+pine_wood	Pine Wood	plate	wood	e0c08a	
+beech_wood	Beech Wood	plate	wood	d8b088	
+larch_wood	Larch Wood	plate	wood	c8945a	
+walnut_wood	Walnut Wood	plate	wood	5a3a22	
+cedar_wood	Cedar Wood	plate	wood	b8744a	
+mahogany_wood	Mahogany	plate	wood	8a3a22	
+teak_wood	Teak	plate	wood	a8743a	
+ebony_wood	Ebony	plate	wood	1c1410	
+lignum_vitae	Lignum Vitae	plate	wood	5a4a22	
+balsa_wood	Balsa	plate	wood	ecdcb8	
+quasicrystal	Quasicrystal	dust	dull	b8b8b0	Al₆₃Cu₂₄Fe₁₃
+weyl_semimetal	Weyl Semimetal	dust	dull	5a5a5e	TaAs
+metamaterial	Metamaterial	dust	dull	b87333	
+vantablack	Vantablack	dust	dull	000000	
+fullerene	Buckminsterfullerene	dust	dull	2a1e1a	C₆₀
+mof_5	MOF-5	dust	dull	f4f4f0	Zn₄O(BDC)₃
+spin_ice	Spin Ice	dust	dull	e8dca8	Dy₂Ti₂O₇
+wigner_crystal	Wigner Crystal	dust	dull	6a8ab8	
+sm2co17_magnet	Sm2Co17 Magnet	ingot	metallic	7c7d81	Sm₂(Co,Fe,Cu,Zr)₁₇

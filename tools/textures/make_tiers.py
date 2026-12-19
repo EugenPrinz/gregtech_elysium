@@ -1,10 +1,11 @@
-"""Two materials and two fluids for every tier from ULV to UV, four from UHV to PlV. Needs Pillow.
+"""Four materials and four fluids for every tier from ULV to PlV. Needs Pillow.
 
     python tools/textures/make_tiers.py            writes the textures and models into src/main/resources
     python tools/textures/make_tiers.py <folder>   draws the sheets into that folder, the mod stays as it is
 
-Up to ZPM the things are real, and they get livelier with the tier: no material moves up to EV. From UV on it's
-imagination that starts at real physics. A material is a filling for the grey shapes of the mod, see make_planck.py.
+Up to UV the things are real and belong to what the player does on the tier; they get livelier with the tier, no
+material moves up to EV. From UHV on it's imagination that starts at real physics. A material is a filling for the
+grey shapes of the mod, see make_planck.py.
 """
 import sys
 from math import atan2, cos, hypot, pi, sin
@@ -277,10 +278,9 @@ MATERIALS = {
     "UV": [("photonic_crystal", "Фотонный кристалл", "цвет без краски, как у опала", True,
             sheen(colors("20242c", "687080", "a8b0c0", "d8dce8", "ffffff"),
                   colors("ff5c5c", "ffc84c", "64e07c", "4cc8f0", "8c6cf0", "ff5c5c"), 0.75, 14)),
-           ("programmable_matter", "Программируемая материя", "сама меняет форму", False,
-            tiles([colors("10181c", "2c4850", "508490", "8cc8cc", "e0ffff"),
-                   colors("141418", "3c3c48", "70707e", "acacba", "f0f0f8"),
-                   colors("1c1410", "58402c", "9c7850", "d8b488", "fff4dc")], 2, 6))],
+           ("topological_insulator", "Топологический изолятор", "внутри изолятор, ток бежит по поверхности", True,
+            layers(colors("0a0a0e", "1e1e26", "3a3a48", "646478", "a0a0b4"),
+                   colors("04141c", "0c3c50", "1c7c98", "5cc4dc", "d8fcff"), 4.0, 0.0, 1))],
     "UHV": [("hafnium_isomer", "Изомер гафния", "хранит энергию в ядре", False,
              heartbeat(colors("0a1410", "24443a", "4c7c6c", "8cbcaa", "e0fff0"), (90, 255, 150))),
             ("flerovium_298", "Флеровий-298", "остров стабильности", False,
@@ -348,6 +348,90 @@ MATERIALS = {
              spangle(colors("0c0c24", "24245c", "4848a0", "9090e0", "f0f0ff"), 3, 53, 0.5,
                      colors("2c1c04", "7c5410", "d0a030", "ffe090", "fffbe8")))],
 }
+
+
+def weave(first, second, shine):
+    """Two directions of fibre that go over and under each other, a film of light runs over them."""
+    def fill(x, y, light, t):
+        across = (x // 2 + y // 2) % 2 == 0
+        thread = (y if across else x) % 2
+        color = ramp(first if across else second, light - (0.12 if thread else 0))
+        return mix(color, ramp(shine, light), 0.3 * max(0.0, sin(TAU * ((x + y) / 22 - t))) ** 4)
+    return fill
+
+
+def grains(palettes, size=3.2, seed=0):
+    """Grains of a few kinds mixed evenly, each one catches the light at its own moment."""
+    def fill(x, y, light, t):
+        cell, _, wall = cells(x, y, size, seed)
+        palette = palettes[int(cell * len(palettes)) % len(palettes)]
+        glint = 0.18 * max(0.0, sin(TAU * (t + cell * 3))) ** 6
+        return ramp(palette, light + glint - (0.1 if wall < 0.6 else 0))
+    return fill
+
+
+# The second pair of every tier up to UV: real materials that belong to what the player does on that tier.
+SECOND_MATERIALS = {
+    "ULV": [("rose_metal", "Сплав Розе", "плавится в кипятке: плавкие вставки", False,
+             speckled(colors("26262e", "5a5a66", "9494a2", "cacad6", "f2f2fa"),
+                      colors("2c2a26", "64605a", "a09a90", "d6d0c4", "fbf8f0"), 0.4, 3)),
+            ("electrical_porcelain", "Электрофарфор", "изоляторы для первых линий", True,
+             sheen(colors("4c4440", "948c84", "cfc8bc", "ece6dc", "ffffff"),
+                   colors("ffffff", "e8eef4", "ffffff"), 0.35, 9, 0, -0.6))],
+    "LV": [("chromel", "Хромель", "плюс термопары", False,
+            grain(colors("221e16", "5c5444", "9c9078", "d4c8a8", "fbf4dc"),
+                  colors("1e1e20", "54545a", "908f96", "cacad0", "f4f4f8"), 2.4, 5)),
+           ("alumel", "Алюмель", "минус термопары, тянется к магниту", False,
+            grain(colors("181c1a", "424a46", "727c76", "a8b2ac", "dce4de"),
+                  colors("1a1a1c", "46464c", "76767e", "acacb4", "e2e2e8"), 2.0, 6))],
+    "MV": [("monel", "Монель", "не боится кислоты и моря", False,
+            fibers(colors("201c1c", "564c4a", "8e827e", "c8bcb6", "f6eeea"),
+                   colors("1c1c20", "4c4c56", "84848e", "bebec8", "f2f2f8"), 1.5, 7)),
+           ("beryllium_bronze", "Бериллиевая бронза", "не искрит рядом с газом", False,
+            grain(colors("2c1404", "784010", "c47c34", "eebc70", "fff0c4"),
+                  colors("28100a", "6c3018", "b4643c", "e4a074", "ffe0c8"), 3.0, 8))],
+    "HV": [("ti_6al_4v", "Ti-6Al-4V", "лёгкий и прочный титан", False,
+            spangle(colors("161820", "3c4050", "6a7086", "a4aabe", "e4e8f4"), 2.6, 9, 0.22,
+                    colors("1c1830", "463c70", "7864ac", "b0a0dc", "ece4ff"))),
+           ("duralumin", "Дюралюминий", "сам твердеет за несколько дней", False,
+            layers(colors("2a2e34", "626a74", "a0a8b2", "d6dce2", "ffffff"),
+                   colors("2c2c2e", "666668", "a4a4a6", "d8d8da", "ffffff"), 5.0, 0.15))],
+    "EV": [("boron_carbide", "Карбид бора", "ловит нейтроны, идёт и на броню", True,
+            spangle(colors("060608", "16161c", "2c2c36", "50505e", "8c8c9c"), 3.2, 10, 0.4,
+                    colors("08080e", "1c1c2c", "383852", "64648a", "a8a8d0"))),
+           ("silver_indium_cadmium", "Серебро-индий-кадмий", "сплав поглощающих стержней", False,
+            grain(colors("202024", "5a5a62", "9c9ca6", "d6d6de", "ffffff"),
+                  colors("1e2024", "50565e", "8a929c", "c4ccd4", "f4f8fc"), 2.2, 11))],
+    "IV": [("silicon_germanium", "Кремний-германий", "быстрые транзисторы", True,
+            sheen(colors("0c0e14", "262c3a", "4c5668", "8490a6", "d4dcec"),
+                  colors("5c4cc0", "3c8cc8", "54b0a0", "5c4cc0"), 0.4, 11, 1)),
+           ("nitinol", "Нитинол", "помнит форму и сам распрямляется в тепле", False,
+            blobs(colors("1c1c1e", "4c4a4c", "807c7e", "b8b4b4", "eeeaea"),
+                  colors("1e1a14", "54483a", "8c7a62", "c6b294", "f6ead4"), (150, 140, 170)))],
+    "LuV": [("mu_metal", "Мю-металл", "уводит магнитное поле в обход", False,
+             field_lines(colors("1c1e22", "4c5058", "84889a", "c0c4d0", "f4f6fc"), (130, 190, 230))),
+            ("carbon_carbon", "Углерод-углерод", "первая стенка термояда", True,
+             weave(colors("08080a", "1c1c20", "34343c", "5c5c68", "98989e"),
+                   colors("0a0a0c", "202024", "3c3c44", "686874", "a4a4ae"),
+                   colors("40404c", "8888a0", "d0d0e4", "ffffff", "ffffff")))],
+    "ZPM": [("cantor_alloy", "Сплав Кантора", "пять металлов поровну, не хрупок на холоде", False,
+             grains([colors("1c1c20", "4c4c56", "86869a", "c4c4d4", "f8f8ff"),
+                     colors("201c1c", "564c4c", "948484", "d0c0bc", "fff4f0"),
+                     colors("1c201c", "4a564c", "82948a", "bcd0c4", "f0fff6"),
+                     colors("1e1c22", "504a5c", "8c84a0", "c8c0dc", "f8f4ff"),
+                     colors("201e18", "585244", "968c76", "d0c8b0", "fffaea")], 2.6, 12)),
+            ("hafnium_carbonitride", "Карбонитрид гафния", "самое тугоплавкое вещество", True,
+             veins(colors("14120e", "3a3428", "6a5e48", "a8987a", "e8dcc0"), (255, 150, 60), 4.0, 13, 1, 0.7))],
+    "UV": [("nanotube_fiber", "Волокно из нанотрубок", "тоньше волоса, крепче стали", False,
+            weave(colors("040406", "101014", "222228", "3c3c46", "6a6a78"),
+                  colors("040406", "121216", "26262e", "44444e", "727280"),
+                  colors("303848", "7088a8", "b8d0f0", "f0f8ff", "ffffff"))),
+           ("lonsdaleite", "Лонсдейлит", "алмаз из метеоритного удара", True,
+            spangle(colors("2a1e10", "6c5434", "b0966a", "e0ccaa", "fff8ea"), 3.6, 14, 0.3,
+                    colors("201c14", "5c5440", "a09678", "d8d0b8", "fffcf0")))],
+}
+for _tier, _entries in SECOND_MATERIALS.items():
+    MATERIALS[_tier] += _entries
 
 
 # --------------------------------------------------------------------------------------------------- fluids, 16x16 tiles
@@ -556,9 +640,9 @@ FLUIDS = {
                           colors("02040c", "081838", "143878", "3c78d0", "a0d0ff")))],
     "UV": [("liquid_light", "Жидкий свет", "свет, который течёт",
             liquid(colors("c88018", "f4b83c", "ffe484", "fffad0", "ffffff"), 0.75, 0.5, 2, kind=1)),
-           ("neural_gel", "Нейрогель", "по нему бегут импульсы",
-            sparks(liquid(colors("4c1c34", "8c3c5c", "cc6c88", "f0a8b4", "ffe4e4"), 0.4, kind=3),
-                   colors("80fff0", "ffffff"), 7, 11, 6))],
+           ("perfluorocarbon", "Перфторуглерод", "жидкость, которой можно дышать",
+            foamy(liquid(colors("8ca0b0", "a8bccc", "c4d6e2", "e2eef4", "ffffff"), 0.3, kind=3),
+                  (255, 255, 255), 7, 11, 1.3))],
     "UHV": [("muonic_hydrogen", "Мюонный водород", "синтез без жара",
              sparks(liquid(colors("04283c", "0c5c78", "28a0b8", "78dce4", "e0ffff"), 0.6, 0.5, 2),
                     colors("ffffff", "ffe890"), 10, 13)),
@@ -626,6 +710,64 @@ FLUIDS = {
              sparks(liquid(colors("02020a", "06061a", "0c0c30", "181850", "3030a0"), 0.3, kind=3),
                     colors("ffffff", "a0a0ff"), 16, 59))],
 }
+
+
+def flicker(up, down, seed=0):
+    """Spins that never settle: small domains turn over all the time, each at its own moment."""
+    def fluid(x, y, t):
+        phase = hashed(x // 4, y // 4, seed)
+        turned = sin(TAU * (t + phase)) > 0
+        light = 0.4 + 0.25 * hashed(x, y, seed + 1) + (0.12 if (x + y) % 2 == 0 else 0)
+        return ramp(up if turned else down, light)
+    return fluid
+
+
+SECOND_FLUIDS = {
+    "ULV": [("latex", "Натуральный латекс", "сок гевеи, из него резина",
+             liquid(colors("b4ac98", "d0cab8", "e6e2d4", "f6f4ec", "ffffff"), 0.3, 0.55, kind=2)),
+            ("bitumen", "Битум", "липкая лента для проводов",
+             liquid(colors("040404", "0c0a08", "16130f", "2a251e", "6a6254"), 0.55, 0.35, kind=1))],
+    "LV": [("acetylene", "Ацетилен", "пламя для сварки",
+            liquid(colors("9c98a8", "b4b0c0", "cac8d4", "e2e0ea", "fbfaff"), 0.3, 0.5, kind=1)),
+           ("syngas", "Синтез-газ", "угарный газ с водородом",
+            liquid(colors("a09484", "b8ae9e", "cec6b8", "e4ded2", "faf6ee"), 0.35, 0.5, 2, kind=3))],
+    "MV": [("nickel_carbonyl", "Тетракарбонил никеля", "чистит никель, смертельно ядовит",
+            liquid(colors("8c8450", "aca46c", "c8c08c", "e2dcb4", "fbf8e4"), 0.4, 0.5, kind=0)),
+           ("ozone", "Озон", "запах после грозы",
+            liquid(colors("5c80b8", "7c9cd0", "a0bce4", "c8dcf4", "f0f8ff"), 0.4, 0.5, 2, kind=2))],
+    "HV": [("trichlorosilane", "Трихлорсилан", "дымит на воздухе, из него чистый кремний",
+            foamy(liquid(colors("98a0a4", "b4bcc0", "ccd4d6", "e4eaea", "ffffff"), 0.3, kind=1),
+                  (255, 255, 255), 5, 41, 1.5)),
+           ("freon", "Фреон", "кипит на холоде и уносит тепло",
+            sparks(liquid(colors("7cb4c8", "98ccdc", "b8e0ec", "dcf4fa", "ffffff"), 0.35, kind=0),
+                   colors("ffffff"), 6, 43))],
+    "EV": [("heavy_water", "Тяжёлая вода", "замедляет нейтроны, не поглощая",
+            liquid(colors("0c2448", "1c3c70", "345ea0", "6c94cc", "c4dcf4"), 0.45, 0.45, kind=3)),
+           ("boric_acid_solution", "Раствор борной кислоты", "держит реактор в узде",
+            sparks(liquid(colors("6c8494", "8ca4b0", "acc0c8", "d0dee2", "f8ffff"), 0.35, kind=2),
+                   colors("ffffff"), 7, 47))],
+    "IV": [("tungsten_hexafluoride", "Гексафторид вольфрама", "вольфрамовые дорожки в чипах",
+            liquid(colors("a49c64", "beb67e", "d4ce9c", "eae6c4", "fffdf0"), 0.4, 0.5, 2, kind=1)),
+           ("nitrogen_trifluoride", "Трифторид азота", "чистит камеры от кремния",
+            liquid(colors("8c9c90", "a6b4aa", "c0ccc4", "dce4de", "f8fcfa"), 0.4, 0.5, 2, kind=2))],
+    "LuV": [("liquid_lithium", "Жидкий литий", "плодит тритий в бланкете",
+             mirror(colors("4a4440", "8a827a", "c4bcb2", "eae4dc", "ffffff"), 2.2)),
+            ("flibe", "FLiBe", "соль фтора, лития и бериллия",
+             liquid(colors("2c6c5c", "48907c", "6cb4a0", "a4dcc8", "e8fff6"), 0.5, 0.5, 2, kind=0))],
+    "ZPM": [("dilution_mixture", "Смесь гелия-3 и гелия-4", "холод до тысячных кельвина",
+             vortices(colors("2c3c64", "5c74a8", "94acdc", "cce0fc", "ffffff"))),
+            ("liquid_xenon", "Жидкий ксенон", "вспыхивает от частиц",
+             sparks(liquid(colors("141c34", "24345c", "3c5488", "6c84b8", "b4c8ec"), 0.4, kind=1),
+                    colors("a0c0ff", "ffffff"), 6, 53))],
+    "UV": [("electron_hole_liquid", "Электронно-дырочная жидкость", "капли внутри германия",
+            foamy(liquid(colors("140c1c", "2c1c3c", "4c3464", "785a94", "b498d0"), 0.35, kind=3),
+                  (255, 220, 140), 6, 57, 2.0)),
+           ("spin_liquid", "Квантовая спиновая жидкость", "магнит, который не застывает",
+            flicker(colors("1c1020", "40284a", "6c4c7c", "a084b0", "dccce4"),
+                    colors("101c20", "244048", "44707a", "7ca8b0", "cce4e8"), 61))],
+}
+for _tier, _entries in SECOND_FLUIDS.items():
+    FLUIDS[_tier] += _entries
 
 
 # ----------------------------------------------------------------------------------------------------------------- output

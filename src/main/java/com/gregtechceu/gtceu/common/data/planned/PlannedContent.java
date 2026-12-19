@@ -143,6 +143,60 @@ public final class PlannedContent {
         item("time_crystal_oscillator", "Time Crystal Oscillator");
         item("entanglement_pair", "Entangled Pair");
         item("metric_coil", "Metric Coil");
+        item("knife_switch", "Knife Switch");
+        item("cartridge_fuse", "Cartridge Fuse");
+        item("carbon_filament_lamp", "Carbon Filament Lamp");
+        item("electromagnetic_relay", "Electromagnetic Relay");
+        item("thermocouple", "Thermocouple");
+        item("mercury_switch", "Mercury Tilt Switch");
+        item("vanadium_catalyst", "Vanadium Pentoxide Catalyst");
+        item("bag_filter", "Bag Filter");
+        item("gas_sensor", "Electrochemical Gas Sensor");
+        item("ion_exchange_membrane", "Ion-Exchange Membrane");
+        item("dimensionally_stable_anode", "Dimensionally Stable Anode");
+        item("raschig_rings", "Raschig Rings");
+        item("absorber_rod", "Absorber Rod");
+        item("uranium_fuel_pellet", "Uranium Dioxide Pellet");
+        item("ionization_chamber", "Ionization Chamber");
+        item("fpga", "FPGA");
+        item("optical_encoder", "Optical Encoder");
+        item("harmonic_drive", "Harmonic Drive");
+        item("supercapacitor", "Supercapacitor");
+        item("ignitron", "Ignitron");
+        item("divertor_tile", "Divertor Tile");
+        item("srf_cavity", "Superconducting Cavity");
+        item("squid", "SQUID");
+        item("photomultiplier_tube", "Photomultiplier Tube");
+        item("snspd", "Single-Photon Detector");
+        item("quantum_cascade_laser", "Quantum Cascade Laser");
+        item("optical_clock", "Optical Atomic Clock");
+        item("raw_kaolinite", "Raw Kaolinite");
+        item("raw_siderite", "Raw Siderite");
+        item("raw_cuprite", "Raw Cuprite");
+        item("raw_sylvite", "Raw Sylvite");
+        item("raw_rhodochrosite", "Raw Rhodochrosite");
+        item("raw_azurite", "Raw Azurite");
+        item("raw_fluorite", "Raw Fluorite");
+        item("raw_carnallite", "Raw Carnallite");
+        item("raw_colemanite", "Raw Colemanite");
+        item("raw_zircon", "Raw Zircon");
+        item("raw_cryolite", "Raw Cryolite");
+        item("raw_calaverite", "Raw Calaverite");
+        item("raw_carnotite", "Raw Carnotite");
+        item("raw_thorite", "Raw Thorite");
+        item("raw_wolframite", "Raw Wolframite");
+        item("raw_xenotime", "Raw Xenotime");
+        item("raw_columbite", "Raw Columbite");
+        item("raw_argyrodite", "Raw Argyrodite");
+        item("raw_laurite", "Raw Laurite");
+        item("raw_bertrandite", "Raw Bertrandite");
+        item("raw_rheniite", "Raw Rheniite");
+        item("raw_ringwoodite", "Raw Ringwoodite");
+        item("raw_bridgmanite", "Raw Bridgmanite");
+        item("raw_davemaoite", "Raw Davemaoite");
+        item("raw_kamacite", "Raw Kamacite");
+        item("raw_tetrataenite", "Raw Tetrataenite");
+        item("raw_schreibersite", "Raw Schreibersite");
         item("antiproton_trap", "Antiproton Trap");
         item("polymeric_nitrogen_focus", "Polymeric Nitrogen Focus");
         item("carbyne_field_coil", "Carbyne Field Coil");
@@ -203,7 +257,34 @@ public final class PlannedContent {
         coil("ylem", "Ylem");
         coil("nuclear_pasta", "Nuclear Pasta");
 
-        // ores of the tiers from UHV to PlV, each in the rock of its tier
+        // real ores from ULV to UV in the rock where they are found, then those from UHV to PlV
+        ore("kaolinite_ore", "Kaolinite Ore");
+        ore("siderite_ore", "Siderite Ore");
+        ore("cuprite_ore", "Cuprite Ore");
+        ore("sylvite_ore", "Sylvite Ore");
+        ore("rhodochrosite_ore", "Rhodochrosite Ore");
+        ore("azurite_ore", "Azurite Ore");
+        ore("fluorite_ore", "Fluorite Ore");
+        ore("carnallite_ore", "Carnallite Ore");
+        ore("colemanite_ore", "Colemanite Ore");
+        ore("zircon_ore", "Zircon Ore");
+        ore("cryolite_ore", "Cryolite Ore");
+        ore("calaverite_ore", "Calaverite Ore");
+        ore("carnotite_ore", "Carnotite Ore");
+        ore("thorite_ore", "Thorite Ore");
+        ore("wolframite_ore", "Wolframite Ore");
+        ore("xenotime_ore", "Xenotime Ore");
+        ore("columbite_ore", "Columbite Ore");
+        ore("argyrodite_ore", "Argyrodite Ore");
+        ore("laurite_ore", "Laurite Ore");
+        ore("bertrandite_ore", "Bertrandite Ore");
+        ore("rheniite_ore", "Rheniite Ore");
+        ore("ringwoodite_ore", "Ringwoodite Ore");
+        ore("bridgmanite_ore", "Bridgmanite Ore");
+        ore("davemaoite_ore", "Davemaoite Ore");
+        ore("kamacite_ore", "Kamacite Ore");
+        ore("tetrataenite_ore", "Tetrataenite Ore");
+        ore("schreibersite_ore", "Schreibersite Ore");
         ore("hafnon_ore", "Hafnon Ore");
         ore("flerovite_ore", "Flerovite Ore");
         ore("oganessite_ore", "Oganessite Ore");
@@ -346,6 +427,10 @@ public final class PlannedContent {
             Fluid fluid = material.getFluid();
             output.accept(fluid.getBucket());
         }
+        PlannedMaterials.SUBSTANCES.forEach((material, prefix) -> {
+            if (prefix == null) output.accept(material.getFluid().getBucket());
+            else accept(output, prefix, material);
+        });
     }
 
     private static void accept(CreativeModeTab.Output output, TagPrefix prefix, Material material) {

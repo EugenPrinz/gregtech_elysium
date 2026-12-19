@@ -8,20 +8,34 @@ import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet;
 import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconType;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
 import com.gregtechceu.gtceu.api.fluids.FluidBuilder;
+import com.gregtechceu.gtceu.api.registry.GTRegistries;
 import com.gregtechceu.gtceu.common.data.GTMaterials;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.*;
 
 /**
- * Materials that are only drawn so far: two solid ones and two fluids for every tier up to UV, four from UHV to
- * PlV. They have no recipes and no use.
+ * Materials that are only drawn so far: four solid ones and four fluids for every tier from ULV to PlV, real
+ * ones up to UV. They have no recipes and no use.
  * <p>
  * Every one has an icon set of its own with the colors in the textures, so the materials themselves are white. The
  * textures are drawn by {@code tools/textures/make_tiers.py} and {@code make_planck.py}.
+ * <p>
+ * Then there are the real substances that the mod lacks. They have no
+ * textures of their own: the common shapes of the mod get the color from
+ * {@code assets/gtceu/planned/materials.tsv}.
  */
 public final class PlannedMaterials {
 
@@ -33,22 +47,31 @@ public final class PlannedMaterials {
 
     /** Lowest tier first. */
     private static final String[] METALS = {
-            "Babbitt", "Phosphor Bronze", "Hadfield Steel", "Electrical Steel", "Stellite", "Alnico", "Zircaloy",
-            "Reactor Graphite", "Inconel 718", "Niobium-Tin", "BSCCO", "Metallic Glass", "Programmable Matter",
+            "Babbitt", "Phosphor Bronze", "Rose Metal", "Hadfield Steel", "Electrical Steel", "Chromel",
+            "Alumel", "Stellite", "Alnico", "Monel", "Beryllium Bronze", "Zircaloy", "Ti-6Al-4V", "Duralumin",
+            "Reactor Graphite", "Inconel 718", "Silver-Indium-Cadmium", "Niobium-Tin", "Nitinol", "BSCCO",
+            "Metallic Glass", "Mu-Metal", "Cantor Alloy", "Nanotube Fiber",
             "Hafnium Isomer", "Flerovium-298", "Magnetar Iron", "Strange Matter", "Monopolium", "Cosmic String",
             "Holographite", "Ylem", "Singularite", "Nuclear Pasta",
             "Carbyne", "Degenerate Iron", "Hypernuclear Metal", "Brane Metal", "Mirror Matter", "Computronium", "Unified Metal",
             "Planckium",
     };
     private static final String[] CRYSTALS = {
-            "Silicon Carbide", "Gallium Nitride", "Aerogel", "Lanthanum Hydride", "Photonic Crystal",
+            "Electrical Porcelain", "Silicon Carbide", "Boron Carbide", "Gallium Nitride", "Silicon Germanium",
+            "Carbon-Carbon", "Aerogel", "Lanthanum Hydride", "Hafnium Carbonitride", "Photonic Crystal",
+            "Topological Insulator", "Lonsdaleite",
             "White Dwarf Diamond", "Axion Crystal", "Vacuum Shard", "Time Crystal",
             "Polymeric Nitrogen", "Coulomb Crystal", "Accretion Crystal", "Exotic Matter", "Primordial Crystal", "Causality Crystal",
     };
     private static final String[] FLUID_NAMES = {
-            "Blue Vitriol", "Shellac", "Transformer Oil", "Water Glass", "Flotation Pulp", "Oleum", "Liquid Sodium",
-            "Molten Cryolite", "Lead-Bismuth", "Supercritical Water", "Helium II", "Ionic Liquid", "Ferrofluid",
-            "Liquid Crystal", "Metallic Hydrogen", "Bose Condensate", "Liquid Light", "Neural Gel", "Muonic Hydrogen",
+            "Blue Vitriol", "Shellac", "Latex", "Bitumen", "Transformer Oil", "Water Glass", "Acetylene",
+            "Syngas", "Flotation Pulp", "Oleum", "Nickel Carbonyl", "Ozone", "Liquid Sodium",
+            "Molten Cryolite", "Trichlorosilane", "Freon", "Lead-Bismuth", "Supercritical Water",
+            "Heavy Water", "Boric Acid Solution", "Helium II", "Ionic Liquid", "Tungsten Hexafluoride",
+            "Nitrogen Trifluoride", "Ferrofluid", "Liquid Crystal", "Liquid Lithium", "FLiBe",
+            "Metallic Hydrogen", "Bose Condensate", "Dilution Mixture", "Liquid Xenon", "Liquid Light",
+            "Perfluorocarbon", "Electron-Hole Liquid", "Spin Liquid",
+            "Muonic Hydrogen",
             "Antiproton Plasma", "Neutron Superfluid", "Pulsar Wind", "Hawking Radiation", "Dark Energy",
             "Dark Matter", "Casimir Vacuum", "False Vacuum", "Negentropy", "Relic Light", "Dirac Sea",
             "Quark-Gluon Plasma", "Quantum Foam",
@@ -57,9 +80,14 @@ public final class PlannedMaterials {
             "Liquid Time", "Zero-Point Energy",
     };
 
+    /** Lines of id, English name, form, icon set, color and formula, with a tab between them. */
+    private static final String TABLE = "/assets/gtceu/planned/materials.tsv";
+
     private static final List<MaterialIconSet> ICON_SETS = new ArrayList<>();
     public static final List<Material> SOLIDS = new ArrayList<>();
     public static final List<Material> FLUIDS = new ArrayList<>();
+    /** The substances of the table, each with the one form that stands for it in the creative tab, null for fluids. */
+    public static final Map<Material, TagPrefix> SUBSTANCES = new LinkedHashMap<>();
     /** Parts of single-block machines and steps of ore processing, each only for a few materials to look at. */
     public static final List<TagPrefix> PREFIXES = new ArrayList<>();
 
@@ -86,6 +114,71 @@ public final class PlannedMaterials {
             FLUIDS.add(builder(name).liquid(new FluidBuilder().customStill()).color(0xFFFFFF, false)
                     .flags(DISABLE_MATERIAL_RECIPES).buildAndRegister());
         }
+        initSubstances();
+    }
+
+    private static void initSubstances() {
+        try (InputStream stream = PlannedMaterials.class.getResourceAsStream(TABLE);
+                BufferedReader reader = new BufferedReader(
+                        new InputStreamReader(Objects.requireNonNull(stream, TABLE), StandardCharsets.UTF_8))) {
+            for (String line = reader.readLine(); line != null; line = reader.readLine()) {
+                initSubstance(line.split("\t", -1));
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static void initSubstance(String[] fields) {
+        int color = Integer.parseInt(fields[4], 16);
+        Material.Builder builder = new Material.Builder(GTCEu.id(fields[0])).langValue(fields[1])
+                .color(color).flags(DISABLE_MATERIAL_RECIPES);
+        if (!fields[5].isEmpty()) builder.formula(fields[5]);
+        TagPrefix shown = switch (fields[2]) {
+            case "ingot" -> {
+                builder.ingot().flags(GENERATE_PLATE);
+                yield TagPrefix.ingot;
+            }
+            case "polymer" -> {
+                builder.ingot().polymer().flags(GENERATE_PLATE, GENERATE_FOIL);
+                yield TagPrefix.plate;
+            }
+            case "fibre" -> {
+                builder.ingot().polymer().flags(GENERATE_PLATE, GENERATE_FOIL, GENERATE_FINE_WIRE);
+                yield TagPrefix.wireFine;
+            }
+            case "gem" -> {
+                builder.gem();
+                yield TagPrefix.gem;
+            }
+            case "plate" -> {
+                builder.dust().flags(GENERATE_PLATE);
+                yield TagPrefix.plate;
+            }
+            case "dust" -> {
+                builder.dust();
+                yield TagPrefix.dust;
+            }
+            case "liquid" -> {
+                builder.liquid();
+                yield null;
+            }
+            case "gas" -> {
+                builder.gas();
+                yield null;
+            }
+            default -> throw new IllegalArgumentException("Unknown form of " + fields[0] + ": " + fields[2]);
+        };
+        if (shown != null) {
+            builder.iconSet(Objects.requireNonNull(GTRegistries.MATERIAL_ICON_SETS.get(GTCEu.id(fields[3])), fields[3]))
+                    .secondaryColor(darken(color));
+        }
+        SUBSTANCES.put(builder.buildAndRegister(), shown);
+    }
+
+    /** The shapes of the mod have a second layer for the shadows. */
+    private static int darken(int color) {
+        return (color >> 16 & 0xFF) / 2 << 16 | (color >> 8 & 0xFF) / 2 << 8 | (color & 0xFF) / 2;
     }
 
     /** Before the registry of the tag prefixes is frozen. */
